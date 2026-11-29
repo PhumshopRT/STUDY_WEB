@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction of Radiopathology — ตำรา Interactive</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/600.css">
+<style>
+:root{
+  --bg0:#05070f; --bg1:#0a0f1e; --surface:#0e1526; --surface2:#141d36; --surface3:#1a2444;
+  --line:rgba(122,150,255,.16); --line2:rgba(122,150,255,.30);
+  --ink:#e9edff; --dim:#9aa5c9; --faint:#67719a;
+  --cyan:#3fd6ff; --violet:#8f7bff; --amber:#ffb224; --rose:#ff5d7a; --lime:#8fe87a; --blue:#4f8dff;
+  --cyan-soft:rgba(63,214,255,.12); --violet-soft:rgba(143,123,255,.13); --amber-soft:rgba(255,178,36,.12);
+  --rose-soft:rgba(255,93,122,.12); --lime-soft:rgba(143,232,122,.12); --blue-soft:rgba(79,141,255,.12);
+  --scrim:rgba(3,5,12,.72); --shadow:0 18px 50px rgba(0,0,0,.5);
+  --topbar:64px; --sidebar:292px;
+  --grad-hero:linear-gradient(120deg,#3fd6ff 0%,#8f7bff 45%,#ff5d7a 100%);
+}
+[data-theme="light"]{
+  --bg0:#eef1f9; --bg1:#e6eaf6; --surface:#ffffff; --surface2:#f2f5ff; --surface3:#e8edfd;
+  --line:rgba(30,50,130,.14); --line2:rgba(30,50,130,.28);
+  --ink:#121a36; --dim:#49547c; --faint:#7d86ab;
+  --cyan:#0794c4; --violet:#6a55e0; --amber:#b26205; --rose:#df2f58; --lime:#2f8f3a; --blue:#2563eb;
+  --cyan-soft:rgba(7,148,196,.10); --violet-soft:rgba(106,85,224,.10); --amber-soft:rgba(178,98,5,.10);
+  --rose-soft:rgba(223,47,88,.09); --lime-soft:rgba(47,143,58,.10); --blue-soft:rgba(37,99,235,.09);
+  --scrim:rgba(20,26,54,.45); --shadow:0 18px 44px rgba(30,45,110,.16);
+  --grad-hero:linear-gradient(120deg,#0794c4 0%,#6a55e0 45%,#df2f58 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"IBM Plex Sans Thai","Space Grotesk",sans-serif; background:var(--bg0); color:var(--ink);
+  font-size:16px; line-height:1.75; overflow-x:hidden; transition:background .35s,color .35s;
+}
+::selection{background:var(--cyan);color:#04121c}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--violet));border-radius:8px;border:2px solid var(--bg1)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--violet),var(--rose))}
+*{scrollbar-width:thin;scrollbar-color:var(--violet) var(--bg1)}
+.bg-fx{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -5%,var(--violet-soft),transparent 60%),
+  radial-gradient(800px 600px at -10% 30%,var(--cyan-soft),transparent 60%),
+  radial-gradient(700px 700px at 60% 110%,var(--rose-soft),transparent 60%),var(--bg0);}
+.bg-grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+.en{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+a{color:var(--cyan)}
+button{font-family:inherit;cursor:pointer}
+svg.ic{width:18px;height:18px;flex:none;vertical-align:-3px}
+
+/* ===== Topbar ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar);z-index:60;display:flex;align-items:center;gap:10px;
+  padding:0 16px;background:color-mix(in srgb,var(--bg1) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--grad-hero);display:grid;place-items:center;color:#061019;flex:none;box-shadow:0 0 22px var(--cyan-soft)}
+.brand-mark svg{width:22px;height:22px}
+.brand-txt{line-height:1.15;white-space:nowrap}
+.brand-txt b{font-family:"Space Grotesk",sans-serif;font-size:14px;letter-spacing:.14em}
+.brand-txt span{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+.progress-track{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
+.progress-fill{height:100%;width:0;background:var(--grad-hero);transition:width .12s linear;box-shadow:0 0 10px var(--cyan)}
+.searchwrap{position:relative;flex:1;max-width:430px;margin-left:8px}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:7px 12px;transition:border-color .2s,box-shadow .2s}
+.searchbox:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+.searchbox svg{color:var(--faint)}
+.searchbox input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-family:inherit;font-size:14px;min-width:0}
+.searchbox input::placeholder{color:var(--faint)}
+.searchbox kbd{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.search-results{position:absolute;top:calc(100% + 8px);left:0;width:min(460px,calc(100vw - 24px));max-height:360px;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);display:none;z-index:70}
+.search-results.open{display:block}
+.sr-item{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:11px 14px;color:var(--ink)}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover,.sr-item:focus{background:var(--surface2)}
+.sr-item .sr-top{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13.5px}
+.sr-item .sr-num{font-family:"JetBrains Mono",monospace;font-size:10px;color:#061019;background:var(--cyan);border-radius:5px;padding:1px 6px;flex:none}
+.sr-item .sr-snip{font-size:12px;color:var(--dim);margin-top:2px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-item mark{background:var(--amber-soft);color:var(--amber);border-radius:3px;padding:0 2px}
+.sr-empty{padding:16px;font-size:13px;color:var(--dim)}
+.top-actions{display:flex;gap:8px;margin-left:auto;align-items:center}
+.tbtn{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:11px;padding:8px 13px;font-size:13.5px;font-weight:600;transition:all .2s;white-space:nowrap}
+.tbtn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px);box-shadow:0 6px 16px var(--cyan-soft)}
+.tbtn.accent{background:var(--grad-hero);color:#061019;border:none}
+.tbtn.accent:hover{color:#061019;filter:brightness(1.1)}
+.tbtn.icon-only{padding:8px 10px}
+.menu-btn{display:none}
+
+/* ===== Sidebar ===== */
+.sidebar{position:fixed;top:var(--topbar);left:0;bottom:0;width:var(--sidebar);z-index:50;background:var(--bg1);
+  border-right:1px solid var(--line);overflow-y:auto;padding:16px 12px 22px;transition:transform .3s ease}
+.side-label{font-size:10.5px;letter-spacing:.18em;color:var(--faint);font-weight:700;margin:14px 10px 6px;font-family:"Space Grotesk",sans-serif}
+.side-group{margin-bottom:6px}
+.side-head{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:12.5px;font-weight:700;color:var(--dim)}
+.side-dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.navlink{display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;background:none;border:none;color:var(--dim);
+  padding:6px 10px 6px 12px;border-radius:9px;font-size:13px;line-height:1.45;border-left:2px solid transparent;transition:all .15s}
+.navlink .n{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--faint);min-width:20px;flex:none}
+.navlink:hover{background:var(--surface2);color:var(--ink)}
+.navlink.active{background:var(--cyan-soft);color:var(--cyan);border-left-color:var(--cyan);font-weight:600}
+.navlink.active .n{color:var(--cyan)}
+.navlink .lab-tag{font-size:9px;font-family:"Space Grotesk",sans-serif;background:var(--violet-soft);color:var(--violet);border-radius:4px;padding:0 5px;margin-left:auto;flex:none;letter-spacing:.08em}
+.side-foot{margin:18px 10px 0;padding:12px;border:1px dashed var(--line2);border-radius:12px;font-size:12px;color:var(--dim)}
+.side-foot b{color:var(--cyan);font-family:"JetBrains Mono",monospace}
+.scrim{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(3px);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* ===== Main ===== */
+.main{margin-left:var(--sidebar);padding:calc(var(--topbar) + 26px) 34px 60px}
+.reader{max-width:900px;margin:0 auto}
+section[data-section]{scroll-margin-top:calc(var(--topbar) + 18px)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.flash{animation:flashSec 1.6s ease}
+@keyframes flashSec{0%{box-shadow:0 0 0 3px var(--amber)}70%{box-shadow:0 0 0 3px var(--amber)}100%{box-shadow:none}}
+
+/* Hero */
+.hero{position:relative;border:1px solid var(--line2);border-radius:24px;overflow:hidden;padding:38px 36px;margin-bottom:34px;
+  background:linear-gradient(150deg,var(--surface) 0%,var(--surface2) 55%,var(--surface3) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 300px at 90% 0%,var(--cyan-soft),transparent 65%),
+  radial-gradient(500px 320px at 0% 100%,var(--violet-soft),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;position:relative}
+.hero-kicker{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.3em;color:var(--cyan);font-weight:700;margin-bottom:12px}
+.hero h1{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif;font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:700;
+  background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero .th-title{font-size:clamp(17px,2.2vw,22px);font-weight:600;color:var(--ink);margin-bottom:14px}
+.hero p.lead{color:var(--dim);font-size:14.5px;max-width:56ch}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{font-size:12px;font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:var(--dim);background:var(--surface)}
+.chip b{color:var(--cyan);font-family:"JetBrains Mono",monospace}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700;border:1px solid var(--line2);
+  background:var(--surface);color:var(--ink);transition:all .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 20px var(--cyan-soft)}
+.btn.primary{background:var(--grad-hero);color:#061019;border:none}
+.btn.primary:hover{filter:brightness(1.08);color:#061019}
+.btn.small{padding:7px 13px;font-size:12.5px;border-radius:9px}
+.hero-scan{position:relative;border-radius:18px;border:1px solid var(--line2);background:#04060d;overflow:hidden;min-height:250px;display:grid;place-items:center}
+.hero-scan svg{width:100%;height:100%;display:block}
+.scanline{position:absolute;left:0;right:0;height:56px;background:linear-gradient(180deg,transparent,var(--cyan-soft) 45%,rgba(63,214,255,.35) 50%,var(--cyan-soft) 55%,transparent);
+  animation:scan 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%,100%{top:-14%}50%{top:88%}}
+.hero-scan .scan-tag{position:absolute;top:10px;left:12px;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--cyan);letter-spacing:.15em}
+.hero-scan .scan-tag2{position:absolute;bottom:10px;right:12px;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--faint)}
+.hero-meta{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);font-size:13px;color:var(--dim);position:relative}
+.hero-meta b{color:var(--ink)}
+
+/* Slides */
+.slide{margin-bottom:30px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 30px;position:relative}
+.slide-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.slide-num{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.12em;color:#061019;background:var(--cyan);border-radius:6px;padding:2px 8px}
+.slide-kicker{font-family:"Space Grotesk",sans-serif;font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--violet)}
+.slide h2{font-size:clamp(19px,2.4vw,25px);font-weight:700;line-height:1.35;margin:4px 0 14px}
+.slide h3.sub{font-size:16px;font-weight:700;margin:20px 0 10px;color:var(--cyan);display:flex;align-items:center;gap:8px}
+.slide h3.sub::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--grad-hero)}
+.slide p{margin-bottom:12px;color:var(--ink);font-size:15px}
+.slide p.mut,.mut{color:var(--dim)}
+.divider{border-radius:22px;padding:34px 32px;margin-bottom:30px;position:relative;overflow:hidden;border:1px solid var(--line2);
+  background:linear-gradient(130deg,var(--surface2),var(--surface))}
+.divider::after{content:attr(data-num);position:absolute;right:14px;top:-32px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:150px;
+  background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.22;line-height:1}
+.divider .d-kick{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.3em;color:var(--cyan);font-weight:700}
+.divider h2{font-size:clamp(22px,3vw,30px);margin:8px 0 6px;position:relative;z-index:1}
+.divider p{color:var(--dim);font-size:14px;max-width:60ch;position:relative;z-index:1}
+
+/* blocks */
+.termgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.term{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;transition:transform .2s,border-color .2s}
+.term:hover{transform:translateY(-3px);border-color:var(--line2)}
+.term .t-en{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif;font-weight:700;font-size:15.5px;color:var(--cyan)}
+.term .t-th{display:inline-block;font-size:11.5px;font-weight:600;color:var(--violet);background:var(--violet-soft);border-radius:6px;padding:1px 8px;margin:5px 0 7px}
+.term .t-d{font-size:13.5px;color:var(--dim);line-height:1.65}
+.keycall{display:flex;gap:12px;margin:18px 0 4px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);border-left:4px solid var(--cyan);
+  background:linear-gradient(100deg,var(--cyan-soft),transparent 70%);font-size:14px}
+.keycall .kc-ic{color:var(--cyan);flex:none;margin-top:2px}
+.keycall b{color:var(--cyan)}
+.keycall .kc-label{font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--cyan);font-family:"Space Grotesk",sans-serif;display:block;margin-bottom:2px}
+.note{display:flex;gap:10px;margin:14px 0;padding:12px 15px;border-radius:12px;background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);font-size:13.5px;color:var(--ink)}
+.note svg{color:var(--amber);flex:none;margin-top:3px}
+.note.rose{background:var(--rose-soft);border-color:color-mix(in srgb,var(--rose) 35%,transparent)}
+.note.rose svg{color:var(--rose)}
+.tblwrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.8px;min-width:520px}
+.tbl th{background:var(--surface3);text-align:left;padding:10px 14px;font-weight:700;color:var(--cyan);border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+.tbl td:first-child{font-weight:600}
+ul.blist,ol.blist{margin:10px 0 14px;padding-left:4px;list-style:none}
+ul.blist li,ol.blist li{position:relative;padding:5px 0 5px 26px;font-size:14.5px}
+ul.blist li::before{content:"";position:absolute;left:6px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--grad-hero);transform:rotate(45deg)}
+ol.blist{counter-reset:bl}
+ol.blist li{counter-increment:bl}
+ol.blist li::before{content:counter(bl);position:absolute;left:0;top:8px;width:19px;height:19px;border-radius:6px;background:var(--violet-soft);color:var(--violet);
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;display:grid;place-items:center}
+.numcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.numcard{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.numcard::before{content:attr(data-n);position:absolute;right:8px;top:-14px;font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:700;color:var(--violet);opacity:.14}
+.numcard b{display:block;font-size:14.5px;color:var(--cyan);margin-bottom:5px}
+.numcard p{font-size:13.5px;color:var(--dim);margin:0}
+.chiprow{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.signchip{font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--surface2)}
+.signchip small{display:block;font-size:10.5px;color:var(--faint);font-weight:500;font-family:"Space Grotesk",sans-serif;letter-spacing:.06em}
+.sc-1{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 40%,transparent)}
+.sc-2{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+.sc-3{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 40%,transparent)}
+.sc-4{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 40%,transparent)}
+.sc-5{color:var(--lime);border-color:color-mix(in srgb,var(--lime) 40%,transparent)}
+
+/* flow */
+.flowbox{border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;background:var(--surface2)}
+.flow-ctl{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.flow-ctl .fl-title{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--violet);font-family:"Space Grotesk",sans-serif;margin-right:auto}
+.flow-steps{display:flex;flex-direction:column;gap:0;list-style:none}
+.flow-steps li{display:flex;gap:12px;padding:9px 10px;border-radius:11px;transition:background .3s,box-shadow .3s;cursor:pointer;align-items:flex-start}
+.flow-steps li .fs-n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--surface3);color:var(--dim);display:grid;place-items:center;
+  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;margin-top:2px;transition:all .3s}
+.flow-steps li .fs-b{font-size:14px}
+.flow-steps li .fs-b small{display:block;color:var(--faint);font-size:12px}
+.flow-steps li.lit{background:var(--cyan-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cyan) 40%,transparent)}
+.flow-steps li.lit .fs-n{background:var(--cyan);color:#061019}
+.flow-steps li:not(:last-child)::after{content:""}
+.flow-arrow{color:var(--faint);font-size:12px;padding:0 0 0 21px;line-height:1}
+
+/* density scale */
+.density-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 10px}
+.dband{border:1px solid var(--line2);border-radius:12px;padding:10px 8px;background:var(--surface2);text-align:center;transition:all .2s;color:var(--ink)}
+.dband .swatch{height:34px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(255,255,255,.15)}
+.dband b{font-size:12px;display:block;font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif}
+.dband small{font-size:10.5px;color:var(--faint)}
+.dband.active{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft);transform:translateY(-3px)}
+.density-info{border:1px dashed var(--line2);border-radius:12px;padding:13px 16px;font-size:13.5px;color:var(--dim);background:var(--surface2);min-height:64px}
+.density-info b{color:var(--cyan)}
+.density-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-bottom:14px;font-weight:600}
+.density-axis span:first-child{color:var(--dim)}
+.density-axis span:last-child{color:var(--ink)}
+
+/* cases */
+.casegrid{display:grid;gap:12px;margin:14px 0}
+.case{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:var(--surface2)}
+.case .c-tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--amber);letter-spacing:.1em;font-weight:600}
+.case b.c-title{display:block;margin:4px 0 6px;font-size:15px}
+.case p{font-size:13.8px;color:var(--dim);margin-bottom:10px}
+.case .c-ans{display:none;margin-top:10px;padding:11px 14px;border-radius:11px;background:var(--lime-soft);border:1px solid color-mix(in srgb,var(--lime) 35%,transparent);font-size:13.8px}
+.case.revealed .c-ans{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== LAB / sims ===== */
+.lab{border:1px solid color-mix(in srgb,var(--violet) 40%,transparent);border-radius:18px;margin:20px 0;overflow:hidden;
+  background:linear-gradient(160deg,var(--surface2),var(--surface))}
+.lab-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+  background:linear-gradient(90deg,var(--violet-soft),var(--cyan-soft))}
+.lab-head .lab-ic{width:30px;height:30px;border-radius:9px;background:var(--grad-hero);display:grid;place-items:center;color:#061019;flex:none}
+.lab-head b{font-size:14.5px}
+.lab-head .lab-tag{font-family:"Space Grotesk",sans-serif;font-size:9.5px;letter-spacing:.2em;color:var(--violet);font-weight:700;border:1px solid color-mix(in srgb,var(--violet) 45%,transparent);border-radius:5px;padding:2px 7px}
+.lab-head small{width:100%;font-size:11.5px;color:var(--faint)}
+.lab-body{padding:18px}
+.lab-grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.lab-grid.rev{grid-template-columns:300px 1fr}
+.stage{background:#04060d;border:1px solid var(--line2);border-radius:14px;position:relative;overflow:hidden;min-height:200px}
+.stage canvas{display:block;width:100%;height:auto}
+.stage-cap{position:absolute;left:10px;bottom:8px;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:rgba(160,190,255,.75);letter-spacing:.08em;pointer-events:none}
+.ctrls{display:flex;flex-direction:column;gap:13px}
+.ctrl label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--dim);margin-bottom:5px}
+.ctrl label output{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-weight:600}
+.ctrl select{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:13px;outline:none}
+.ctrl select:focus{border-color:var(--cyan)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--violet));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--cyan);cursor:grab;box-shadow:0 0 10px var(--cyan-soft);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--cyan);cursor:grab}
+input[type=range]:disabled{opacity:.35}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:56px;background:var(--surface);border:1px solid var(--line2);color:var(--dim);border-radius:9px;padding:7px 8px;font-size:12px;font-weight:600;transition:all .15s}
+.seg button.on{background:var(--cyan-soft);border-color:var(--cyan);color:var(--cyan)}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.toggle-row span{font-size:12.5px;font-weight:600;color:var(--dim)}
+.switch{position:relative;width:46px;height:25px;flex:none;border:none;border-radius:999px;background:var(--surface3);border:1px solid var(--line2);transition:background .2s}
+.switch::after{content:"";position:absolute;top:2px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--dim);transition:all .2s}
+.switch.on{background:var(--cyan);border-color:var(--cyan)}
+.switch.on::after{left:23px;background:#061019}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.ro{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ro .ro-l{font-size:10.5px;color:var(--faint);font-weight:600;letter-spacing:.05em}
+.ro .ro-v{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:600;color:var(--ink);line-height:1.3}
+.ro .ro-s{font-size:11px;font-weight:700}
+.ro.ok .ro-v,.ro.ok .ro-s{color:var(--lime)}
+.ro.warn .ro-v,.ro.warn .ro-s{color:var(--amber)}
+.ro.bad .ro-v,.ro.bad .ro-s{color:var(--rose)}
+.ro.info .ro-v,.ro.info .ro-s{color:var(--cyan)}
+.meter{height:8px;border-radius:5px;background:var(--surface3);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--grad-hero);transition:width .25s}
+.lab-msg{margin-top:14px;padding:12px 15px;border-radius:12px;font-size:13.5px;border:1px solid var(--line2);background:var(--surface);min-height:48px}
+.lab-msg b{color:var(--cyan)}
+.lab-msg.add{border-left:4px solid var(--cyan)}
+.lab-msg.des{border-left:4px solid var(--rose)}
+.lab-msg.mix{border-left:4px solid var(--amber)}
+.lab-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.regionchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rchip{font-size:11.5px;font-weight:600;border-radius:8px;padding:4px 10px;border:1px solid var(--line2);font-family:"JetBrains Mono",monospace}
+.rchip.ok{color:var(--lime);background:var(--lime-soft)}
+.rchip.warn{color:var(--amber);background:var(--amber-soft)}
+.rchip.bad{color:var(--rose);background:var(--rose-soft)}
+
+/* HU sim */
+.hu-ramp{position:relative;height:56px;border-radius:11px;border:1px solid var(--line2);margin:8px 0 4px;overflow:visible}
+.hu-ramp .rampfill{position:absolute;inset:0;border-radius:10px}
+.hu-tick{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--amber);box-shadow:0 0 6px var(--amber)}
+.hu-tick::after{content:attr(data-hu);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--amber);white-space:nowrap}
+.hu-axis{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--faint);margin-bottom:14px}
+.hu-tissues{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:14px}
+.hu-tissue{background:var(--surface);border:1px solid var(--line2);border-radius:11px;padding:9px 11px;text-align:left;color:var(--ink);transition:all .15s}
+.hu-tissue:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.hu-tissue .sw{height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.18);margin-bottom:6px}
+.hu-tissue b{font-size:12px;display:block}
+.hu-tissue .huv{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--cyan)}
+.hu-tissue .st{font-size:10.5px;font-weight:700;display:block;margin-top:2px}
+.hu-tissue .st.ok{color:var(--lime)}.hu-tissue .st.lo{color:var(--faint)}.hu-tissue .st.hi{color:var(--amber)}
+
+/* cell sim */
+.cell-stage{background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:8px}
+.cell-stage svg{width:100%;height:auto;display:block}
+.cellmodes{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.cellmodes button{background:var(--surface);border:1px solid var(--line2);color:var(--dim);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:600;transition:all .15s}
+.cellmodes button.on{background:var(--violet-soft);border-color:var(--violet);color:var(--violet)}
+.cell-desc{margin-top:12px;font-size:13.5px;color:var(--dim);border:1px dashed var(--line2);border-radius:11px;padding:11px 14px;background:var(--surface)}
+.cell-desc b{color:var(--violet)}
+.cellpop{animation:cellpop .45s ease}
+@keyframes cellpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* injury sim */
+.inj-track{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.inj-node{font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:9px;padding:6px 10px;color:var(--faint);background:var(--surface);transition:all .25s}
+.inj-node.on{color:#061019;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px var(--cyan-soft)}
+.inj-node.dead.on{background:var(--rose);border-color:var(--rose)}
+.inj-arrow{color:var(--faint);font-size:12px}
+.inj-stage{display:grid;place-items:center;background:var(--surface);border:1px solid var(--line2);border-radius:14px;min-height:210px}
+.inj-desc{margin-top:12px;font-size:13.5px;color:var(--dim);border:1px dashed var(--line2);border-radius:11px;padding:11px 14px;background:var(--surface);min-height:60px}
+.inj-desc b{color:var(--cyan)}
+
+/* ===== overview / exam / glossary sections ===== */
+.bigsec{margin:44px 0 30px}
+.bigsec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.bigsec-head .bs-ic{width:44px;height:44px;border-radius:13px;background:var(--grad-hero);display:grid;place-items:center;color:#061019;flex:none}
+.bigsec-head h2{font-size:clamp(21px,2.6vw,27px)}
+.bigsec-head small{display:block;font-family:"Space Grotesk",sans-serif;font-size:10.5px;letter-spacing:.24em;color:var(--violet);font-weight:700}
+.examcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:16px}
+.examcard h3{font-size:16.5px;color:var(--amber);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.glos-search{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.glos-search:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft)}
+.glos-search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-family:inherit;font-size:14.5px}
+.glos-count{font-size:12px;color:var(--faint);font-family:"JetBrains Mono",monospace;margin-bottom:10px}
+.glos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:11px}
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 15px;transition:border-color .2s,transform .2s}
+.gcard:hover{border-color:var(--violet);transform:translateY(-2px)}
+.gcard .g-en{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif;font-weight:700;font-size:14.5px;color:var(--cyan)}
+.gcard .g-th{font-size:12px;font-weight:600;color:var(--violet);margin:2px 0 5px}
+.gcard .g-d{font-size:12.8px;color:var(--dim);line-height:1.6}
+.glos-letter{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--amber);font-size:14px;margin:16px 0 8px;letter-spacing:.1em}
+
+/* ===== Modals ===== */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-scrim{position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(6px)}
+.modal-panel{position:relative;width:100%;max-width:720px;max-height:88vh;display:flex;flex-direction:column;background:var(--surface);
+  border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);animation:mpop .3s ease;overflow:hidden}
+@keyframes mpop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--violet-soft),transparent)}
+.modal-head .mh-ic{width:34px;height:34px;border-radius:10px;background:var(--grad-hero);display:grid;place-items:center;color:#061019;flex:none}
+.modal-head b{font-size:16px}
+.modal-head small{display:block;font-size:11px;color:var(--faint);font-family:"Space Grotesk",sans-serif;letter-spacing:.14em}
+.modal-close{margin-left:auto;background:var(--surface2);border:1px solid var(--line2);color:var(--dim);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;transition:all .2s}
+.modal-close:hover{color:var(--rose);border-color:var(--rose);transform:rotate(90deg)}
+.modal-body{padding:20px;overflow-y:auto}
+.modal-foot{padding:13px 20px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:var(--surface2)}
+
+/* flashcards */
+.fc-progress{height:5px;border-radius:3px;background:var(--surface3);margin-bottom:16px;overflow:hidden}
+.fc-progress i{display:block;height:100%;background:var(--grad-hero);transition:width .3s}
+.fc-scene{perspective:1400px;margin-bottom:6px}
+.fc-card{position:relative;width:100%;min-height:290px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:17px;padding:24px 26px;display:flex;flex-direction:column;border:1px solid var(--line2);overflow-y:auto}
+.fc-front{background:linear-gradient(150deg,var(--surface2),var(--surface3))}
+.fc-back{background:linear-gradient(150deg,var(--cyan-soft),var(--violet-soft));transform:rotateY(180deg)}
+.fc-tag{font-family:"Space Grotesk",sans-serif;font-size:10px;letter-spacing:.2em;font-weight:700;color:var(--amber);margin-bottom:12px}
+.fc-front .fc-q{font-size:clamp(16px,2.4vw,20px);font-weight:700;line-height:1.55;margin:auto 0}
+.fc-back .fc-a{font-size:15px;line-height:1.8;margin:auto 0;color:var(--ink)}
+.fc-hint{font-size:11px;color:var(--faint);margin-top:14px}
+.fc-counter{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--dim);margin-left:auto}
+
+/* quiz */
+.quiz-meta{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.quiz-meta .qnum{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cyan);font-weight:600}
+.quiz-dots{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.qdot{width:9px;height:9px;border-radius:50%;background:var(--surface3);border:1px solid var(--line2)}
+.qdot.cur{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.qdot.good{background:var(--lime)}
+.qdot.bad{background:var(--rose)}
+.quiz-q{font-size:16.5px;font-weight:700;line-height:1.6;margin-bottom:16px}
+.quiz-opts{display:flex;flex-direction:column;gap:9px}
+.qopt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface2);border:1px solid var(--line2);border-radius:13px;padding:12px 15px;color:var(--ink);font-size:14px;line-height:1.6;transition:all .15s}
+.qopt .ql{flex:none;width:24px;height:24px;border-radius:8px;background:var(--surface3);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;color:var(--dim);margin-top:1px}
+.qopt:not(:disabled):hover{border-color:var(--cyan);transform:translateX(4px)}
+.qopt.correct{border-color:var(--lime);background:var(--lime-soft)}
+.qopt.correct .ql{background:var(--lime);color:#061019}
+.qopt.wrong{border-color:var(--rose);background:var(--rose-soft)}
+.qopt.wrong .ql{background:var(--rose);color:#fff}
+.qopt:disabled{cursor:default;opacity:.85}
+.qopt.correct:disabled,.qopt.wrong:disabled{opacity:1}
+.quiz-exp{display:none;margin-top:14px;padding:13px 16px;border-radius:12px;font-size:13.5px;border:1px solid var(--line2);background:var(--surface2)}
+.quiz-exp.show{display:block;animation:pop .3s ease}
+.quiz-exp b.ok{color:var(--lime)}.quiz-exp b.no{color:var(--rose)}
+.quiz-exp .ref{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--violet);display:block;margin-top:6px}
+.quiz-result{text-align:center;padding:12px 6px}
+.score-ring{width:150px;height:150px;margin:0 auto 16px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .sr-txt{position:absolute;inset:0;display:grid;place-items:center;flex-direction:column}
+.score-ring .sr-txt b{font-family:"JetBrains Mono",monospace;font-size:32px;color:var(--cyan)}
+.score-ring .sr-txt small{font-size:11px;color:var(--faint);display:block;text-align:center}
+.quiz-result h3{font-size:20px;margin-bottom:6px}
+.quiz-result p{color:var(--dim);font-size:14px;margin-bottom:14px}
+.quiz-review{text-align:left;max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:6px}
+.qr-row{display:flex;gap:9px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:12.8px;align-items:flex-start}
+.qr-row:last-child{border-bottom:none}
+.qr-row .st{flex:none;font-weight:700;font-family:"JetBrains Mono",monospace;font-size:11px;margin-top:2px}
+.qr-row .st.ok{color:var(--lime)}.qr-row .st.no{color:var(--rose)}
+
+/* glossary modal */
+.gm-list .gcard{margin-bottom:9px}
+.gm-letter{position:sticky;top:-20px;background:var(--surface);padding:6px 2px;font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--amber);z-index:2;border-bottom:1px solid var(--line)}
+
+/* footer / misc */
+.footer{margin-top:46px;padding:24px 0 8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);text-align:center}
+.footer b{color:var(--dim)}
+.totop{position:fixed;right:20px;bottom:20px;z-index:55;width:46px;height:46px;border-radius:14px;background:var(--grad-hero);color:#061019;border:none;
+  display:grid;place-items:center;box-shadow:0 10px 26px var(--cyan-soft);opacity:0;pointer-events:none;transform:translateY(12px);transition:all .3s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{filter:brightness(1.1)}
+.empty{padding:22px;text-align:center;color:var(--faint);font-size:13.5px}
+
+@media (max-width:1120px){:root{--sidebar:262px}.lab-grid,.lab-grid.rev{grid-template-columns:1fr}}
+@media (max-width:920px){
+  .sidebar{transform:translateX(-102%);width:min(320px,86vw);box-shadow:var(--shadow)}
+  .sidebar.open{transform:none}
+  .main{margin-left:0;padding:calc(var(--topbar) + 18px) 16px 50px}
+  .menu-btn{display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .hero{padding:26px 22px}
+  .slide{padding:22px 18px}
+  .tbtn .bt-label{display:none}
+  .tbtn{padding:8px 10px}
+  .searchbox kbd{display:none}
+  .brand-txt span{display:none}
+}
+@media (max-width:560px){
+  .brand-txt{display:none}
+  .density-scale{grid-template-columns:repeat(2,1fr)}
+  .fc-face{padding:18px}
+  .modal{padding:10px}
+  .modal-panel{max-height:92vh}
+  .hero-cta .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div><div class="bg-grain"></div>
+
+<header class="topbar">
+  <button class="tbtn icon-only menu-btn" id="menuBtn" aria-label="เปิดสารบัญ"></button>
+  <div class="brand">
+    <div class="brand-mark" id="brandMark"></div>
+    <div class="brand-txt"><b>RADIOPATHOLOGY</b><span>ตำรา Interactive · พยาธิวิทยาทางรังสี</span></div>
+  </div>
+  <div class="searchwrap">
+    <div class="searchbox"><span id="searchIc"></span><input id="searchInput" type="text" placeholder="ค้นหาในบทเรียน… เช่น additive, necrosis, HU" autocomplete="off"><kbd>/</kbd></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="fcBtn"><span class="bt-ic"></span><span class="bt-label">บัตรคำ</span></button>
+    <button class="tbtn" id="quizBtn"><span class="bt-ic"></span><span class="bt-label">แบบทดสอบ</span></button>
+    <button class="tbtn" id="glosBtn"><span class="bt-ic"></span><span class="bt-label">อภิธานศัพท์</span></button>
+    <button class="tbtn icon-only" id="themeBtn" aria-label="สลับธีม"></button>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<nav class="sidebar" id="sidebar" aria-label="สารบัญ"></nav>
+<div class="scrim" id="scrim"></div>
+
+<main class="main"><div class="reader" id="reader"></div>
+  <div class="footer reader"><b>Introduction of Radiopathology (2026)</b> · อ.ดร.ศิโรรัตน์ ทองรอด · วิทยาลัยเทคโนโลยีทางการแพทย์และสาธารณสุข กาญจนาภิเษก สถาบันพระบรมราชชนก<br>เว็บตำรา Interactive สร้างจาก SUMMARY.md + สไลด์ต้นฉบับ 40 สไลด์ · แบบจำลองทั้งหมดเป็นแบบจำลองเชิงแนวคิดเพื่อการเรียนรู้</div>
+</main>
+
+<button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน"></button>
+
+<!-- Flashcards modal -->
+<div class="modal" id="fcModal" role="dialog" aria-modal="true" aria-label="บัตรคำ">
+  <div class="modal-scrim" data-close="fcModal"></div>
+  <div class="modal-panel">
+    <div class="modal-head"><div class="mh-ic" id="fcHeadIc"></div><div><b>บัตรคำทบทวน (Flashcards)</b><small>FLASHCARDS · KEY POINTS</small></div><button class="modal-close" data-close="fcModal" aria-label="ปิด"></button></div>
+    <div class="modal-body">
+      <div class="fc-progress"><i id="fcBar"></i></div>
+      <div class="fc-scene"><div class="fc-card" id="fcCard">
+        <div class="fc-face fc-front"><div class="fc-tag" id="fcTagF"></div><div class="fc-q" id="fcQ"></div><div class="fc-hint">แตะบัตรหรือกด “พลิกบัตร” เพื่อดูคำตอบ · ใช้ปุ่ม ← → เลื่อนบัตรได้</div></div>
+        <div class="fc-face fc-back"><div class="fc-tag" id="fcTagB"></div><div class="fc-a" id="fcA"></div><div class="fc-hint">แตะบัตรเพื่อ lậtกลับ</div></div>
+      </div></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn small" id="fcPrev">← ก่อนหน้า</button>
+      <button class="btn small primary" id="fcFlip">พลิกบัตร</button>
+      <button class="btn small" id="fcNext">ถัดไป →</button>
+      <button class="btn small" id="fcShuffle">สลับลำดับ</button>
+      <span class="fc-counter" id="fcCounter"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Quiz modal -->
+<div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-label="แบบทดสอบ">
+  <div class="modal-scrim" data-close="quizModal"></div>
+  <div class="modal-panel">
+    <div class="modal-head"><div class="mh-ic" id="quizHeadIc"></div><div><b>แบบทดสอบท้ายบท</b><small>QUIZ · 18 QUESTIONS</small></div><button class="modal-close" data-close="quizModal" aria-label="ปิด"></button></div>
+    <div class="modal-body" id="quizBody"></div>
+    <div class="modal-foot" id="quizFoot"></div>
+  </div>
+</div>
+
+<!-- Glossary modal -->
+<div class="modal" id="glosModal" role="dialog" aria-modal="true" aria-label="อภิธานศัพท์">
+  <div class="modal-scrim" data-close="glosModal"></div>
+  <div class="modal-panel" style="max-width:820px">
+    <div class="modal-head"><div class="mh-ic" id="glosHeadIc"></div><div><b>อภิธานศัพท์ (Glossary)</b><small>GLOSSARY · 68 TERMS</small></div><button class="modal-close" data-close="glosModal" aria-label="ปิด"></button></div>
+    <div class="modal-body">
+      <div class="glos-search"><span id="glosSearchIc"></span><input id="glosInput" type="text" placeholder="ค้นศัพท์อังกฤษหรือไทย… เช่น necrosis, พังผืด"></div>
+      <div class="glos-count" id="glosCount"></div>
+      <div class="gm-list" id="glosList"></div>
+    </div>
+  </div>
+</div>
+
+<noscript><div style="padding:100px 30px;text-align:center">เว็บตำรานี้ต้องเปิดใช้งาน JavaScript จึงจะแสดงผลและแบบจำลองได้</div></noscript>
+
+<script>
+"use strict";
+/* ============================================================
+   1) ICONS + HELPERS
+============================================================ */
+const ICONS = {
+  lung:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v7"/><path d="M10 8c0 4-1.5 5-4 6.5S3 18 3.5 20c2.5.5 5-.5 6-2 .8-1.2.5-6 .5-10z"/><path d="M14 8c0 4 1.5 5 4 6.5s3 3.5 2.5 5.5c-2.5.5-5-.5-6-2-.8-1.2-.5-6-.5-10z"/></svg>',
+  search:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  cards:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg>',
+  quiz:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5.1.7c0 1.7-2.5 2.2-2.5 3.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+  book:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/><path d="M9 7h7"/></svg>',
+  sun:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M19.5 4.5l-1.8 1.8M6.3 17.7l-1.8 1.8"/></svg>',
+  moon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
+  menu:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  star:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 6 6.4.6-4.8 4.3 1.4 6.3L12 16.4l-5.6 3.3 1.4-6.3L3 9.1l6.4-.6z"/></svg>',
+  warn:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r=".5" fill="currentColor"/></svg>',
+  play:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  reset:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V9H9"/></svg>',
+  up:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>',
+  flask:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>',
+  bolt:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+  eye:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+  arrow:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function $(id){return document.getElementById(id);}
+
+/* ============================================================
+   2) LESSON DATA — ครบ 40 สไลด์ตาม SUMMARY.md
+============================================================ */
+const SLIDES = [
+{n:1,ch:"intro",short:"หน้าปก · บทนำ",kicker:"COURSE COVER",title:"Introduction of Radiopathology (บทนำพยาธิวิทยาทางรังสี)",hero:true,blocks:[
+ {t:"key",html:"เป็นบทนำปูพื้นฐานความเข้าใจด้านพยาธิวิทยาและการประยุกต์ใช้กับการสร้างภาพทางรังสี สำหรับนักศึกษารังสีเทคนิค ชั้นปีที่ 2"}
+]},
+{n:2,ch:"intro",short:"วัตถุประสงค์การเรียนรู้",kicker:"LEARNING OBJECTIVES",title:"วัตถุประสงค์การเรียนรู้",blocks:[
+ {t:"p",html:"เมื่อจบบทเรียนนี้ นักศึกษาสามารถทำได้ 5 ประการ เพื่อเชื่อมโยงความรู้ด้านพยาธิวิทยาเข้ากับการปฏิบัติงานทางรังสีเทคนิคอย่างครบวงจร:"},
+ {t:"list",ordered:true,items:[
+  "อธิบายความหมายของ <b>Pathology (พยาธิวิทยา)</b> และ <b>Radiopathology (พยาธิวิทยาทางรังสี)</b> ได้",
+  "ใช้ศัพท์พื้นฐานทางพยาธิวิทยา และจำแนกประเภทของโรคได้อย่างถูกต้อง",
+  "อธิบายกลไกการตอบสนองของเซลล์ต่อการบาดเจ็บ การอักเสบ การซ่อมแซมเนื้อเยื่อ และลักษณะของเนื้องอกได้",
+  "จำแนกโรคแบบ <b>Additive disease (โรคที่เพิ่มความทึบรังสี)</b> และ <b>Destructive disease (โรคที่ลดความทึบรังสี)</b> พร้อมระบุแนวทางการปรับค่า Exposure factors (ปัจจัยการฉายรังสี) ได้อย่างเหมาะสม",
+  "อธิบายบทบาทและขอบเขตวิชาชีพของนักรังสีเทคนิค เมื่อตรวจพบพยาธิสภาพบนภาพรังสีได้"]},
+ {t:"key",html:"หัวใจสำคัญของบทเรียนมี 5 แกนหลัก คือ <b>นิยาม · ศัพท์และการจำแนกโรค · กลไกเซลล์และเนื้องอก · การปรับเทคนิคตามความทึบของโรค · ขอบเขตวิชาชีพ</b>"}
+]},
+{n:3,ch:"intro",short:"แผนการเรียน 120 นาที",kicker:"LESSON PLAN · 120 นาที",title:"ลำดับการเรียนวันนี้",blocks:[
+ {t:"p",html:"แผนการจัดการเรียนรู้ระยะเวลา 120 นาที แบ่งเนื้อหาเป็นช่วงเวลาอย่างเป็นระบบ ตั้งแต่การปูพื้นฐานไปจนถึงการฝึกปฏิบัติจากกรณีศึกษา"},
+ {t:"table",head:["ช่วงเวลา","หัวข้อ"],rows:[
+  ["0–10 นาที","เปิดบทเรียน: Radiopathology คืออะไร และทำไมต้องเรียน"],
+  ["10–30 นาที","บทที่ 01 ศัพท์พื้นฐานทางพยาธิวิทยา และการจำแนกโรค"],
+  ["30–55 นาที","บทที่ 02 การตอบสนองของเซลล์ การอักเสบ และการซ่อมแซม"],
+  ["55–70 นาที","บทที่ 03 เนื้องอก (Neoplasia)"],
+  ["70–80 นาที","พักเบรก 10 นาที"],
+  ["80–105 นาที","บทที่ 04 พยาธิสภาพบนภาพรังสี: โรคแบบ Additive และ Destructive"],
+  ["105–120 นาที","บทที่ 05 บทบาทนักรังสีเทคนิค กรณีศึกษา และสรุปบทเรียน"]]},
+ {t:"key",html:"โครงสร้างการเรียนวางลำดับจากทฤษฎีพื้นฐาน (ศัพท์และกลไกโรค) ไปสู่การประยุกต์ใช้จริงบนภาพรังสีและการตัดสินใจทางคลินิก"}
+]},
+{n:4,ch:"intro",short:"คำถามชวนคิด",kicker:"คำถามชวนคิด",title:"ผู้ป่วย 2 คน เทคนิคเดียวกัน — ภาพจะเหมือนกันไหม?",blocks:[
+ {t:"note",html:"ผู้ป่วยสองรายถ่ายภาพรังสีทรวงอกท่า <b>Chest PA (Posteroanterior: ท่าถ่ายทรวงอกจากด้านหลังไปด้านหน้า)</b> ด้วยเทคนิคการฉายรังสีค่าเดียวกัน แต่รายหนึ่งมีภาวะ <b>Pleural effusion (ภาวะมีน้ำในช่องเยื่อหุ้มปอด)</b> อีกรายหนึ่งเป็น <b>Emphysema (โรคถุงลมโป่งพอง)</b> — ภาพรังสีที่ได้จะออกมาเหมือนกันหรือไม่?"},
+ {t:"p",html:"คำถามนี้ปูทางสู่บทที่ 04: ภาวะมีน้ำในช่องเยื่อหุ้มปอดทำให้รังสีผ่านได้<b>ยากขึ้น</b> (ภาพขาว / ตัวรับภาพได้รับรังสีน้อยเกินไป) ส่วนภาวะถุงลมโป่งพองมีอากาศคั่งมากทำให้รังสีผ่านได้<b>ง่ายขึ้น</b> (ภาพดำ / ได้รับรังสีมากเกินไป) ดังนั้นภาพจึงออกมา<b>ไม่เหมือนกันอย่างแน่นอน</b> — ลองพิสูจน์ด้วยแบบจำลอง X-ray ในสไลด์ 33 ได้เลย"},
+ {t:"key",html:"พยาธิสภาพที่ต่างกันส่งผลต่อการดูดกลืนรังสีต่างกัน แม้ใช้เทคนิคถ่ายภาพค่าเดียวกัน ภาพรังสีที่ได้จะแตกต่างกันอย่างชัดเจน"}
+]},
+{n:5,ch:"intro",short:"นิยาม Pathology / Radiopathology",kicker:"DEFINITION",title:"Pathology และ Radiopathology คืออะไร",blocks:[
+ {t:"terms",items:[
+  {en:"Pathology",th:"พยาธิวิทยา",d:"รากศัพท์ภาษากรีก: pathos (ความทุกข์/โรค) + logos (การศึกษา) — การศึกษาสาเหตุ กลไก และการเปลี่ยนแปลงทั้งโครงสร้างและหน้าที่ของเซลล์ เนื้อเยื่อ และอวัยวะเมื่อเกิดโรค"},
+  {en:"Radiographic pathology",th:"พยาธิวิทยาทางรังสี",d:"การศึกษาโรคและพยาธิสภาพตามลักษณะที่ปรากฏบนภาพทางการแพทย์ เชื่อมความรู้กายวิภาคศาสตร์ สรีรวิทยา และพยาธิวิทยา เข้ากับเทคนิคการสร้างภาพทางการแพทย์"}]},
+ {t:"note",html:"<b>ข้อควรระวังด้านบริบท:</b> ในบางบริบท Radiopathology อาจหมายถึง <b>Radiation pathology (พยาธิสภาพที่เกิดจากรังสี)</b> ซึ่งเชื่อมโยงกับวิชา Radiobiology (รังสีชีววิทยา) — แต่บทเรียนนี้มุ่งเน้นความหมายแบบ <b>Radiographic pathology</b> เป็นหลัก"},
+ {t:"key",html:"Pathology ศึกษาสาเหตุ กลไก และการเปลี่ยนแปลงของโรค ส่วน Radiographic pathology ศึกษา<b>การแสดงออกของโรคบนภาพถ่ายทางการแพทย์</b> เพื่อเชื่อมโยงกับเทคนิคการสร้างภาพ"}
+]},
+{n:6,ch:"intro",short:"ทำไมต้องเรียน",kicker:"WHY IT MATTERS",title:"ทำไมนักรังสีเทคนิคต้องเรียน Radiopathology",blocks:[
+ {t:"numcards",items:[
+  {title:"เลือกเทคนิคได้เหมาะสม",d:"โรคหลายชนิดเปลี่ยนความหนาแน่นของเนื้อเยื่อ จึงต้องปรับ Exposure factors (ปัจจัยการฉายรังสี) ให้สอดคล้องกับพยาธิสภาพ เพื่อให้ได้ภาพคุณภาพเหมาะแก่การวินิจฉัย"},
+  {title:"เลือกท่าและโปรโตคอลถูกต้อง",d:"เช่น ท่า Upright (ท่ายืน/นั่งตัวตรง) หรือ Decubitus (ท่านอนตะแคงฉายรังสีแนวราบ) เพื่อแสดง Air-fluid level (ระดับรอยต่ออากาศ–ของเหลว) หรือเลือก Protocol CT ให้ตรงกับข้อบ่งชี้ทางคลินิก"},
+  {title:"ดูแลผู้ป่วยอย่างปลอดภัย",d:"เข้าใจความเจ็บปวด ข้อจำกัดในการเคลื่อนไหวร่างกาย และความเสี่ยงในการแพร่กระจายเชื้อของผู้ป่วยแต่ละโรค"},
+  {title:"สื่อสารกับทีมสุขภาพ",d:"ใช้ศัพท์ทางการแพทย์ได้ถูกต้องแม่นยำ และแจ้ง Critical findings (ผลตรวจวิกฤตที่ต้องรายงานด่วน) ให้แพทย์ทราบตามแนวทางของหน่วยงาน"}]},
+ {t:"key",html:"ความรู้พยาธิวิทยาช่วยให้ปฏิบัติงานได้ครบ 4 มิติ: <b>ปรับเทคนิคแม่นยำ · เลือกท่า/โปรโตคอลตรงจุด · ดูแลผู้ป่วยปลอดภัย · สื่อสารกับทีมแพทย์อย่างมีประสิทธิภาพ</b>"}
+]},
+{n:7,ch:"ch1",divider:{num:"01",title:"ศัพท์พื้นฐานทางพยาธิวิทยา",sub:"Basic terminology and classification of disease — ภาษาที่ใช้读懂ใบส่งตรวจและบรรยายโรค"},short:"เปิดบทที่ 01",blocks:[]},
+{n:8,ch:"ch1",short:"Disease · Etiology · Pathogenesis · Lesion",kicker:"01 · TERMINOLOGY",title:"โรค สาเหตุ กลไก และรอยโรค",blocks:[
+ {t:"terms",items:[
+  {en:"Disease",th:"โรค",d:"ภาวะที่โครงสร้างหรือหน้าที่การทำงานของร่างกายผิดไปจากปกติ ส่งผลให้ Homeostasis (ภาวะธำรงดุลของร่างกาย) เสียสมดุล"},
+  {en:"Etiology",th:"สาเหตุของโรค",d:"ปัจจัยที่ทำให้เกิดโรค เช่น เชื้อโรค พันธุกรรม การบาดเจ็บ สารเคมี รังสี หรือในบางกรณีไม่ทราบสาเหตุ"},
+  {en:"Pathogenesis",th:"กลไกการเกิดโรค",d:"ลำดับเหตุการณ์และกระบวนการทางชีววิทยา ตั้งแต่ร่างกายได้รับสาเหตุของโรค จนเกิดการเปลี่ยนแปลงของเซลล์และอวัยวะ"},
+  {en:"Lesion",th:"รอยโรค",d:"การเปลี่ยนแปลงทางโครงสร้างของเนื้อเยื่อ/อวัยวะที่เกิดจากโรค ซึ่งรอยโรคหลายชนิดมองเห็นได้บนภาพทางรังสี"}]},
+ {t:"flow",id:"flowDisease",label:"ลำดับการเกิดโรค",steps:[
+  {h:"Etiology (สาเหตุ)",s:"เชื้อโรค พันธุกรรม รังสี ฯลฯ"},
+  {h:"Pathogenesis (กลไก)",s:"ลำดับเหตุการณ์ตั้งแต่ได้รับสาเหตุ"},
+  {h:"Disease (โรค)",s:"Homeostasis เสียสมดุล"},
+  {h:"Lesion (รอยโรค)",s:"ปรากฏบนโครงสร้างและภาพรังสี"}]},
+ {t:"key",html:"ลำดับความเชื่อมโยง: <b>Etiology → Pathogenesis → Disease (เสีย homeostasis) → Lesion (รอยโรคที่เห็นบนภาพรังสี)</b>"}
+]},
+{n:9,ch:"ch1",short:"Symptom · Sign · Syndrome",kicker:"01 · TERMINOLOGY",title:"Symptom, Sign และ Syndrome",blocks:[
+ {t:"terms",items:[
+  {en:"Symptom",th:"อาการ (Subjective)",d:"ข้อมูลเชิงอัตวิสัย — สิ่งที่ผู้ป่วยรู้สึกและบอกเล่าได้ เช่น ปวด เหนื่อย คลื่นไส้ เวียนศีรษะ"},
+  {en:"Sign",th:"อาการแสดง (Objective)",d:"ข้อมูลเชิงปรวิสัย — สิ่งที่ผู้ตรวจสังเกต วัด หรือตรวจพบได้ เช่น ไข้ ความดันโลหิตสูง เงาผิดปกติบนภาพรังสี"},
+  {en:"Syndrome",th:"กลุ่มอาการ",d:"กลุ่มของ signs และ symptoms ที่เกิดร่วมกันเป็นรูปแบบเฉพาะ เช่น Down syndrome (กลุ่มอาการดาวน์), Cushing syndrome (กลุ่มอาการคุชชิง)"}]},
+ {t:"note",html:"<b>ภาพทางรังสีให้ข้อมูลเป็น Sign</b> — ส่วน Symptom ได้จากประวัติในใบส่งตรวจและการซักถามผู้ป่วยโดยตรง"},
+ {t:"key",html:"แยกให้ชัด: <b>Symptom = ผู้ป่วยเล่า (subjective)</b> · <b>Sign = ผู้ตรวจพบ (objective)</b> รวมถึงเงาบนภาพรังสี"}
+]},
+{n:10,ch:"ch1",short:"Diagnosis · Prognosis · Complication · Sequela",kicker:"01 · TERMINOLOGY",title:"การวินิจฉัย การพยากรณ์ และผลที่ตามมา",blocks:[
+ {t:"terms",items:[
+  {en:"Diagnosis",th:"การวินิจฉัยโรค",d:"การระบุชื่อโรคจากประวัติ การตรวจร่างกาย ผลแล็บ และภาพทางรังสี — ดำเนินการโดยแพทย์/รังสีแพทย์เท่านั้น"},
+  {en:"Prognosis",th:"การพยากรณ์โรค",d:"การคาดการณ์ผลลัพธ์ แนวโน้มการดำเนินโรค และโอกาสที่จะหายของผู้ป่วย"},
+  {en:"Complication",th:"ภาวะแทรกซ้อน",d:"ปัญหาใหม่ที่แทรกเข้ามาระหว่างการดำเนินโรคหรือระหว่างการรักษา เช่น Pneumonia (ปอดอักเสบ) หลังผ่าตัด"},
+  {en:"Sequela (พหูพจน์ Sequelae)",th:"ผลตามมา",d:"ความผิดปกติที่หลงเหลืออยู่หลังจากโรคหลักหายแล้ว เช่น อัมพาตครึ่งซีกหลัง Stroke (โรคหลอดเลือดสมอง)"}]},
+ {t:"key",html:"<b>Complication</b> เกิด “ระหว่าง” โรคดำเนินอยู่หรือระหว่างรักษา ส่วน <b>Sequela</b> คือความผิดปกติที่ “หลงเหลือหลังโรคหายแล้ว”"}
+]},
+{n:11,ch:"ch1",short:"การดำเนินของโรค",kicker:"01 · COURSE OF DISEASE",title:"การดำเนินของโรค (Course of disease)",blocks:[
+ {t:"table",head:["คำศัพท์","ความหมาย","ตัวอย่าง"],rows:[
+  ["Acute (เฉียบพลัน)","เกิดเร็ว อาการชัด ระยะเวลาสั้น","Acute appendicitis (ไส้ติ่งอักเสบเฉียบพลัน)"],
+  ["Chronic (เรื้อรัง)","ค่อยเป็นค่อยไป ระยะเวลานาน","Chronic bronchitis (หลอดลมอักเสบเรื้อรัง), Osteoarthritis (ข้อเสื่อม)"],
+  ["Remission (ระยะสงบ/ทุเลา)","อาการทุเลาลงหรือหายไปชั่วคราว","Leukemia (มะเร็งเม็ดเลือดขาว) หลังได้รับเคมีบำบัด"],
+  ["Exacerbation (อาการกำเริบ)","อาการของโรคเดิมกำเริบ รุนแรงขึ้น","COPD (โรคปอดอุดกั้นเรื้อรัง) with acute exacerbation"],
+  ["Relapse (การกลับเป็นซ้ำ)","โรคกลับมาเป็นซ้ำหลังจากเคยทุเลาแล้ว","มะเร็งกลับเป็นซ้ำหลังการรักษา"]]},
+ {t:"key",html:"แยก <b>Exacerbation</b> (โรคเดิมที่ยังไม่หายขาดกำเริบรุนแรงขึ้น) ออกจาก <b>Relapse</b> (โรคกลับมาเป็นใหม่หลังจากเคยทุเลา/สงบไปแล้ว)"}
+]},
+{n:12,ch:"ch1",short:"ที่มาของโรค",kicker:"01 · ORIGIN OF DISEASE",title:"ศัพท์บอกที่มาของโรค 6 คำ",blocks:[
+ {t:"terms",items:[
+  {en:"Congenital",th:"แต่กำเนิด",d:"ความผิดปกติที่มีตั้งแต่แรกเกิด แต่อาจไม่ได้เกิดจากกรรมพันธุ์ เช่น Cleft palate (เพดานโหว่)"},
+  {en:"Hereditary",th:"ทางพันธุกรรม",d:"โรคที่ถ่ายทอดผ่านสารพันธุกรรมจากพ่อแม่สู่ลูก เช่น Hemophilia (โรคเลือดไหลไม่หยุด)"},
+  {en:"Acquired",th:"เกิดขึ้นภายหลังกำเนิด",d:"เกิดหลังคลอดจากปัจจัยภายนอก เช่น Fracture (กระดูกหัก)"},
+  {en:"Idiopathic",th:"ไม่ทราบสาเหตุ",d:"ไม่สามารถระบุสาเหตุแน่ชัดได้ เช่น Idiopathic scoliosis (กระดูกสันหลังคดโดยไม่ทราบสาเหตุ)"},
+  {en:"Iatrogenic",th:"เกิดจากการรักษาทางการแพทย์",d:"ผลสืบเนื่องจากการรักษา/หัตถการ เช่น Pneumothorax (ลมรั่วในช่องเยื่อหุ้มปอด) หลังใส่ Central line (สายสวนหลอดเลือดดำส่วนกลาง)"},
+  {en:"Nosocomial",th:"ติดเชื้อในโรงพยาบาล (Hospital-acquired)",d:"การติดเชื้อที่ได้รับขณะรักษาในสถานพยาบาล เช่น การติดเชื้อ MRSA (เชื้อแบคทีเรียดื้อยาเมทิซิลลิน)"}]},
+ {t:"note",html:"หมายเหตุจากต้นฉบับ: ข้อความบนสไลด์พิมพ์ว่า “latrogenic” (ตัว L) — ตามศัพท์แพทย์ที่ถูกต้องคือ <b>Iatrogenic</b> (ตัว I)"},
+ {t:"key",html:"แยก <b>Congenital</b> (มีตั้งแต่เกิด แต่อาจไม่เป็นกรรมพันธุ์) ออกจาก <b>Hereditary</b> (ถ่ายทอดทางพันธุกรรม) และจำศัพท์คลินิก <b>Iatrogenic</b> (จากหัตถการแพทย์) กับ <b>Nosocomial</b> (ติดเชื้อในโรงพยาบาล)"}
+]},
+{n:13,ch:"ch1",short:"วิทยาการระบาด",kicker:"01 · EPIDEMIOLOGY",title:"ศัพท์ทางวิทยาการระบาด",blocks:[
+ {t:"p",html:"<b>Epidemiology (วิทยาการระบาด)</b> — การศึกษาการกระจายตัวและปัจจัยต่าง ๆ ที่เกี่ยวข้องกับการเกิดโรคในกลุ่มประชากร พร้อมดัชนีชี้วัดสำคัญ 4 ตัว:"},
+ {t:"terms",items:[
+  {en:"Incidence",th:"อุบัติการณ์",d:"จำนวนผู้ป่วย “รายใหม่” ที่เกิดขึ้นในช่วงเวลาที่กำหนด"},
+  {en:"Prevalence",th:"ความชุก",d:"จำนวนผู้ป่วย “ทั้งหมด” (ทั้งรายเก่าและรายใหม่) ณ ช่วงเวลาใดเวลาหนึ่ง"},
+  {en:"Morbidity",th:"อัตราการเจ็บป่วย",d:"อัตราการเจ็บป่วยด้วยโรคนั้น ๆ ในประชากร"},
+  {en:"Mortality",th:"อัตราการเสียชีวิต",d:"อัตราการเสียชีวิตจากโรคนั้น ๆ ในประชากร"}]},
+ {t:"key",html:"<b>Incidence</b> นับเฉพาะรายใหม่ · <b>Prevalence</b> นับทั้งเก่าและใหม่ · <b>Morbidity</b> = การเจ็บป่วย · <b>Mortality</b> = การเสียชีวิต"}
+]},
+{n:14,ch:"ch1",short:"การจำแนกโรค 6 หมวด",kicker:"01 · CLASSIFICATION",title:"การจำแนกประเภทของโรค 6 หมวด",blocks:[
+ {t:"table",head:["หมวดโรค","ลักษณะ","ตัวอย่าง"],rows:[
+  ["Congenital / Hereditary (แต่กำเนิด/พันธุกรรม)","ผิดปกติตั้งแต่กำเนิด หรือจากพันธุกรรม","Spina bifida (กระดูกสันหลังโหว่แต่กำเนิด), Hip dysplasia (ข้อสะโพกเจริญผิดปกติ)"],
+  ["Inflammatory (การอักเสบ)","การอักเสบ ทั้งติดเชื้อและไม่ติดเชื้อ","Pneumonia (ปอดอักเสบ), Osteomyelitis (กระดูกอักเสบติดเชื้อ)"],
+  ["Degenerative (ความเสื่อม)","การเสื่อมตามอายุหรือการใช้งาน","Osteoarthritis (ข้อเสื่อม), Atherosclerosis (หลอดเลือดแดงแข็ง)"],
+  ["Metabolic (เมแทบอลิซึม)","ความผิดปกติของเมแทบอลิซึมหรือฮอร์โมน","Osteoporosis (กระดูกพรุน), Gout (โรคเกาต์)"],
+  ["Traumatic (การบาดเจ็บ)","การบาดเจ็บจากแรงภายนอก","Fracture (กระดูกหัก), Dislocation (ข้อเคลื่อนหลุด)"],
+  ["Neoplastic (เนื้องอก)","การเจริญเติบโตผิดปกติของเซลล์","Lung cancer (มะเร็งปอด), Osteosarcoma (มะเร็งกระดูก)"]]},
+ {t:"key",html:"หมวดโรคหลัก 6 กลุ่มช่วยให้<b>จัดระบบความคิดและคาดการณ์ลักษณะภาพรังสี</b>ของโรคในระบบต่าง ๆ ได้ง่ายขึ้น"}
+]},
+{n:15,ch:"ch2",divider:{num:"02",title:"การตอบสนองของเซลล์และเนื้อเยื่อ",sub:"Cellular adaptation, injury, inflammation and repair — ต้นกำเนิดของพยาธิสภาพที่เห็นบนภาพ"},short:"เปิดบทที่ 02",blocks:[]},
+{n:16,ch:"ch2",short:"การปรับตัวของเซลล์ + LAB",kicker:"02 · CELLULAR ADAPTATION",title:"การปรับตัวของเซลล์ 5 รูปแบบ",blocks:[
+ {t:"p",html:"เมื่อเซลล์เผชิญสิ่งกระตุ้นหรือความเครียดทางสรีรวิทยาและพยาธิสภาพ เซลล์จะพยายามปรับตัวเพื่อรักษาสภาพการทำงานให้คงอยู่ได้ แบ่งเป็น 5 รูปแบบหลัก:"},
+ {t:"table",head:["คำศัพท์","ความหมาย","ตัวอย่าง"],rows:[
+  ["Atrophy (การฝ่อลีบ)","เซลล์หรืออวัยวะมีขนาดเล็กลง","กล้ามเนื้อลีบหลังใส่เฝือกนาน"],
+  ["Hypertrophy (การโตเกิน)","เซลล์แต่ละเซลล์มีขนาดใหญ่ขึ้น","หัวใจห้องล่างซ้ายโตจากความดันโลหิตสูง"],
+  ["Hyperplasia (การเพิ่มจำนวน)","จำนวนเซลล์เพิ่มขึ้น","Benign prostatic hyperplasia (BPH: ต่อมลูกหมากโตชนิดไม่ร้ายแรง)"],
+  ["Metaplasia (การเปลี่ยนชนิดเซลล์)","เซลล์โตเต็มวัยชนิดหนึ่งเปลี่ยนเป็นอีกชนิดหนึ่งเพื่อทนต่อสิ่งระคายเคือง","เยื่อบุหลอดลมผู้สูบบุหรี่: Columnar (เยื่อบุทรงสูง) → Squamous (เยื่อบุแบน)"],
+  ["Dysplasia (การเจริญผิดปกติ)","รูปร่าง ขนาด การเรียงตัวผิดปกติ อาจนำไปสู่มะเร็ง","Cervical dysplasia (เซลล์ปากมดลูกเจริญผิดปกติ)"]]},
+ {t:"sim",id:"cell"},
+ {t:"p",html:"<span class='mut'>คำอธิบายแผนภาพต้นฉบับ: เปรียบเทียบเซลล์เยื่อบุบน Basement membrane (เยื่อฐาน) พร้อม Nucleus (นิวเคลียส) ของเซลล์ปกติ (Normal) เทียบกับภาวะทั้ง 5 แบบ — แบบจำลองด้านบน táiสร้างแผนภาพนี้ให้กดสลับดูได้ (เพิ่มเติมจากสไลด์ต้นฉบับ)</span>"},
+ {t:"key",html:"ออกสอบบ่อย: <b>Hypertrophy = ขนาดเซลล์ใหญ่ขึ้น</b> · <b>Hyperplasia = จำนวนเซลล์เพิ่มขึ้น</b> · และ <b>Dysplasia</b> เป็นภาวะที่มีความเสี่ยงพัฒนาไปเป็นมะเร็ง"}
+]},
+{n:17,ch:"ch2",short:"การบาดเจ็บ/ตายของเซลล์ + LAB",kicker:"02 · CELL INJURY",title:"การบาดเจ็บและการตายของเซลล์",blocks:[
+ {t:"p",html:"หากสิ่งกระตุ้นรุนแรงเกินขีดความสามารถในการปรับตัว เซลล์จะเข้าสู่ภาวะบาดเจ็บและอาจตายในที่สุด สาเหตุสำคัญ: <b>การขาดออกซิเจน สารเคมี เชื้อโรค ระบบภูมิคุ้มกัน ปัจจัยทางกายภาพ รวมถึงรังสี</b>"},
+ {t:"terms",items:[
+  {en:"Reversible injury",th:"การบาดเจ็บที่กลับคืนได้",d:"เซลล์บวม (Cellular swelling) และไขมันสะสมในเซลล์ (Fatty change) — กลับเป็นปกติได้หากกำจัดสาเหตุออกไป"},
+  {en:"Irreversible injury",th:"การบาดเจ็บที่กลับคืนไม่ได้",d:"เซลล์ตายผ่าน 2 กลไก: Necrosis (ตายแบบมีการอักเสบ) และ Apoptosis (ตายแบบโปรแกรม ไม่มีการอักเสบ)"}]},
+ {t:"sim",id:"injury"},
+ {t:"p",html:"<span class='mut'>คำอธิบายแผนภาพต้นฉบับ: Normal cell ↔ Adapted และ ↔ Reversible injury (ลูกศรไปกลับ = ฟื้นคืนได้) แต่ Reversible → Irreversible → Cell death เป็นลูกศรทางเดียว และมีความเสียหายรุนแรงจาก Normal → Cell death ได้ทันที</span>"},
+ {t:"table",head:["ชนิดของ Necrosis","พบบ่อยใน"],rows:[
+  ["Coagulative (เนื้อตายแบบจับตัวแข็ง)","หัวใจหรือไตขาดเลือด (Infarct: เนื้อตายจากการขาดเลือด)"],
+  ["Liquefactive (เนื้อตายแบบเหลว)","สมองขาดเลือด และฝี (Abscess)"],
+  ["Caseous (เนื้อตายคล้ายเนยแข็ง)","วัณโรค (Tuberculosis)"],
+  ["Fat necrosis (เนื้อตายของไขมัน)","ตับอ่อนอักเสบ เต้านม — อาจมีหินปูนเกาะ (Calcification) เห็นบนภาพรังสี"],
+  ["Gangrene (เนื้อเน่าตาย)","เนื้อตายบริเวณแขนขา เช่น เท้าเบาหวาน"]]},
+ {t:"key",html:"แยก <b>Necrosis (มีการอักเสบ)</b> ออกจาก <b>Apoptosis (ตายแบบโปรแกรม ไม่มีการอักเสบ)</b> และจำ Necrosis 5 ชนิด โดยเฉพาะ <b>Caseous ในวัณโรค</b> และ <b>Fat necrosis ที่อาจมีหินปูน</b>บนภาพรังสี"}
+]},
+{n:18,ch:"ch2",short:"Cardinal signs การอักเสบ",kicker:"02 · INFLAMMATION",title:"Cardinal signs ของการอักเสบ",blocks:[
+ {t:"p",html:"<b>Inflammation (การอักเสบ)</b> คือการตอบสนองของเนื้อเยื่อที่มีหลอดเลือด ต่อการบาดเจ็บหรือการติดเชื้อ เพื่อ<b>กำจัดสาเหตุและเริ่มการซ่อมแซม</b> — อาการแสดงหลัก 5 ประการ (Cardinal signs):"},
+ {t:"chips",items:[["แดง","Redness"],["ร้อน","Heat"],["บวม","Swelling"],["ปวด","Pain"],["สูญเสียหน้าที่","Loss of function"]]},
+ {t:"flow",id:"flowInflam",label:"กลไกหลอดเลือด → อาการแสดง (กดเล่นลำดับได้)",steps:[
+  {h:"Capillary dilatation (หลอดเลือดฝอยขยายตัว) → Increased blood flow (เลือดไหลเวียนเพิ่ม)",s:"เกิดอาการ Heat (ร้อน) และ Redness (แดง)"},
+  {h:"Increased capillary permeability (ผนังหลอดเลือดซึมผ่านเพิ่ม) → Extravasation of fluid (ของเหลวรั่วออก)",s:"เกิดอาการ Swelling (บวม) และ Pain / Tenderness (ปวด/กดเจ็บ)"},
+  {h:"Slowing of flow (เลือดไหลช้าลง) → Attraction of leukocytes (ดึงดูดเม็ดเลือดขาว)",s:"Migration of white cells to site of necrosis (เม็ดเลือดขาวเคลื่อนสู่บริเวณเนื้อตาย)"},
+  {h:"Systemic response (การตอบสนองทั่วร่างกาย)",s:"เกิด Fever (ไข้) และ Leukocytosis (เม็ดเลือดขาวในเลือดสูง)"}]},
+ {t:"p",html:"<b>บนภาพรังสี:</b> การอักเสบมักเห็นเป็น Soft tissue swelling (เนื้อเยื่ออ่อนบวม) มีน้ำหรือหนองสะสม (ทึบขึ้น) หรือการสลายของกระดูกเมื่อติดเชื้อนาน เช่น <b>Osteomyelitis (กระดูกอักเสบติดเชื้อ)</b>"},
+ {t:"key",html:"เข้าใจกลไกหลอดเลือดที่ก่อให้เกิด <b>5 Cardinal signs</b> และการแสดงออกบนภาพรังสี: เนื้อเยื่ออ่อนบวม · น้ำ/หนองทึบขึ้น · กระดูกถูกทำลายเมื่อเรื้อรัง"}
+]},
+{n:19,ch:"ch2",short:"Acute vs Chronic inflammation",kicker:"02 · INFLAMMATION",title:"Acute และ Chronic inflammation",blocks:[
+ {t:"table",head:["ลักษณะ","Acute (เฉียบพลัน)","Chronic (เรื้อรัง)"],rows:[
+  ["ระยะเวลา","นาที ถึง วัน","สัปดาห์ ถึง ปี"],
+  ["เซลล์เด่น","Neutrophil (นิวโทรฟิล)","Lymphocyte (ลิมโฟไซต์), Macrophage (แมคโครฟาจ), Plasma cell (พลาสมาเซลล์)"],
+  ["ลักษณะเด่น","บวม แดง มี Exudate (สารน้ำอักเสบ)","Fibrosis (พังผืด), Granuloma, เนื้อเยื่อถูกทำลาย"],
+  ["ตัวอย่าง","Acute appendicitis","Tuberculosis (วัณโรค), Rheumatoid arthritis (ข้ออักเสบรูมาตอยด์)"]]},
+ {t:"terms",items:[
+  {en:"Abscess",th:"ฝี",d:"หนองที่สะสมอยู่ภายในโพรงเนื้อเยื่อ มีขอบเขตชัดเจน"},
+  {en:"Granuloma",th:"แกรนูโลมา",d:"กลุ่ม Macrophage ล้อมรอบสิ่งแปลกปลอม/เชื้อที่กำจัดยาก อาจมีหินปูนเกาะเป็น Calcified granuloma เห็นเป็นจุดขาวบนภาพรังสี"}]},
+ {t:"key",html:"จำเซลล์เด่นให้แม่น: <b>Acute = Neutrophil</b> · <b>Chronic = Lymphocyte, Macrophage, Plasma cell</b>"}
+]},
+{n:20,ch:"ch2",short:"การหายและซ่อมแซม",kicker:"02 · HEALING AND REPAIR",title:"การหายและการซ่อมแซมของเนื้อเยื่อ",blocks:[
+ {t:"terms",items:[
+  {en:"Regeneration",th:"การสร้างทดแทนแบบเดิม",d:"เซลล์ชนิดเดิมแบ่งตัวมาแทนที่ เนื้อเยื่อกลับมาทำหน้าที่ได้ เช่น ผิวหนัง ตับ กระดูก"},
+  {en:"Fibrosis (Scar)",th:"การซ่อมแซมด้วยพังผืด",d:"เนื้อเยื่อเกี่ยวพันเข้ามาแทนที่ เมื่อเซลล์เดิมสร้างใหม่ไม่ได้หรือโครงสร้างเสียหายรุนแรง เช่น กล้ามเนื้อหัวใจหลัง Infarction"}]},
+ {t:"p",html:"<b>ปัจจัยที่ทำให้แผลหายช้า:</b> อายุมาก · ภาวะทุพโภชนาการ · เลือดไปเลี้ยงไม่ดี · การติดเชื้อ · เบาหวาน · การใช้ยาสเตียรอยด์"},
+ {t:"p",html:"<b>บนภาพรังสี:</b> การสร้าง Callus (กระดูกใหม่ที่เชื่อมรอยหัก) ในกระดูกหัก · Fibrosis (พังผืด) ในปอด · Adhesion (พังผืดยึดติด) ในช่องท้อง"},
+ {t:"key",html:"<b>Regeneration</b> ได้เนื้อเยื่อและหน้าที่เดิมคืนมา ส่วน <b>Fibrosis</b> แทนที่ด้วยพังผืดที่ไม่ทำหน้าที่เดิม — ทั้งคู่มีร่องรอยบนภาพรังสี เช่น callus และ lung fibrosis"}
+]},
+{n:21,ch:"ch2",short:"ความผิดปกติของน้ำ/เลือด",kicker:"02 · HEMODYNAMIC DISORDERS",title:"ความผิดปกติของน้ำและการไหลเวียนเลือด",blocks:[
+ {t:"terms",items:[
+  {en:"Edema",th:"ภาวะบวมน้ำ",d:"ของเหลวสะสมมากผิดปกติในช่องว่างระหว่างเซลล์ เช่น Pulmonary edema (น้ำท่วมปอด)"},
+  {en:"Ischemia",th:"ภาวะขาดเลือด",d:"เลือดไปเลี้ยงเนื้อเยื่อไม่เพียงพอ เช่น Peripheral arterial disease (หลอดเลือดแดงส่วนปลายตีบตัน)"},
+  {en:"Infarction",th:"เนื้อเยื่อตายจากการขาดเลือด",d:"เนื้อเยื่อตายเพราะขาดเลือดรุนแรง/ยาวนาน เช่น Myocardial infarction (กล้ามเนื้อหัวใจตาย), Stroke (โรคหลอดเลือดสมอง)"},
+  {en:"Thrombus",th:"ลิ่มเลือดอุดตันประจำที่",d:"ก้อนลิ่มเลือดก่อตัวและติดอยู่ภายในหลอดเลือด เช่น Deep vein thrombosis (DVT: ลิ่มเลือดในหลอดเลือดดำส่วนลึก)"},
+  {en:"Embolus",th:"สิ่งหลุดอุดหลอดเลือด",d:"ลิ่มเลือด/สิ่งแปลกปลอมหลุดลอยไปตามกระแสเลือดแล้วไปอุดที่อื่น เช่น Pulmonary embolism (ลิ่มเลือดอุดหลอดเลือดปอด)"},
+  {en:"Hemorrhage",th:"ภาวะเลือดออก",d:"เลือดไหลออกนอกหลอดเลือด เช่น Intracranial hemorrhage (เลือดออกในกะโหลกศีรษะ)"}]},
+ {t:"key",html:"คู่ศัพท์สำคัญ: <b>Ischemia (ขาดเลือดแต่ยังไม่ตาย) vs Infarction (ขาดเลือดจนตายแล้ว)</b> · <b>Thrombus (ติดอยู่กับที่) vs Embolus (หลุดลอยไปอุดที่อื่น)</b>"}
+]},
+{n:22,ch:"ch3",divider:{num:"03",title:"เนื้องอก (Neoplasia)",sub:"Benign vs malignant, naming, spread and staging — ศัพท์ที่พบประจำในใบส่งตรวจ"},short:"เปิดบทที่ 03",blocks:[]},
+{n:23,ch:"ch3",short:"Benign vs Malignant",kicker:"03 · NEOPLASIA",title:"Benign และ Malignant neoplasm",blocks:[
+ {t:"p",html:"<b>Neoplasm (เนื้องอก)</b> คือการเจริญของเซลล์ที่ผิดปกติ ไม่ถูกควบคุม และไม่ขึ้นกับความต้องการทางสรีรวิทยาของร่างกาย"},
+ {t:"flow",id:"flowNeo",label:"กลไกการเกิดเซลล์เนื้องอก (กดเล่นลำดับได้)",steps:[
+  {h:"Cancerous agents (สาร/ปัจจัยก่อมะเร็ง) กระทำต่อ Normal cell (เซลล์ปกติ)",s:""},
+  {h:"Cellular DNA damage (ความเสียหายต่อดีเอ็นเอของเซลล์)",s:""},
+  {h:"Activation of over-active oncogenes (ยีนก่อมะเร็งทำงานเกิน) + Inactivation of tumor-suppressing genes (ยีนต้านมะเร็งถูกยับยั้ง)",s:"ความผิดปกติของยีน 2 ด้าน"},
+  {h:"Unregulated cell growth & differentiation (การเจริญและการเปลี่ยนแปลงหน้าที่ที่ควบคุมไม่ได้)",s:""},
+  {h:"Neoplastic cell (เซลล์เนื้องอก)",s:""}]},
+ {t:"table",head:["ลักษณะ","Benign (ไม่ร้ายแรง)","Malignant (ร้ายแรง/มะเร็ง)"],rows:[
+  ["อัตราการเจริญ","ช้า","เร็ว"],
+  ["ขอบเขต","ชัด มักมีแคปซูลหุ้ม","ไม่ชัด ลุกลามเนื้อเยื่อรอบข้าง"],
+  ["Differentiation (ความคล้ายเซลล์ปกติ)","ดี คล้ายเซลล์ปกติ","น้อย ถึงไม่มี — Anaplasia (สูญเสียลักษณะจำเพาะของเซลล์ปกติ)"],
+  ["การแพร่กระจาย","ไม่แพร่กระจาย","แพร่กระจายได้ (Metastasis)"],
+  ["การกลับเป็นซ้ำ","พบน้อย","พบบ่อยกว่า"]]},
+ {t:"key",html:"เกณฑ์สำคัญที่สุดของ Malignant: <b>การลุกลามเนื้อเยื่อข้างเคียงและการแพร่กระจาย (Metastasis)</b> — กลไกหลักเกิดจาก oncogenes ทำงานเกิน + tumor-suppressing genes สูญเสียหน้าที่"}
+]},
+{n:24,ch:"ch3",short:"การตั้งชื่อเนื้องอก",kicker:"03 · NOMENCLATURE",title:"หลักการตั้งชื่อเนื้องอก",blocks:[
+ {t:"terms",items:[
+  {en:"Benign: เนื้อเยื่อ + -oma",th:"เนื้องอกไม่ร้ายแรง",d:"Lipoma (เนื้องอกไขมัน), Osteoma (เนื้องอกกระดูก), Adenoma (เนื้องอกต่อม), Fibroma (เนื้องอกเนื้อเยื่อเส้นใย)"},
+  {en:"Carcinoma",th:"มะเร็งเยื่อบุ",d:"มะเร็งจากเซลล์เยื่อบุ (Epithelium) เช่น Squamous cell carcinoma, Adenocarcinoma — มักแพร่ทางท่อน้ำเหลืองบ่อย"},
+  {en:"Sarcoma",th:"มะเร็งเนื้อเยื่อเกี่ยวพัน",d:"มะเร็งจาก Mesenchymal tissue (เนื้อเยื่อมีเซนไคม์) เช่น Osteosarcoma, Chondrosarcoma, Liposarcoma — มักแพร่ทางกระแสเลือดบ่อย"}]},
+ {t:"note",html:"<b>ข้อยกเว้นที่ต้องจำ:</b> ลงท้าย -oma แต่เป็น “มะเร็งร้ายแรง” มี 4 ชนิด — <b>Lymphoma</b> (มะเร็งต่อมน้ำเหลือง) · <b>Melanoma</b> (มะเร็งผิวหนังเมลาโนมา) · <b>Multiple myeloma</b> (มะเร็งไขกระดูก) · <b>Seminoma</b> (มะเร็งอัณฑะชนิดเซมิโนมา)"},
+ {t:"key",html:"จำข้อยกเว้นทั้ง 4 ชื่อที่ลงท้าย <b>-oma</b> แต่เป็นมะเร็ง: <b>Lymphoma, Melanoma, Multiple myeloma, Seminoma</b>"}
+]},
+{n:25,ch:"ch3",short:"Metastasis",kicker:"03 · METASTASIS",title:"เส้นทางการแพร่กระจายของมะเร็ง 3 เส้นทาง",blocks:[
+ {t:"numcards",items:[
+  {title:"Lymphatic (ทางท่อน้ำเหลือง)",d:"แพร่ผ่านท่อน้ำเหลืองไปยังต่อมน้ำเหลืองใกล้เคียง — พบบ่อยใน Carcinoma"},
+  {title:"Hematogenous (ทางกระแสเลือด)",d:"แพร่ผ่านหลอดเลือดไปอวัยวะที่เลือดไปเลี้ยงมาก: ปอด ตับ กระดูก สมอง — พบบ่อยใน Sarcoma"},
+  {title:"Seeding (แพร่ในช่องว่างร่างกาย)",d:"เซลล์มะเร็งหลุดไปฝังตัวในโพรง/ช่องว่างของร่างกาย เช่น ช่องท้อง ช่องเยื่อหุ้มปอด"}]},
+ {t:"p",html:"<b>มะเร็งที่แพร่ไปกระดูกบ่อย 5 ชนิด:</b> เต้านม · ปอด · ต่อมลูกหมาก · ไต · ไทรอยด์ — รอยโรคบนภาพรังสีกระดูกมี 2 ลักษณะ:"},
+ {t:"terms",items:[
+  {en:"Osteolytic lesion",th:"รอยโรคสลายกระดูก",d:"กระดูกถูกทำลาย → ภาพรังสีดูโปร่ง/ดำขึ้น (Destructive)"},
+  {en:"Osteoblastic lesion",th:"รอยโรคสร้างกระดูก",d:"กระดูกหนาแน่นเพิ่มขึ้น → ภาพรังสีดูทึบ/ขาวขึ้น (Additive)"}]},
+ {t:"key",html:"<b>Carcinoma มักไปทางน้ำเหลือง · Sarcoma มักไปทางเลือด</b> — มะเร็งแพร่ไปกระดูกบ่อย: เต้านม ปอด ต่อมลูกหมาก ไต ไทรอยด์ (แสดงออกได้ทั้ง osteolytic และ osteoblastic)"}
+]},
+{n:26,ch:"ch3",short:"Grading & Staging (TNM)",kicker:"03 · GRADING AND STAGING",title:"Grading และ Staging",blocks:[
+ {t:"terms",items:[
+  {en:"Grading",th:"การแบ่งระดับความผิดปกติของเซลล์",d:"ดูชิ้นเนื้อใต้กล้องจุลทรรศน์โดยพยาธิแพทย์ ไล่จาก Well-differentiated (คล้ายเซลล์ปกติดี) ถึง Poorly differentiated (คล้ายเซลล์ปกติน้อยมาก)"},
+  {en:"Staging: ระบบ TNM",th:"การแบ่งระยะของโรค",d:"T (Tumor) — ขนาดและการลุกลามของก้อนปฐมภูมิ · N (Node) — การลุกลามไปต่อมน้ำเหลือง · M (Metastasis) — การแพร่กระจายไปอวัยวะไกล"}]},
+ {t:"p",html:"<b>บทบาทของภาพทางรังสี:</b> CT (Computed Tomography), MRI (Magnetic Resonance Imaging), PET/CT (Positron Emission Tomography/CT) และ Bone scan (สแกนกระดูกทางเวชศาสตร์นิวเคลียร์) เป็น<b>เครื่องมือหลักของ Staging</b> และการติดตามผลการรักษา"},
+ {t:"key",html:"<b>Grading</b> ดูเซลล์ใต้กล้องจุลทรรศน์โดยพยาธิแพทย์ · <b>Staging (TNM)</b> ดูขอบเขตทั่วร่างกายโดยอาศัยภาพทางรังสีเป็นเครื่องมือหลัก"}
+]},
+{n:27,ch:"ch4",divider:{num:"04",title:"พยาธิสภาพบนภาพรังสี",sub:"Radiographic densities, Hounsfield units, additive & destructive diseases — หัวใจของการประยุกต์ใช้ทางรังสีเทคนิค"},short:"เปิดบทที่ 04",blocks:[]},
+{n:28,ch:"ch4",short:"ความทึบ 5 ระดับ",kicker:"04 · RADIOGRAPHIC DENSITIES",title:"5 ความทึบพื้นฐานบนภาพรังสี",blocks:[
+ {t:"p",html:"ภาพรังสีเอกซ์เกิดจากความแตกต่างในการ<b>ลดทอนรังสี (Attenuation)</b> ของเนื้อเยื่อ ซึ่งขึ้นกับ 3 ปัจจัย: <b>เลขอะตอม (Z) · ความหนาแน่น (Density) · ความหนาของเนื้อเยื่อ (Thickness)</b> — กดแถบด้านล่างเพื่อดูรายละเอียดแต่ละความทึบ:"},
+ {t:"density"},
+ {t:"key",html:"เนื้อเยื่ออ่อนและของเหลวมีความทึบใกล้เคียงกัน (สีเทา) ทำให้<b>เอกซเรย์ธรรมดาแยกน้ำ เลือด และเนื้อเยื่ออ่อนได้ยาก</b> — นี่คือเหตุผลที่ CT และค่า HU สำคัญ (สไลด์ถัดไป)"}
+]},
+{n:29,ch:"ch4",short:"Hounsfield units + LAB",kicker:"04 · COMPUTED TOMOGRAPHY",title:"Hounsfield units (HU)",blocks:[
+ {t:"p",html:"CT ใช้ค่า <b>Hounsfield units (HU)</b> — ค่าตัวเลขแสดงการลดทอนรังสีของเนื้อเยื่อ<b>เทียบกับน้ำ (กำหนดให้น้ำ = 0)</b> ช่วยแยกน้ำ ไขมัน เลือด และหินปูน ซึ่งภาพรังสีทั่วไปแยกได้ยาก"},
+ {t:"table",head:["เนื้อเยื่อ","HU โดยประมาณ"],rows:[
+  ["อากาศ (Air)","−1000"],
+  ["ไขมัน (Fat)","−100 ถึง −50"],
+  ["น้ำ (Water)","0"],
+  ["เนื้อเยื่ออ่อน (Soft tissue)","+20 ถึง +80"],
+  ["เลือดออกใหม่ (Acute blood)","+50 ถึง +100"],
+  ["กระดูก (Bone)","+400 ถึง +1000 ขึ้นไป"]]},
+ {t:"sim",id:"hu"},
+ {t:"note",html:"ค่าในตารางเป็น<b>ช่วงโดยประมาณ</b> อาจต่างกันตามเครื่องและเทคนิค"},
+ {t:"key",html:"HU อ้างอิง<b>น้ำ = 0</b> และ<b>อากาศ = −1000</b> ช่วยแยกองค์ประกอบของรอยโรค (น้ำ ไขมัน เลือดออกเฉียบพลัน หินปูน) ได้แม่นยำกว่าเอกซเรย์ทั่วไป"}
+]},
+{n:30,ch:"ch4",short:"Additive vs Destructive",kicker:"04 · KEY CONCEPT",title:"Additive และ Destructive diseases",blocks:[
+ {t:"p",html:"แนวคิดแกนกลางของบทเรียน (และคำตอบของคำถามชวนคิดสไลด์ 4) — แบ่งโรคตามผลต่อการดูดกลืนรังสีเป็น 2 กลุ่ม:"},
+ {t:"terms",items:[
+  {en:"Additive disease ↑",th:"โรคที่เพิ่มความทึบรังสี",d:"เนื้อเยื่อหนาแน่นขึ้น หรือมีน้ำ/เนื้อเยื่อเพิ่ม → ลดทอนรังสีมากขึ้น รังสีผ่านยากขึ้น — ถ้าใช้เทคนิคเดิม ตัวรับภาพได้รับรังสีน้อยเกิน (Underexposed) → พิจารณา “เพิ่ม” exposure factors"},
+  {en:"Destructive disease ↓",th:"โรคที่ลดความทึบรังสี",d:"เนื้อเยื่อบางลง ความหนาแน่นลดลง หรือมีอากาศเพิ่ม → ลดทอนรังสีน้อยลง รังสีผ่านง่ายขึ้น — ถ้าใช้เทคนิคเดิม ได้รับรังสีมากเกิน (Overexposed) → พิจารณา “ลด” exposure factors"}]},
+ {t:"table",head:["หัวข้อ","Additive","Destructive"],rows:[
+  ["ผลต่อเนื้อเยื่อ","หนาแน่นขึ้น / มีน้ำหรือเนื้อเยื่อเพิ่ม","บางลง / ความหนาแน่นลด / มีอากาศเพิ่ม"],
+  ["ผลต่อการลดทอนรังสี","ลดทอนมากขึ้น (ทึบขึ้น)","ลดทอนน้อยลง (โปร่งขึ้น)"],
+  ["หากใช้เทคนิคเดิม","Underexposed (รังสีน้อยเกิน)","Overexposed (รังสีมากเกิน)"],
+  ["การปรับเทคนิค","พิจารณาเพิ่ม exposure factors","พิจารณาลด exposure factors"]]},
+ {t:"key",html:"<b>Additive = ทึบขึ้น → เสี่ยง underexposed → เพิ่ม exposure</b> · <b>Destructive = โปร่งขึ้น → เสี่ยง overexposed → ลด exposure</b>"}
+]},
+{n:31,ch:"ch4",short:"โรคแบบ Additive",kicker:"04 · ADDITIVE DISEASES",title:"ตัวอย่างโรคแบบ Additive (ทึบขึ้น)",blocks:[
+ {t:"table",head:["ระบบ","ตัวอย่างโรค"],rows:[
+  ["ทรวงอก","Pleural effusion (น้ำในช่องเยื่อหุ้มปอด), Pneumonia (ปอดอักเสบ), Atelectasis (ปอดแฟบ), Pulmonary edema (น้ำท่วมปอด), Congestive heart failure (หัวใจล้มเหลว)"],
+  ["ช่องท้อง","Ascites (ท้องมาน/น้ำในช่องท้อง), Cirrhosis (ตับแข็ง), Aortic aneurysm (หลอดเลือดแดงใหญ่โป่งพอง), อวัยวะโต (Organomegaly)"],
+  ["กระดูก","Osteoblastic metastasis (มะเร็งแพร่ไปกระดูกแบบสร้างกระดูก), Paget's disease ระยะ sclerotic (ระยะหนาตัว), Osteopetrosis (โรคกระดูกหิน), Acromegaly (ร่างกายโตผิดปกติจากโกรทฮอร์โมนเกิน)"],
+  ["อื่น ๆ","Hydrocephalus (โพรงสมองคั่งน้ำ), Soft tissue edema (เนื้อเยื่ออ่อนบวมน้ำ), เนื้องอกขนาดใหญ่"]]},
+ {t:"key",html:"จุดร่วม: มี<b>น้ำ เนื้อเยื่อ หรือแคลเซียมเพิ่มขึ้น</b>ในบริเวณที่ถ่ายภาพ จึงต้องใช้พลังงานหรือปริมาณรังสีมากขึ้นในการทะลุผ่าน"}
+]},
+{n:32,ch:"ch4",short:"โรคแบบ Destructive",kicker:"04 · DESTRUCTIVE DISEASES",title:"ตัวอย่างโรคแบบ Destructive (โปร่งขึ้น)",blocks:[
+ {t:"table",head:["ระบบ","ตัวอย่างโรค"],rows:[
+  ["ทรวงอก","Emphysema (ถุงลมโป่งพอง), Pneumothorax (ลมรั่วในช่องเยื่อหุ้มปอด)"],
+  ["ช่องท้อง","Bowel obstruction (ลำไส้อุดตัน — ลำไส้ขยายและมีแก๊สมาก)"],
+  ["กระดูก","Osteoporosis (กระดูกพรุน), Osteolytic metastasis (มะเร็งแพร่ไปกระดูกแบบสลายกระดูก), Multiple myeloma (มะเร็งไขกระดูก), Osteomalacia (กระดูกน่วม), Hyperparathyroidism (ฮอร์โมนพาราไทรอยด์สูง)"],
+  ["อื่น ๆ","Atrophy (การฝ่อลีบ), ภาวะผอมมาก (Emaciation)"]]},
+ {t:"note",html:"<b>ผู้ป่วย 1 รายอาจมีทั้งสองแบบร่วมกัน</b> เช่น มะเร็งแพร่ไปกระดูกแบบผสม หรือ COPD ร่วมกับ Pneumonia — ให้ยึด<b>บริเวณที่ต้องการแสดง (Area of interest)</b> เป็นหลักในการตั้งเทคนิค"},
+ {t:"key",html:"จุดร่วม: <b>อากาศ/แก๊สเพิ่ม หรือมวลกระดูก/เนื้อเยื่อลด</b> — ถ้ามีโรคผสม ให้ยึดบริเวณที่ต้องการวินิจฉัยเป็นเกณฑ์หลัก"}
+]},
+{n:33,ch:"ch4",short:"ปรับเทคนิคจริง + X-ray LAB",kicker:"04 · TECHNIQUE IN PRACTICE",title:"การปรับเทคนิคในการปฏิบัติงานจริง",blocks:[
+ {t:"numcards",items:[
+  {title:"Manual technique (ตั้งเทคนิคเอง)",d:"Additive: เพิ่ม kVp (Kilovoltage peak: ความต่างศักย์สูงสุด) หรือ mAs (Milliampere-seconds: ผลคูณกระแสหลอดกับเวลา) ทีละขั้น · Destructive: ลดในสัดส่วนใกล้เคียง — ยึด Technique chart ของหน่วยงานเป็นหลัก"},
+  {title:"AEC (Automatic Exposure Control)",d:"ชดเชยความหนาแน่นได้บางส่วน แต่ต้องเลือก Chamber (หัววัดรังสี) ให้ตรงบริเวณที่สนใจ — โรคข้างเดียว เช่น Pneumothorax หรือ Effusion ข้างเดียว อาจทำให้ระบบตัดรังสีเร็ว/ช้าเกินจนภาพผิดพลาด"},
+  {title:"Digital imaging (ระบบภาพดิจิทัล)",d:"ระบบปรับความสว่างภาพอัตโนมัติ จึงเห็นข้อผิดพลาดยาก — exposure ต่ำ → Noise (สัญญาณรบกวน) สูง · exposure สูง → Dose creep (เพิ่มรังสีโดยไม่จำเป็นต่อเนื่อง) → ตรวจ Exposure Index (EI) ทุกครั้ง"}]},
+ {t:"note",html:"ตำราบางเล่มให้แนวทางเบื้องต้นปรับ <b>kVp ประมาณ 5–15%</b> — ตัวเลขจริงขึ้นกับเครื่อง ระบบภาพ และนโยบายของหน่วยงาน ภายใต้หลัก <b>ALARA (As Low As Reasonably Achievable)</b>"},
+ {t:"sim",id:"xray"},
+ {t:"key",html:"ยุค Digital: ภาพสว่างสวยอาจซ่อน <b>Dose creep</b> — ตรวจ <b>Exposure Index</b> เสมอ และระวังการเลือก <b>AEC chamber</b> ในโรคที่เป็นข้างเดียว"}
+]},
+{n:34,ch:"ch4",short:"Imaging modalities",kicker:"04 · IMAGING MODALITIES",title:"เครื่องมือแต่ละชนิด แสดงพยาธิสภาพต่างกัน",blocks:[
+ {t:"table",head:["Modality","หลักการ","จุดเด่นในการแสดงพยาธิสภาพ"],rows:[
+  ["Radiography (เอกซเรย์ทั่วไป)","X-ray ภาพ 2 มิติ","กระดูก ปอด การตรวจคัดกรองเบื้องต้น"],
+  ["Fluoroscopy","X-ray แบบ Real time (ภาพเคลื่อนไหวเวลาจริง)","การทำงานของทางเดินอาหาร การกลืน การนำทางหัตถการ"],
+  ["CT (Computed Tomography)","X-ray หมุนรอบตัว ได้ภาพตัดขวาง","อุบัติเหตุ เลือดออกในสมอง ก้อนในช่องท้อง"],
+  ["MRI (Magnetic Resonance Imaging)","สนามแม่เหล็ก + คลื่นวิทยุ","สมอง ไขสันหลัง ข้อต่อ เนื้อเยื่ออ่อน"],
+  ["Ultrasound (อัลตราซาวนด์)","คลื่นเสียงความถี่สูง (ไม่มีรังสีไอออไนซ์)","ช่องท้อง สูติกรรม หลอดเลือด"],
+  ["Nuclear medicine (เวชศาสตร์นิวเคลียร์)","สารเภสัชรังสี (Radiopharmaceuticals)","การทำงานและ Metabolism เช่น Bone scan, PET/CT"]]},
+ {t:"key",html:"เลือกเครื่องมือให้ตรงเป้าหมาย: คัดกรองปอด/กระดูก → Radiography · อุบัติเหตุ/เลือดออกเฉียบพลัน → CT · เนื้อเยื่ออ่อน/ประสาท/ข้อต่อ → MRI · ปลอดรังสี → Ultrasound · ดู metabolism → Nuclear medicine"}
+]},
+{n:35,ch:"ch4",short:"ภาษาบรรยายรอยโรค",kicker:"04 · DESCRIBING FINDINGS",title:"ภาษาที่ใช้บรรยายรอยโรคบนภาพ 6 มิติ",blocks:[
+ {t:"list",ordered:true,items:[
+  "<b>Location (ตำแหน่ง)</b> — ข้างซ้าย/ขวา, Lobe (กลีบอวัยวะ), Segment (ส่วนย่อย), ส่วนของกระดูก",
+  "<b>Size and number (ขนาดและจำนวน)</b> — Single (เดี่ยว) หรือ Multiple (หลายจุด)",
+  "<b>Shape and margin (รูปร่างและขอบเขต)</b> — กลม รี ขอบเรียบ/ขรุขระ, Well-defined (ขอบชัด) หรือ Ill-defined (ขอบไม่ชัด)",
+  "<b>Density (ความทึบ)</b> — Radiolucent / Radiopaque ในเอกซเรย์, Hypodense / Hyperdense ใน CT ตาม modality",
+  "<b>Distribution (การกระจายตัว)</b> — Focal (เฉพาะจุด) หรือ Diffuse (กระจายทั่ว), Unilateral (ข้างเดียว) หรือ Bilateral (สองข้าง)",
+  "<b>Change over time (การเปลี่ยนแปลงตามเวลา)</b> — เปรียบเทียบกับภาพเดิม (Comparison study)"]},
+ {t:"key",html:"บรรยายรอยโรคอย่างเป็นระบบ 6 มิติ: <b>ตำแหน่ง · ขนาด/จำนวน · รูปร่าง/ขอบเขต · ความทึบ · การกระจายตัว · เทียบภาพเก่า</b>"}
+]},
+{n:36,ch:"ch5",divider:{num:"05",title:"บทบาทนักรังสีเทคนิค",sub:"Professional role, case practice and summary — กฎเหล็กวิชาชีพหน้าเครื่องเอกซเรย์"},short:"เปิดบทที่ 05",blocks:[]},
+{n:37,ch:"ch5",short:"บทบาทนักรังสีเทคนิค",kicker:"05 · PROFESSIONAL ROLE",title:"เมื่อพบพยาธิสภาพ นักรังสีเทคนิคต้องทำอะไร",blocks:[
+ {t:"numcards",items:[
+  {title:"อ่านประวัติและใบส่งตรวจ",d:"Clinical history (ประวัติทางคลินิก) ช่วยเลือกท่า เทคนิค และ protocol ได้ถูกต้องก่อนกด expose ตั้งแต่ครั้งแรก"},
+  {title:"ทำงานในขอบเขตวิชาชีพ",d:"นักรังสีเทคนิค “ไม่วินิจฉัยโรค” และ “ไม่แจ้งผลการวินิจฉัยกับผู้ป่วย” — การวินิจฉัยเป็นหน้าที่ของแพทย์/รังสีแพทย์"},
+  {title:"สื่อสาร Critical findings",d:"พบภาวะเร่งด่วน เช่น Pneumothorax, Free air (ลมรั่วอิสระในช่องท้อง), ท่อ/สายสวนผิดตำแหน่ง → แจ้งรังสีแพทย์/แพทย์ตามแนวทางหน่วยงานทันที"},
+  {title:"ดูแลผู้ป่วยและป้องกันรังสี",d:"Infection control (ควบคุมการติดเชื้อ) ระมัดระวังการเคลื่อนย้ายผู้ป่วยบาดเจ็บ หลีกเลี่ยงการถ่ายซ้ำโดยไม่จำเป็น ภายใต้หลัก ALARA"}]},
+ {t:"key",html:"กฎเหล็กวิชาชีพ: <b>อ่านประวัติก่อนถ่าย · ไม่วินิจฉัย/ไม่แจ้งผลแก่ผู้ป่วย · แจ้ง Critical findings ทันที · ยึด ALARA + ความปลอดภัยผู้ป่วย</b>"}
+]},
+{n:38,ch:"ch5",short:"Case practice",kicker:"05 · CASE PRACTICE · THINK–PAIR–SHARE",title:"ควรปรับ exposure อย่างไร เพราะอะไร?",blocks:[
+ {t:"p",html:"ฝึกตัดสินใจจาก 3 กรณีศึกษา — คิดคำตอบก่อน แล้วกด “แสดงเฉลย” เพื่อตรวจความเข้าใจ:"},
+ {t:"cases",items:[
+  {tag:"CASE 1",title:"ชาย 65 ปี ตับแข็ง ท้องโตมาก ส่งถ่าย Abdomen supine (ช่องท้องท่านอนหงาย)",body:"ท้องโตจากตับแข็งบ่งชี้ภาวะอะไร? เป็นโรคแบบ Additive หรือ Destructive? ควรปรับเทคนิคอย่างไร?",ans:"<b>Ascites (น้ำในช่องท้อง) → Additive</b> (น้ำเพิ่มการดูดกลืนรังสี) → <b>พิจารณาเพิ่ม exposure</b>"},
+  {tag:"CASE 2",title:"หญิง 78 ปี กระดูกพรุน ส่งถ่าย Lumbar spine (กระดูกสันหลังส่วนเอว)",body:"มวลกระดูกลดลงส่งผลต่อการผ่านของรังสีอย่างไร? ควรปรับเทคนิคอย่างไร?",ans:"<b>Osteoporosis → Destructive</b> (มวลกระดูกลด รังสีผ่านง่ายขึ้น) → <b>พิจารณาลด exposure</b>"},
+  {tag:"CASE 3",title:"ชาย 20 ปี เจ็บหน้าอก หายใจลำบากเฉียบพลัน สงสัย Pneumothorax",body:"อากาศในช่องเยื่อหุ้มปอดจัดเป็นโรคแบบใด? ควรปรับเทคนิคและเลือกท่าถ่ายอย่างไร?",ans:"<b>Pneumothorax → Destructive</b> (อากาศเพิ่ม) → <b>พิจารณาลด exposure และถ่ายท่า Upright ถ้าผู้ป่วยทำได้</b> (อากาศลอยขึ้นด้านบน เห็นขอบปอดชัด) — และหากพบจริงให้แจ้งแพทย์ตามแนวทาง Critical findings"}]},
+ {t:"key",html:"การตัดสินใจทางคลินิกต้องผสานทั้ง<b>การปรับเทคนิค</b> (Additive เพิ่ม / Destructive ลด) และ<b>การเลือกท่าถ่าย</b>ให้เหมาะกับพยาธิสภาพ"}
+]},
+{n:39,ch:"ch5",short:"สรุปบทเรียน",kicker:"SUMMARY",title:"สรุปประเด็นสำคัญ 6 ข้อ",blocks:[
+ {t:"list",ordered:true,items:[
+  "<b>Radiopathology</b> เชื่อมความรู้เรื่องโรคเข้ากับการสร้างภาพทางการแพทย์",
+  "<b>ศัพท์พื้นฐาน:</b> Etiology, Pathogenesis, Sign/Symptom, Acute/Chronic",
+  "<b>เซลล์ตอบสนอง</b>ด้วยการปรับตัว บาดเจ็บ ตาย อักเสบ และซ่อมแซม",
+  "<b>Benign vs Malignant</b> ต่างกันที่การเจริญ ขอบเขต และการแพร่กระจาย",
+  "<b>Additive → พิจารณาเพิ่มเทคนิค · Destructive → พิจารณาลดเทคนิค</b> ภายใต้หลัก ALARA",
+  "<b>บทบาทของเรา:</b> ภาพคุณภาพดี ดูแลผู้ป่วย และสื่อสารภายในขอบเขตวิชาชีพ"]},
+ {t:"key",html:"ภาพสรุปรวบยอดนี้ตรงกับ<b>วัตถุประสงค์การเรียนรู้ทั้ง 5 ข้อ</b>ในสไลด์ 2 — ใช้ปุ่ม “บัตรคำ” และ “แบบทดสอบ” ด้านบนเพื่อทบทวนก่อนสอบ"}
+]},
+{n:40,ch:"ch5",short:"เอกสารอ้างอิง",kicker:"REFERENCES",title:"เอกสารอ้างอิงและการเตรียมตัวครั้งถัดไป",blocks:[
+ {t:"list",ordered:true,items:[
+  "Kowalczyk N. <i>Radiographic Pathology for Technologists.</i> 6th ed. St. Louis: Elsevier Mosby; 2014.",
+  "Eisenberg RL, Johnson NM. <i>Comprehensive Radiographic Pathology.</i> St. Louis: Elsevier.",
+  "Kumar V, Abbas AK, Aster JC. <i>Robbins Basic Pathology.</i> 10th ed. Philadelphia: Elsevier; 2018.",
+  "Lampignano JP, Kendrick LE. <i>Bontrager's Textbook of Radiographic Positioning and Related Anatomy.</i> 10th ed. St. Louis: Elsevier; 2021."]},
+ {t:"key",html:"อ้างอิงตำรามาตรฐานระดับสากล: พยาธิวิทยาพื้นฐาน (<b>Robbins</b>) · พยาธิวิทยาทางรังสี (<b>Kowalczyk, Eisenberg</b>) · การจัดท่าถ่ายภาพรังสี (<b>Bontrager</b>)"}
+]}
+];
+
+/* ---------- Glossary (PART 4 — ครบ 68 คำ) ---------- */
+const GLOSSARY = [
+["Abscess","ฝี","หนองที่สะสมในโพรงเนื้อเยื่อและมีขอบเขตชัดเจน"],
+["Acquired","เกิดขึ้นภายหลังกำเนิด","โรคหรือภาวะที่เกิดหลังคลอดจากปัจจัยภายนอก เช่น กระดูกหัก"],
+["Acute","เฉียบพลัน","การดำเนินโรคที่เกิดเร็ว อาการชัด ระยะเวลาสั้น"],
+["Additive disease","โรคที่เพิ่มความทึบรังสี","โรคที่ทำให้เนื้อเยื่อหนาแน่นขึ้นหรือมีน้ำ/เนื้อเยื่อเพิ่ม รังสีผ่านยากขึ้น ต้องพิจารณาเพิ่มเทคนิค"],
+["ALARA","หลักการใช้รังสีต่ำที่สุดเท่าที่จำเป็น","As Low As Reasonably Achievable แนวทางป้องกันรังสีเพื่อลดปริมาณรังสีที่ไม่จำเป็น"],
+["Anaplasia","ภาวะเซลล์ขาดลักษณะจำเพาะ","ภาวะที่เซลล์มะเร็งมี differentiation น้อยมากจนถึงไม่มีเลย"],
+["Apoptosis","การตายของเซลล์แบบโปรแกรม","กลไกการตายของเซลล์แบบมีแบบแผนโดยไม่ก่อให้เกิดการอักเสบ"],
+["Atrophy","การฝ่อลีบ","การที่เซลล์หรืออวัยวะมีขนาดเล็กลง"],
+["AEC (Automatic Exposure Control)","ระบบควบคุมการฉายรังสีอัตโนมัติ","ระบบวัดปริมาณรังสีผ่าน chamber เพื่อตัดการฉายรังสีอัตโนมัติเมื่อได้ปริมาณเหมาะสม"],
+["Benign neoplasm","เนื้องอกชนิดไม่ร้ายแรง","เนื้องอกที่โตช้า ขอบเขตชัด มักมีแคปซูล และไม่แพร่กระจาย"],
+["Carcinoma","มะเร็งเยื่อบุ","เนื้องอกร้ายแรงที่มีต้นกำเนิดจากเซลล์เยื่อบุ (epithelium) มักแพร่ทางท่อน้ำเหลือง"],
+["Chronic","เรื้อรัง","การดำเนินโรคแบบค่อยเป็นค่อยไป ใช้ระยะเวลานาน"],
+["Complication","ภาวะแทรกซ้อน","ปัญหาใหม่ที่เกิดขึ้นระหว่างการดำเนินโรคหรือระหว่างการรักษา"],
+["Congenital","แต่กำเนิด","ความผิดปกติที่มีตั้งแต่แรกเกิด แต่อาจไม่ได้ถ่ายทอดทางพันธุกรรม"],
+["Critical findings","ผลตรวจวิกฤต","พยาธิสภาพเร่งด่วนอันตรายบนภาพ เช่น pneumothorax, free air ที่ต้องรีบแจ้งแพทย์"],
+["Destructive disease","โรคที่ลดความทึบรังสี","โรคที่ทำให้เนื้อเยื่อบางลง ความหนาแน่นลดลง หรือมีอากาศเพิ่ม รังสีผ่านง่ายขึ้น ต้องพิจารณาลดเทคนิค"],
+["Diagnosis","การวินิจฉัยโรค","การระบุชื่อโรคจากประวัติ ตรวจร่างกาย ผลแล็บ และภาพรังสี ทำโดยแพทย์/รังสีแพทย์"],
+["Disease","โรค","ภาวะที่โครงสร้างหรือหน้าที่ของร่างกายผิดปกติจน homeostasis เสียสมดุล"],
+["Dose creep","การเพิ่มปริมาณรังสีโดยไม่รู้ตัว","ปรากฏการณ์ในระบบภาพดิจิทัลที่ผู้ปฏิบัติงานใช้รังสีสูงเกินจำเป็นโดยไม่สังเกตเห็นจากความสว่างภาพ"],
+["Dysplasia","การเจริญผิดปกติของเซลล์","การที่เซลล์มีรูปร่าง ขนาด และการเรียงตัวผิดปกติ อาจพัฒนาไปสู่มะเร็ง"],
+["Edema","ภาวะบวมน้ำ","การสะสมของเหลวมากผิดปกติในช่องว่างระหว่างเซลล์"],
+["Embolus","สิ่งหลุดอุดหลอดเลือด","ก้อนลิ่มเลือดหรือสิ่งแปลกปลอมที่หลุดลอยไปอุดตันหลอดเลือดในตำแหน่งอื่น"],
+["Epidemiology","วิทยาการระบาด","การศึกษาการกระจายและปัจจัยที่เกี่ยวข้องกับโรคในกลุ่มประชากร"],
+["Etiology","สาเหตุของโรค","ปัจจัยที่เป็นต้นเหตุทำให้เกิดโรค"],
+["Exacerbation","อาการกำเริบ","ภาวะที่อาการของโรคเดิมทวีความรุนแรงขึ้น"],
+["Exposure Index (EI)","ดัชนีปริมาณรังสีบนตัวรับภาพ","ค่าตัวเลขในระบบภาพดิจิทัลที่ใช้ตรวจสอบความเหมาะสมของปริมาณรังสีที่ได้รับ"],
+["Fibrosis (Scar)","พังผืด (แผลเป็น)","การซ่อมแซมเนื้อเยื่อโดยเนื้อเยื่อเกี่ยวพันเมื่อเซลล์เดิมไม่สามารถแบ่งตัวสร้างใหม่ได้"],
+["Grading","การแบ่งระดับเซลล์มะเร็ง","การประเมินความผิดปกติของเซลล์มะเร็งใต้กล้องจุลทรรศน์โดยพยาธิแพทย์"],
+["Granuloma","แกรนูโลมา","กลุ่มเซลล์ macrophage ที่ล้อมรอบสิ่งแปลกปลอม พบในการอักเสบเรื้อรัง อาจมีหินปูนเกาะ"],
+["Hemorrhage","ภาวะเลือดออก","การที่เลือดไหลออกมานอกหลอดเลือด"],
+["Hereditary","ทางพันธุกรรม","โรคที่ถ่ายทอดผ่านสารพันธุกรรมจากรุ่นสู่รุ่น"],
+["Hounsfield units (HU)","หน่วยเฮานส์ฟิลด์","ค่าตัวเลขแสดงการลดทอนรังสีในภาพ CT โดยเทียบกับน้ำเท่ากับ 0"],
+["Hyperplasia","การเพิ่มจำนวนเซลล์","การปรับตัวของเนื้อเยื่อโดยการเพิ่มจำนวนเซลล์ให้มากขึ้น"],
+["Hypertrophy","การโตเกินของเซลล์","การปรับตัวของเนื้อเยื่อโดยเซลล์แต่ละเซลล์มีขนาดใหญ่ขึ้น"],
+["Iatrogenic","เกิดจากการรักษาทางการแพทย์","ภาวะผิดปกติที่เกิดจากหัตถการหรือการรักษาทางการแพทย์"],
+["Idiopathic","ไม่ทราบสาเหตุ","โรคที่ไม่สามารถระบุสาเหตุการเกิดที่แน่ชัดได้"],
+["Incidence","อุบัติการณ์","จำนวนผู้ป่วยรายใหม่ที่เกิดขึ้นในช่วงเวลาที่กำหนด"],
+["Infarction","เนื้อเยื่อตายจากการขาดเลือด","การตายของเนื้อเยื่ออันเป็นผลจากการขาดเลือดไปเลี้ยง"],
+["Inflammation","การอักเสบ","การตอบสนองของเนื้อเยื่อที่มีหลอดเลือดต่อการบาดเจ็บหรือติดเชื้อเพื่อกำจัดสาเหตุและเริ่มซ่อมแซม"],
+["Ischemia","ภาวะขาดเลือด","ภาวะที่เลือดไปเลี้ยงเนื้อเยื่อไม่เพียงพอ"],
+["Lesion","รอยโรค","การเปลี่ยนแปลงทางโครงสร้างของเนื้อเยื่อที่เกิดจากโรค ซึ่งมักมองเห็นบนภาพรังสี"],
+["Malignant neoplasm","เนื้องอกชนิดร้ายแรง (มะเร็ง)","เนื้องอกที่โตเร็ว ขอบเขตไม่ชัด ลุกลามเนื้อเยื่อรอบข้าง และสามารถแพร่กระจายได้"],
+["Metaplasia","การเปลี่ยนชนิดของเซลล์","การที่เซลล์ชนิดหนึ่งเปลี่ยนไปเป็นเซลล์อีกชนิดหนึ่งเพื่อปรับตัวต่อสิ่งกระตุ้น"],
+["Metastasis","การแพร่กระจายของมะเร็ง","การที่เซลล์มะเร็งกระจายไปยังอวัยวะอื่นผ่านทางน้ำเหลือง กระแสเลือด หรือช่องว่างร่างกาย"],
+["Morbidity","อัตราการเจ็บป่วย","อัตราการเจ็บป่วยด้วยโรคนั้น ๆ ในประชากร"],
+["Mortality","อัตราการเสียชีวิต","อัตราการเสียชีวิตจากโรคนั้น ๆ ในประชากร"],
+["Necrosis","การตายของเซลล์แบบมีการอักเสบ","การตายของเซลล์จากการบาดเจ็บรุนแรงที่กระตุ้นให้เกิดการอักเสบ"],
+["Neoplasm","เนื้องอก","การเจริญของเซลล์อย่างผิดปกติ ไม่ถูกควบคุม และไม่ขึ้นกับความต้องการของร่างกาย"],
+["Nosocomial","การติดเชื้อในโรงพยาบาล","การติดเชื้อที่เกิดขึ้นในสถานพยาบาล (hospital-acquired)"],
+["Osteoblastic lesion","รอยโรคสร้างกระดูก","รอยโรคที่ทำให้กระดูกมีความหนาแน่นเพิ่มขึ้น (ทึบรังสีขึ้น)"],
+["Osteolytic lesion","รอยโรคสลายกระดูก","รอยโรคที่ทำให้กระดูกถูกทำลาย (โปร่งรังสีขึ้น)"],
+["Pathogenesis","กลไกการเกิดโรค","ลำดับเหตุการณ์ตั้งแต่ได้รับสาเหตุจนเกิดการเปลี่ยนแปลงของเซลล์และอวัยวะ"],
+["Pathology","พยาธิวิทยา","การศึกษาสาเหตุ กลไก และการเปลี่ยนแปลงโครงสร้างและหน้าที่ของร่างกายเมื่อเกิดโรค"],
+["Prevalence","ความชุก","จำนวนผู้ป่วยทั้งหมด (ทั้งรายเก่าและรายใหม่) ณ ช่วงเวลาหนึ่ง"],
+["Prognosis","การพยากรณ์โรค","การคาดการณ์ผลลัพธ์ของโรคและโอกาสในการหาย"],
+["Radiographic pathology","พยาธิวิทยาทางรังสี","การศึกษาโรคและพยาธิสภาพตามที่ปรากฏบนภาพทางการแพทย์เชื่อมโยงกับเทคนิคการสร้างภาพ"],
+["Radiolucent","โปร่งรังสี","ลักษณะที่รังสีผ่านได้มาก ทำให้ภาพรังสีปรากฏเป็นสีดำ"],
+["Radiopaque","ทึบรังสี","ลักษณะที่รังสีผ่านได้น้อย ทำให้ภาพรังสีปรากฏเป็นสีขาว"],
+["Regeneration","การสร้างทดแทนแบบเดิม","การซ่อมแซมเนื้อเยื่อโดยเซลล์ชนิดเดิมแบ่งตัวมาแทนที่และกลับมาทำหน้าที่ได้"],
+["Relapse","การกลับเป็นซ้ำ","การที่โรคกลับมาเป็นซ้ำหลังจากเคยทุเลาแล้ว"],
+["Remission","ระยะสงบ/ทุเลา","ภาวะที่อาการของโรคทุเลาลงหรือหายไปชั่วคราว"],
+["Sarcoma","มะเร็งเนื้อเยื่อเกี่ยวพัน","เนื้องอกร้ายแรงจาก mesenchymal tissue มักแพร่กระจายทางกระแสเลือด"],
+["Sequela (Sequelae)","ผลตามมา","ความผิดปกติที่ยังคงหลงเหลืออยู่หลังจากโรคหายแล้ว"],
+["Sign","อาการแสดง","ข้อมูลเชิงปรวิสัย (objective) ที่ผู้ตรวจสังเกต วัด หรือพบได้ เช่น เงาบนภาพรังสี"],
+["Staging (TNM)","การแบ่งระยะของมะเร็ง","การประเมินขอบเขตการลุกลามของมะเร็งตามขนาดก้อน (T), ต่อมน้ำเหลือง (N), และการแพร่กระจาย (M)"],
+["Symptom","อาการ","ข้อมูลเชิงอัตวิสัย (subjective) ที่ผู้ป่วยรู้สึกและบอกเล่าได้ เช่น ปวด เหนื่อย"],
+["Syndrome","กลุ่มอาการ","กลุ่มของ signs และ symptoms ที่เกิดร่วมกันเป็นรูปแบบเฉพาะ"],
+["Thrombus","ลิ่มเลือดอุดตัน","ก้อนลิ่มเลือดที่เกิดขึ้นและติดอยู่ภายในหลอดเลือด"]
+];
+
+/* ---------- Flashcards ---------- */
+const FLASHCARDS = [
+{tag:"SLIDE 5 · นิยาม",q:"Pathology กับ Radiographic pathology ต่างกันอย่างไร?",a:"<b>Pathology</b> = ศึกษาสาเหตุ กลไก และการเปลี่ยนแปลงโครงสร้าง/หน้าที่เมื่อเกิดโรค (pathos + logos)<br><b>Radiographic pathology</b> = ศึกษาโรคตามที่ปรากฏบนภาพทางการแพทย์ เชื่อมกับเทคนิคการสร้างภาพ"},
+{tag:"SLIDE 8 · ลำดับโรค",q:"เรียงลำดับ: Etiology, Pathogenesis, Disease, Lesion",a:"<b>Etiology (สาเหตุ) → Pathogenesis (กลไก) → Disease (เสีย homeostasis) → Lesion (รอยโรคที่เห็นบนภาพรังสี)</b>"},
+{tag:"SLIDE 9 · Sign/Symptom",q:"ภาพรังสีจัดเป็น Sign หรือ Symptom? เพราะอะไร?",a:"เป็น <b>Sign (objective)</b> — สิ่งที่ผู้ตรวจพบ ส่วน Symptom (subjective) คือสิ่งที่ผู้ป่วยรู้สึกและเล่า เช่น ปวด เหนื่อย"},
+{tag:"SLIDE 10",q:"Complication ต่างจาก Sequela อย่างไร?",a:"<b>Complication</b> = ปัญหาใหม่เกิด “ระหว่าง” โรคดำเนิน/รักษา (เช่น pneumonia หลังผ่าตัด)<br><b>Sequela</b> = ความผิดปกติที่ “หลงเหลือหลังโรคหาย” (เช่น อัมพาตครึ่งซีกหลัง stroke)"},
+{tag:"SLIDE 11",q:"Exacerbation ต่างจาก Relapse อย่างไร?",a:"<b>Exacerbation</b> = โรคเดิมที่ยังไม่หายขาดกำเริบรุนแรงขึ้น (COPD with acute exacerbation)<br><b>Relapse</b> = โรคกลับมาเป็นซ้ำหลังเคยทุเลา/สงบแล้ว"},
+{tag:"SLIDE 12",q:"Congenital ต่างจาก Hereditary อย่างไร?",a:"<b>Congenital</b> = มีตั้งแต่กำเนิด แต่อาจไม่เป็นกรรมพันธุ์ (cleft palate)<br><b>Hereditary</b> = ถ่ายทอดทางพันธุกรรม (hemophilia)"},
+{tag:"SLIDE 12",q:"Pneumothorax หลังใส่ central line เรียกว่าโรคประเภทใดตามที่มา?",a:"<b>Iatrogenic</b> — เกิดจากการรักษา/หัตถการทางการแพทย์ (ส่วนการติดเชื้อในโรงพยาบาล = Nosocomial เช่น MRSA)"},
+{tag:"SLIDE 13",q:"Incidence ต่างจาก Prevalence อย่างไร?",a:"<b>Incidence</b> = ผู้ป่วย “รายใหม่” ในช่วงเวลาที่กำหนด<br><b>Prevalence</b> = ผู้ป่วย “ทั้งหมด” (เก่า + ใหม่) ณ ช่วงเวลาหนึ่ง"},
+{tag:"SLIDE 13",q:"Morbidity กับ Mortality คืออะไร?",a:"<b>Morbidity</b> = อัตราการเจ็บป่วยด้วยโรคนั้นในประชากร<br><b>Mortality</b> = อัตราการเสียชีวิตจากโรคนั้นในประชากร"},
+{tag:"SLIDE 14 · 6 หมวด",q:"โรค 6 หมวดหลักตามพยาธิสภาพ มีอะไรบ้าง?",a:"<b>Congenital/Hereditary · Inflammatory · Degenerative · Metabolic · Traumatic · Neoplastic</b><br>เช่น spina bifida, pneumonia, osteoarthritis, osteoporosis, fracture, lung cancer"},
+{tag:"SLIDE 16 · ออกสอบบ่อย",q:"Hypertrophy ต่างจาก Hyperplasia อย่างไร?",a:"<b>Hypertrophy</b> = เซลล์แต่ละเซลล์ “ขนาดใหญ่ขึ้น” (หัวใจ LV โตจากความดันสูง)<br><b>Hyperplasia</b> = “จำนวนเซลล์เพิ่มขึ้น” (BPH)"},
+{tag:"SLIDE 16",q:"Metaplasia คืออะไร? ยกตัวอย่างในผู้สูบบุหรี่",a:"เซลล์โตเต็มวัยชนิดหนึ่งเปลี่ยนเป็นอีกชนิดเพื่อทนสิ่งระคายเคือง — เยื่อบุหลอดลมผู้สูบบุหรี่เปลี่ยนจาก <b>Columnar → Squamous</b>"},
+{tag:"SLIDE 16",q:"การปรับตัวแบบใดที่มีความเสี่ยง发展为มะเร็ง?",a:"<b>Dysplasia</b> — รูปร่าง ขนาด การเรียงตัวของเซลล์ผิดปกติ เช่น Cervical dysplasia อาจพัฒนาไปเป็นมะเร็ง"},
+{tag:"SLIDE 17 · ออกสอบบ่อย",q:"Necrosis ต่างจาก Apoptosis อย่างไร?",a:"<b>Necrosis</b> = เซลล์ตายจากการบาดเจ็บรุนแรง “มีการอักเสบ”<br><b>Apoptosis</b> = ตายแบบโปรแกรม “ไม่มีการอักเสบ”"},
+{tag:"SLIDE 17",q:"Caseous necrosis พบบ่อยในโรคใด?",a:"<b>วัณโรค (Tuberculosis)</b> — เนื้อตายลักษณะคล้ายเนยแข็ง<br>(Coagulative → หัวใจ/ไตขาดเลือด, Liquefactive → สมอง/ฝี)"},
+{tag:"SLIDE 17",q:"Necrosis ชนิดใดอาจมีหินปูนเห็นบนภาพรังสี? พบที่ไหน?",a:"<b>Fat necrosis</b> — พบในตับอ่อนอักเสบและเต้านม อาจเกิด Calcification (หินปูนเกาะ) เห็นบนภาพรังสี"},
+{tag:"SLIDE 18",q:"Cardinal signs 5 ประการของการอักเสบ?",a:"<b>แดง (Redness) · ร้อน (Heat) · บวม (Swelling) · ปวด (Pain) · สูญเสียหน้าที่ (Loss of function)</b>"},
+{tag:"SLIDE 19 · เซลล์เด่น",q:"Acute vs Chronic inflammation — เซลล์เด่นต่างกันอย่างไร?",a:"<b>Acute = Neutrophil</b> (นาที–วัน, บวมแดงมี exudate)<br><b>Chronic = Lymphocyte, Macrophage, Plasma cell</b> (สัปดาห์–ปี, fibrosis/granuloma)"},
+{tag:"SLIDE 19",q:"Abscess ต่างจาก Granuloma อย่างไร?",a:"<b>Abscess</b> = หนองสะสมในโพรง ขอบเขตชัด<br><b>Granuloma</b> = กลุ่ม macrophage ล้อมสิ่งแปลกปลอม อาจมีหินปูน (calcified granuloma = จุดขาวบนภาพ)"},
+{tag:"SLIDE 20",q:"Regeneration ต่างจาก Fibrosis อย่างไร?",a:"<b>Regeneration</b> = เซลล์ชนิดเดิมแบ่งตัวแทนที่ กลับมาทำหน้าที่ได้ (ผิวหนัง ตับ กระดูก)<br><b>Fibrosis</b> = พังผืด/เนื้อเยื่อเกี่ยวพันแทนที่ เมื่อสร้างใหม่ไม่ได้ (กล้ามเนื้อหัวใจหลัง infarction)"},
+{tag:"SLIDE 21",q:"Ischemia ต่างจาก Infarction อย่างไร?",a:"<b>Ischemia</b> = เลือดไปเลี้ยงไม่พอ “แต่ยังไม่ตาย”<br><b>Infarction</b> = ขาดเลือดจน “เนื้อเยื่อตายแล้ว” (MI, stroke)"},
+{tag:"SLIDE 21",q:"Thrombus ต่างจาก Embolus อย่างไร?",a:"<b>Thrombus</b> = ลิ่มเลือดก่อตัวและ “ติดอยู่กับที่” (DVT)<br><b>Embolus</b> = สิ่งหลุด “ลอยไปอุดที่อื่น” (pulmonary embolism)"},
+{tag:"SLIDE 23",q:"เกณฑ์สำคัญที่บ่งชี้ Malignant neoplasm?",a:"<b>ลุกลามเนื้อเยื่อข้างเคียง + แพร่กระจาย (Metastasis)</b> · โตเร็ว · ขอบไม่ชัด · differentiation น้อยถึงไม่มี (Anaplasia) · กลับเป็นซ้ำบ่อย"},
+{tag:"SLIDE 24 · ข้อยกเว้น",q:"เนื้องอก 4 ชื่อที่ลงท้าย -oma แต่เป็นมะเร็ง?",a:"<b>Lymphoma · Melanoma · Multiple myeloma · Seminoma</b>"},
+{tag:"SLIDE 24–25",q:"Carcinoma กับ Sarcoma ต่างกันที่ต้นกำเนิดและทางแพร่กระจายอย่างไร?",a:"<b>Carcinoma</b> = จากเยื่อบุ (epithelium) มักแพร่ทาง<b>น้ำเหลือง</b><br><b>Sarcoma</b> = จาก mesenchymal tissue มักแพร่ทาง<b>กระแสเลือด</b> (ไปปอด ตับ กระดูก สมอง)"},
+{tag:"SLIDE 25",q:"มะเร็ง 5 ชนิดที่แพร่ไปกระดูกบ่อย?",a:"<b>เต้านม · ปอด · ต่อมลูกหมาก · ไต · ไทรอยด์</b><br>รอยโรคเป็นได้ทั้ง Osteolytic (สลาย/โปร่ง) และ Osteoblastic (สร้าง/ทึบ)"},
+{tag:"SLIDE 26",q:"Grading ต่างจาก Staging อย่างไร? TNM ย่อจากอะไร?",a:"<b>Grading</b> = ระดับเซลล์ใต้กล้องจุลทรรศน์โดยพยาธิแพทย์<br><b>Staging</b> = ขอบเขตทั่วร่างกาย ใช้ภาพรังสีเป็นหลัก — <b>T</b> ก้อนปฐมภูมิ, <b>N</b> ต่อมน้ำเหลือง, <b>M</b> แพร่ไกล"},
+{tag:"SLIDE 28",q:"เรียงความทึบ 5 ระดับจากดำไปขาว",a:"<b>Air/Gas → Fat → Soft tissue/Fluid → Bone/Calcium → Metal/Contrast</b><br>ลดทอนรังสีขึ้นกับ เลขอะตอม (Z), ความหนาแน่น, ความหนา"},
+{tag:"SLIDE 29",q:"HU ของน้ำและอากาศเท่าไร? และ acute blood อยู่ช่วงใด?",a:"<b>น้ำ = 0 · อากาศ = −1000</b><br>ไขมัน −100…−50 · เนื้อเยื่ออ่อน +20…+80 · <b>เลือดออกใหม่ +50…+100</b> · กระดูก +400…+1000 ขึ้นไป"},
+{tag:"SLIDE 30 · แกนกลาง",q:"Additive disease: กลไก → ผลถ้าใช้เทคนิคเดิม → การปรับ?",a:"ทึบขึ้น รังสีผ่านยาก → <b>Underexposed</b> → <b>พิจารณาเพิ่ม exposure factors</b><br>เช่น pleural effusion, pneumonia, ascites, osteoblastic metastasis"},
+{tag:"SLIDE 30 · แกนกลาง",q:"Destructive disease: กลไก → ผลถ้าใช้เทคนิคเดิม → การปรับ?",a:"โปร่งขึ้น รังสีผ่านง่าย → <b>Overexposed</b> → <b>พิจารณาลด exposure factors</b><br>เช่น emphysema, pneumothorax, osteoporosis, osteolytic metastasis"},
+{tag:"SLIDE 32 · โรคผสม",q:"ผู้ป่วยมีทั้ง Additive + Destructive (เช่น COPD + pneumonia) ให้ยึดอะไร?",a:"ยึด<b>บริเวณที่ต้องการแสดง (Area of interest)</b> เป็นหลักในการตั้งเทคนิค"},
+{tag:"SLIDE 33 · AEC",q:"ทำไม AEC อาจทำให้ภาพผิดพลาดในโรคข้างเดียว?",a:"เพราะต้อง<b>เลือก chamber ให้ตรงบริเวณที่สนใจ</b> — pneumothorax/effusion ข้างเดียว ถ้า chamber อยู่ผิดข้าง ระบบจะตัดรังสีเร็ว/ช้าเกินไป"},
+{tag:"SLIDE 33 · Digital",q:"Dose creep คืออะไร? ป้องกันอย่างไร?",a:"ระบบดิจิทัลปรับความสว่างภาพเอง ทำให้<b>ใช้รังสีสูงเกินจำเป็นโดยไม่รู้ตัว</b> — ตรวจ <b>Exposure Index (EI) ทุกครั้ง</b> (exposure ต่ำ → noise สูง)"},
+{tag:"SLIDE 33 · ตัวเลข",q:"แนวทางปรับ kVp เบื้องต้นจากตำราอยู่ที่เท่าไร?",a:"ประมาณ <b>5–15%</b> — ตัวเลขจริงขึ้นกับเครื่อง ระบบภาพ นโยบายหน่วยงาน ภายใต้หลัก <b>ALARA</b>"},
+{tag:"SLIDE 37 · กฎเหล็ก",q:"Critical findings 3 อย่างที่ต้องรีบแจ้งแพทย์ตามสไลด์?",a:"<b>Pneumothorax · Free air (ลมอิสระในช่องท้อง) · ท่อ/สายสวนผิดตำแหน่ง</b> — แจ้งรังสีแพทย์/แพทย์ตามแนวทางหน่วยงาน"},
+{tag:"SLIDE 37 · ขอบเขต",q:"นักรังสีเทคนิค “ห้าม” ทำอะไร 2 อย่าง?",a:"<b>ไม่วินิจฉัยโรค</b> และ <b>ไม่แจ้งผลการวินิจฉัยกับผู้ป่วย</b> — การวินิจฉัยเป็นหน้าที่แพทย์/รังสีแพทย์"},
+{tag:"SLIDE 38 · Cases",q:"Ascites / Osteoporosis / Pneumothorax — ปรับ exposure อย่างไร?",a:"<b>Ascites → Additive → เพิ่ม</b><br><b>Osteoporosis → Destructive → ลด</b><br><b>Pneumothorax → Destructive → ลด + ท่า Upright ถ้าทำได้</b>"},
+{tag:"SLIDE 6 · 4 เหตุผล",q:"ทำไมนักรังสีเทคนิคต้องเรียน radiopathology? (4 ข้อ)",a:"1) เลือกเทคนิคเหมาะสม 2) เลือกท่า/โปรโตคอลถูกต้อง (upright, decubitus แสดง air-fluid level) 3) ดูแลผู้ป่วยปลอดภัย 4) สื่อสารกับทีมสุขภาพ/แจ้ง critical findings"}
+];
+
+/* ---------- Quiz ---------- */
+const QUIZ = [
+{q:"ตามบทเรียน เงาผิดปกติที่ปรากฏบนภาพรังสีจัดเป็นอะไร?",o:["Symptom (อาการ)","Sign (อาการแสดง)","Syndrome (กลุ่มอาการ)","Sequela (ผลตามมา)",],a:1,ex:"ภาพรังสีเป็น Sign — ข้อมูล objective ที่ผู้ตรวจพบ ส่วน Symptom คือสิ่งที่ผู้ป่วยรู้สึกและบอกเล่า",ref:"Slide 9"},
+{q:"ผู้ป่วยเกิด Pneumothorax หลังใส่ Central line จัดเป็นโรคประเภทใดตามที่มา?",o:["Congenital","Idiopathic","Iatrogenic","Nosocomial"],a:2,ex:"Iatrogenic = เกิดจากการรักษา/หัตถการทางการแพทย์ ส่วน Nosocomial คือการติดเชื้อในโรงพยาบาล",ref:"Slide 12"},
+{q:"Incidence (อุบัติการณ์) หมายถึงอะไร?",o:["จำนวนผู้ป่วยทั้งหมด ณ เวลาหนึ่ง","จำนวนผู้ป่วยรายใหม่ในช่วงเวลาที่กำหนด","อัตราการเสียชีวิตจากโรค","อัตราการเจ็บป่วยในประชากร"],a:1,ex:"Incidence นับเฉพาะ “รายใหม่” · Prevalence นับทั้งเก่าและใหม่ · Morbidity = เจ็บป่วย · Mortality = เสียชีวิต",ref:"Slide 13"},
+{q:"หัวใจห้องล่างซ้ายโตจากความดันโลหิตสูง เป็นการปรับตัวของเซลล์แบบใด?",o:["Atrophy","Hyperplasia","Metaplasia","Hypertrophy"],a:3,ex:"Hypertrophy = เซลล์แต่ละเซลล์ใหญ่ขึ้น (ไม่ใช่จำนวนเพิ่มแบบ Hyperplasia ซึ่งพบใน BPH)",ref:"Slide 16"},
+{q:"เซลล์เด่นของ Acute inflammation คือเซลล์ใด?",o:["Lymphocyte","Macrophage","Neutrophil","Plasma cell"],a:2,ex:"Acute = Neutrophil (นาที–วัน) ส่วน Chronic = Lymphocyte, Macrophage, Plasma cell (สัปดาห์–ปี)",ref:"Slide 19"},
+{q:"Caseous necrosis พบบ่อยในโรคใด?",o:["หัวใจขาดเลือด","สมองขาดเลือด","ตับอ่อนอักเสบ","วัณโรค (Tuberculosis)"],a:3,ex:"Caseous (คล้ายเนยแข็ง) → วัณโรค · Coagulative → หัวใจ/ไต infarct · Liquefactive → สมอง/ฝี · Fat → ตับอ่อน/เต้านม",ref:"Slide 17"},
+{q:"ข้อใดคือลักษณะของ Apoptosis?",o:["เซลล์แตกสลายและกระตุ้นการอักเสบรอบข้าง","ตายแบบโปรแกรม ไม่มีการอักเสบ","พบเฉพาะในวัณโรค","เกิดหินปูนเกาะเสมอ"],a:1,ex:"Apoptosis = programmed cell death ไม่มีการอักเสบ ต่างจาก Necrosis ที่กระตุ้นการอักเสบ",ref:"Slide 17"},
+{q:"เนื้องอกชื่อใดลงท้าย -oma แต่เป็น “มะเร็งร้ายแรง”?",o:["Lipoma","Adenoma","Melanoma","Fibroma"],a:2,ex:"ข้อยกเว้น 4 ชื่อ: Lymphoma, Melanoma, Multiple myeloma, Seminoma — ลงท้าย -oma แต่เป็น malignant",ref:"Slide 24"},
+{q:"Sarcoma มักแพร่กระจายทางใดเป็นส่วนใหญ่?",o:["ท่อน้ำเหลือง (Lymphatic)","กระแสเลือด (Hematogenous)","Seeding ในช่องท้อง","ไม่แพร่กระจาย"],a:1,ex:"Sarcoma (mesenchymal) มักไปทางเลือด → ปอด ตับ กระดูก สมอง ส่วน Carcinoma มักไปทางน้ำเหลือง",ref:"Slide 25"},
+{q:"ในระบบ TNM ตัว N หมายถึงอะไร?",o:["ขนาดก้อนเนื้องอกปฐมภูมิ","การลุกลามไปต่อมน้ำเหลือง","การแพร่กระจายไปอวัยวะไกล","ระดับ differentiation ของเซลล์"],a:1,ex:"T = Tumor (ก้อนปฐมภูมิ), N = Node (ต่อมน้ำเหลือง), M = Metastasis (แพร่ไกล) — Staging ใช้ภาพรังสีเป็นหลัก",ref:"Slide 26"},
+{q:"ค่า HU ของน้ำและอากาศตามสไลด์คือข้อใด?",o:["น้ำ = 0, อากาศ = −1000","น้ำ = −1000, อากาศ = 0","น้ำ = +100, อากาศ = −100","น้ำ = 0, อากาศ = +1000"],a:0,ex:"HU เทียบกับน้ำ = 0 และอากาศ = −1000 · ไขมัน −100…−50 · acute blood +50…+100 · กระดูก +400 ขึ้นไป",ref:"Slide 29"},
+{q:"ผู้ป่วย Pleural effusion ถ่ายด้วยเทคนิคเดิมจะเกิดอะไร และควรปรับอย่างไร?",o:["Overexposed → ลด exposure","Underexposed → พิจารณาเพิ่ม exposure","Overexposed → เพิ่ม exposure","ไม่กระทบภาพ → คงเทคนิคเดิม"],a:1,ex:"Effusion = Additive (น้ำเพิ่มการลดทอนรังสี) ตัวรับภาพได้รับรังสีน้อยเกิน (underexposed) จึงพิจารณาเพิ่ม exposure",ref:"Slide 30–31"},
+{q:"Emphysema จัดเป็นโรคแบบใด และปรับเทคนิคอย่างไร?",o:["Additive → เพิ่ม exposure","Additive → ลด exposure","Destructive → พิจารณาลด exposure","Destructive → เพิ่ม exposure"],a:2,ex:"Emphysema มีอากาศคั่งมาก = Destructive รังสีผ่านง่าย → ถ้าใช้เทคนิคเดิมจะ overexposed → พิจารณาลด exposure",ref:"Slide 30, 32"},
+{q:"ภาพดิจิทัลดูสว่างปกติ แต่ผู้ป่วยได้รับรังสีสูงเกินจำเป็นโดยไม่รู้ตัว เรียกว่าอะไร และป้องกันอย่างไร?",o:["Quantum mottle — เพิ่ม mAs","Dose creep — ตรวจ Exposure Index ทุกครั้ง","Anaplasia — ลด kVp","Artifact — เปลี่ยน grid"],a:1,ex:"ระบบดิจิทัลปรับความสว่างอัตโนมัติจึงซ่อน dose creep ได้ — ต้องตรวจ EI ทุกครั้ง (exposure ต่ำไปก็เกิด noise สูง)",ref:"Slide 33"},
+{q:"นักรังสีเทคนิคเห็น Pneumothorax บนภาพ ควรทำอย่างไร?",o:["แจ้งผลวินิจฉัยให้ผู้ป่วยทราบทันที","รอรายงานวันรุ่งขึ้น","แจ้งรังสีแพทย์/แพทย์ตามแนวทางหน่วยงาน โดยไม่แจ้งผลวินิจฉัยกับผู้ป่วย","บันทึกไว้เฉพาะในเวร ไม่แจ้งใคร"],a:2,ex:"Pneumothorax เป็น Critical finding ต้องรีบแจ้งแพทย์ตามแนวทาง — แต่นักรังสีเทคนิคไม่วินิจฉัยและไม่แจ้งผลวินิจฉัยกับผู้ป่วย",ref:"Slide 37"},
+{q:"กล้ามเนื้อหัวใจหลัง Infarction ซ่อมแซมด้วยวิธีใด?",o:["Regeneration — เซลล์กล้ามเนื้อหัวใจแบ่งตัวใหม่","Fibrosis (scar) — เนื้อเยื่อเกี่ยวพันแทนที่","Metaplasia — เปลี่ยนเป็นเซลล์ชนิดอื่น","ไม่มีการซ่อมแซมใด ๆ"],a:1,ex:"เซลล์กล้ามเนื้อหัวใจสร้างใหม่ไม่ได้ ร่างกายจึงซ่อมด้วยพังผืด (Fibrosis) ต่างจากผิวหนัง ตับ กระดูกที่ Regeneration ได้",ref:"Slide 20"},
+{q:"ข้อใดคือชุดมะเร็ง 5 ชนิดที่แพร่กระจายไปกระดูกบ่อยที่สุด?",o:["เต้านม ปอด ต่อมลูกหมาก ไต ไทรอยด์","ตับ ลำไส้ใหญ่ กระเพาะอาหาร ผิวหนัง อัณฑะ","สมอง ตับอ่อน ม้าม รังไข่ ต่อมไทมัส","ไต ตับ ปอด ผิวหนัง ลำไส้เล็ก"],a:0,ex:"จำ 5 ชนิด: เต้านม ปอด ต่อมลูกหมาก ไต ไทรอยด์ — รอยโรคเป็นได้ทั้ง osteolytic (โปร่ง) และ osteoblastic (ทึบ)",ref:"Slide 25"},
+{q:"อัมพาตครึ่งซีกที่ยังคงหลงเหลือหลังโรค Stroke หายแล้ว เรียกว่าอะไร?",o:["Complication","Exacerbation","Sequela","Remission"],a:2,ex:"Sequela (พหูพจน์ sequelae) = ความผิดปกติที่หลงเหลือหลังโรคหาย ส่วน Complication เกิดระหว่างโรคดำเนิน/รักษา",ref:"Slide 10"}
+];
+
+/* ---------- Density data (slide 28) ---------- */
+const DENSITIES = [
+{name:"Air / Gas",th:"อากาศ/แก๊ส",color:"#05070c",label:"ดำที่สุด",d:"<b>Radiolucent สูงสุด</b> — รังสีผ่านได้มาก เช่น เนื้อปอด แก๊สในลำไส้ ·พยาธิสภาพที่เพิ่มอากาศ (emphysema, pneumothorax) จัดเป็น Destructive"},
+{name:"Fat",th:"ไขมัน",color:"#3a4152",label:"เทาเข้ม",d:"ไขมันรอบอวัยวะให้ความทึบเทาเข้ม — บน CT มีค่า HU ประมาณ <b>−100 ถึง −50</b> แยกจากน้ำได้ชัดเจนด้วย HU"},
+{name:"Soft tissue / Fluid",th:"เนื้อเยื่ออ่อน/ของเหลว",color:"#8b93a8",label:"เทา",d:"กล้ามเนื้อ หัวใจ เลือด และของเหลว — <b>ทึบใกล้เคียงกันจนเอกซเรย์ธรรมดาแยกยาก</b> · การสะสมน้ำ/หนอง (effusion, edema) ทำให้ทึบขึ้นแบบ Additive"},
+{name:"Bone / Calcium",th:"กระดูก/หินปูน",color:"#d7dde9",label:"ขาว",d:"กระดูกและหินปูนทึบรังสีสูง — HU ประมาณ <b>+400 ถึง +1000 ขึ้นไป</b> · osteoblastic metastasis เพิ่มความทึบ (Additive) ส่วน osteoporosis/osteolytic ลดความทึบ (Destructive)"},
+{name:"Metal / Contrast",th:"โลหะ/สารทึบรังสี",color:"#ffffff",label:"ขาวที่สุด",d:"โลหะดามกระดูกและสารทึบรังสี — เลขอะตอม (Z) สูง ลดทอนรังสีมากที่สุด จึงขาวที่สุดบนภาพ"}
+];
+
+/* ---------- X-ray sim conditions ---------- */
+const XR_CONDS = [
+{id:"normal",name:"ปกติ (Normal)",type:"normal",attL:1,attR:1,side:false,fx:null,desc:"เนื้อปอดโปร่งปกติ — ใช้เป็นค่าอ้างอิงของแบบจำลอง"},
+{id:"effusion",name:"Pleural effusion (น้ำในช่องเยื่อหุ้มปอด)",type:"additive",attL:1.65,attR:1.65,side:true,fx:"effusion",desc:"น้ำสะสมในช่องเยื่อหุ้มปอด → Additive → ถ้าใช้เทคนิคเดิมจะ underexposed → พิจารณาเพิ่ม exposure"},
+{id:"pneumonia",name:"Pneumonia (ปอดอักเสบ)",type:"additive",attL:1.45,attR:1.45,side:true,fx:"pneumonia",desc:"การอักเสบมี exudate ในถุงลม → Additive → พิจารณาเพิ่ม exposure"},
+{id:"edema",name:"Pulmonary edema (น้ำท่วมปอด)",type:"additive",attL:1.5,attR:1.5,side:false,fx:"edema",desc:"ของเหลวในช่องระหว่างเซลล์/ถุงลมทั่วสองข้าง → Additive → พิจารณาเพิ่ม exposure"},
+{id:"emphysema",name:"Emphysema (ถุงลมโป่งพอง)",type:"destructive",attL:0.6,attR:0.6,side:false,fx:"emphysema",desc:"อากาศคั่ง เนื้อปอดถูกทำลาย → Destructive → ถ้าใช้เทคนิคเดิมจะ overexposed → พิจารณาลด exposure"},
+{id:"pneumothorax",name:"Pneumothorax (ลมรั่วในช่องเยื่อหุ้มปอด)",type:"destructive",attL:0.5,attR:0.5,side:true,fx:"pneumothorax",desc:"อากาศในช่องเยื่อหุ้มปอด → Destructive → พิจารณาลด exposure + ท่า upright ถ้าทำได้ · เป็น Critical finding ต้องแจ้งแพทย์"},
+{id:"mixed",name:"COPD + Pneumonia (โรคผสม)",type:"mixed",attL:1.45,attR:0.6,side:false,fx:"mixed",desc:"ซ้ายของภาพ = pneumonia (additive), ขวาของภาพ = emphysema (destructive) → ยึดบริเวณที่สนใจ (Area of interest) เป็นหลัก"}
+];
+
+/* ============================================================
+   3) RENDER — CONTENT
+============================================================ */
+function blockHTML(b){
+  switch(b.t){
+    case "p": return "<p>"+b.html+"</p>";
+    case "key": return '<div class="keycall"><span class="kc-ic">'+ICONS.star+'</span><div><span class="kc-label">ประเด็นสำคัญ · KEY POINT</span>'+b.html+'</div></div>';
+    case "note": return '<div class="note'+(b.rose?" rose":"")+'">'+ICONS.warn+'<div>'+b.html+'</div></div>';
+    case "terms": return '<div class="termgrid">'+b.items.map(function(it){return '<div class="term"><div class="t-en">'+it.en+'</div><span class="t-th">'+it.th+'</span><div class="t-d">'+it.d+'</div></div>';}).join("")+'</div>';
+    case "table": return '<div class="tblwrap"><table class="tbl"><thead><tr>'+b.head.map(function(h){return "<th>"+h+"</th>";}).join("")+'</tr></thead><tbody>'+b.rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>";}).join("")+'</tbody></table></div>';
+    case "list": {var tag=b.ordered?"ol":"ul";return "<"+tag+' class="blist">'+b.items.map(function(i){return "<li>"+i+"</li>";}).join("")+"</"+tag+">";}
+    case "numcards": return '<div class="numcards">'+b.items.map(function(it,i){return '<div class="numcard" data-n="0'+(i+1)+'"><b>'+it.title+'</b><p>'+it.d+'</p></div>';}).join("")+'</div>';
+    case "chips": return '<div class="chiprow">'+b.items.map(function(it,i){return '<span class="signchip sc-'+(i+1)+'">'+it[0]+'<small>'+it[1]+'</small></span>';}).join("")+'</div>';
+    case "flow": return '<div class="flowbox" data-flow="'+b.id+'"><div class="flow-ctl"><span class="fl-title">'+b.label+'</span><button class="btn small" data-flowplay="'+b.id+'">'+ICONS.play+' เล่นลำดับ</button><button class="btn small" data-flowreset="'+b.id+'">'+ICONS.reset+' รีเซ็ต</button></div><ol class="flow-steps">'+b.steps.map(function(s,i){return '<li data-fi="'+i+'"><span class="fs-n">'+(i+1)+'</span><span class="fs-b">'+s.h+(s.s?'<small>→ '+s.s+'</small>':'')+'</span></li>';}).join("")+'</ol></div>';
+    case "density": return '<div class="density-scale" id="densityScale">'+DENSITIES.map(function(d,i){return '<button class="dband'+(i===0?" active":"")+'" data-di="'+i+'"><span class="swatch" style="background:'+d.color+'"></span><b>'+d.name+'</b><small>'+d.label+'</small></button>';}).join("")+'</div><div class="density-axis"><span>← Radiolucent (รังสีผ่านมาก · ภาพดำ)</span><span>Radiopaque (รังสีผ่านน้อย · ภาพขาว) →</span></div><div class="density-info" id="densityInfo"></div>';
+    case "cases": return '<div class="casegrid">'+b.items.map(function(c,i){return '<div class="case" data-case="'+i+'"><span class="c-tag">'+c.tag+'</span><b class="c-title">'+c.title+'</b><p>'+c.body+'</p><button class="btn small" data-casereveal="'+i+'">'+ICONS.eye+' แสดงเฉลย</button><div class="c-ans">'+c.ans+'</div></div>';}).join("")+'</div>';
+    case "sim": return simHTML(b.id);
+    default: return "";
+  }
+}
+function simHTML(id){
+  if(id==="xray"){
+    return '<div class="lab" id="xrayLab"><div class="lab-head"><span class="lab-ic">'+ICONS.bolt+'</span><b>X-ray Technique Simulator — แบบจำลอง Chest PA</b><span class="lab-tag">SIMULATION LAB</span><small>แบบจำลองเชิงแนวคิดเพื่อการเรียนรู้ — ค่าตัวเลขไม่ใช่ค่าทางคลินิกจริง อิงหลักการ Additive/Destructive, AEC และ EI จากสไลด์ 30–33 · ลองตอบคำถามชวนคิดสไลด์ 4: effusion vs emphysema ที่เทคนิคเดียวกัน</small></div><div class="lab-body"><div class="lab-grid"><div><div class="stage"><canvas id="xrCanvas" width="520" height="400"></canvas><span class="stage-cap">CONCEPTUAL RADIOGRAPH · NOT FOR CLINICAL USE</span></div><div class="regionchips" id="xrRegions"></div><div class="readouts"><div class="ro info" id="xrEiBox"><div class="ro-l">EXPOSURE INDEX (จำลอง)</div><div class="ro-v" id="xrEi">200</div><div class="ro-s" id="xrEiStatus">เหมาะสม</div></div><div class="ro" id="xrNoiseBox"><div class="ro-l">NOISE (สัญญาณรบกวน)</div><div class="ro-v" id="xrNoise">ต่ำ</div><div class="meter"><i id="xrNoiseBar" style="width:20%"></i></div></div><div class="ro" id="xrDoseBox"><div class="ro-l">ปริมาณรังสีสัมพัทธ์</div><div class="ro-v" id="xrDose">×1.00</div><div class="meter"><i id="xrDoseBar" style="width:33%"></i></div></div><div class="ro info"><div class="ro-l">mAs ที่ใช้จริง</div><div class="ro-v" id="xrMasEff">20</div><div class="ro-s" id="xrAecNote">Manual</div></div></div><div class="lab-msg add" id="xrMsg"></div></div><div class="ctrls"><div class="ctrl"><label>พยาธิสภาพผู้ป่วย (จากสไลด์ 31–32)</label><select id="xrCond">'+XR_CONDS.map(function(c){return '<option value="'+c.id+'">'+c.name+'</option>';}).join("")+'</select></div><div class="ctrl"><label>ข้างที่เป็นโรค (ภาพ)</label><div class="seg" id="xrSide"><button data-side="L" class="on">ซ้ายของภาพ</button><button data-side="R">ขวาของภาพ</button></div></div><div class="ctrl"><label>kVp (ความต่างศักย์สูงสุด)<output id="xrKvpOut">80</output></label><input type="range" id="xrKvp" min="50" max="120" step="1" value="80"></div><div class="ctrl"><label>mAs (กระแสหลอด × เวลา)<output id="xrMasOut">20</output></label><input type="range" id="xrMas" min="2" max="80" step="1" value="20"></div><div class="ctrl toggle-row"><span>AEC (ควบคุมรังสีอัตโนมัติ)</span><button class="switch" id="xrAec" role="switch" aria-checked="false" aria-label="เปิดปิด AEC"></button></div><div class="ctrl"><label>ตำแหน่ง AEC Chamber</label><div class="seg" id="xrChamber"><button data-ch="L">ซ้าย</button><button data-ch="C" class="on">กลาง</button><button data-ch="R">ขวา</button></div></div><div class="lab-foot"><button class="btn small primary" id="xrApply">'+ICONS.bolt+' ปรับตามคำแนะนำ (±10% kVp)</button><button class="btn small" id="xrReset">'+ICONS.reset+' รีเซ็ต</button></div><p class="mut" style="font-size:11.5px;margin:0">ค่าอ้างอิงจำลอง: เทคนิคปกติ 80 kVp / 20 mAs · EI เป้าหมาย 200 · การปรับ ±10% อยู่ในช่วงแนวทางตำรา 5–15% (สไลด์ 33)</p></div></div></div></div>';
+  }
+  if(id==="hu"){
+    return '<div class="lab" id="huLab"><div class="lab-head"><span class="lab-ic">'+ICONS.flask+'</span><b>CT Window Simulator — เลื่อนหน้าต่าง HU</b><span class="lab-tag">SIMULATION LAB</span><small>แบบจำลองเชิงแนวคิดของ Window Level / Width — ค่า HU ของเนื้อเยื่ออิงตารางสไลด์ 29 (ค่าโดยประมาณ) · กดการ์ดเนื้อเยื่อเพื่อเล็งหน้าต่างไปที่ค่านั้น</small></div><div class="lab-body"><div class="ctrl" style="margin-bottom:12px"><label>Window Level (จุดกึ่งกลาง)<output id="huLevelOut">0 HU</output></label><input type="range" id="huLevel" min="-1000" max="1000" step="10" value="0"></div><div class="ctrl" style="margin-bottom:18px"><label>Window Width (ความกว้างช่วงที่แสดง)<output id="huWidthOut">2000 HU</output></label><input type="range" id="huWidth" min="20" max="2000" step="10" value="2000"></div><div class="hu-ramp"><div class="rampfill" id="huRamp"></div><div id="huTicks"></div></div><div class="hu-axis"><span>−1000 HU (อากาศ)</span><span>0 (น้ำ)</span><span>+1000 HU (กระดูก)</span></div><div class="lab-msg" id="huMsg"></div><div class="hu-tissues" id="huTissues"></div><div class="lab-foot"><button class="btn small" id="huReset">'+ICONS.reset+' รีเซ็ต (Level 0 / Width 2000)</button></div></div></div>';
+  }
+  if(id==="cell"){
+    return '<div class="lab" id="cellLab"><div class="lab-head"><span class="lab-ic">'+ICONS.flask+'</span><b>Cellular Adaptation — แผนภาพเซลล์เยื่อบุแบบโต้ตอบ</b><span class="lab-tag">SIMULATION LAB</span><small> táiสร้างแผนภาพสไลด์ 16: เซลล์บน Basement membrane (เยื่อฐาน) พร้อม Nucleus (นิวเคลียส) — กดสลับภาวะเพื่อดูการเปลี่ยนแปลงของขนาด จำนวน และรูปร่างเซลล์</small></div><div class="lab-body"><div class="cellmodes" id="cellModes"><button data-mode="normal" class="on">Normal</button><button data-mode="atrophy">Atrophy</button><button data-mode="hypertrophy">Hypertrophy</button><button data-mode="hyperplasia">Hyperplasia</button><button data-mode="metaplasia">Metaplasia</button><button data-mode="dysplasia">Dysplasia</button></div><div class="cell-stage"><svg id="cellSvg" viewBox="0 0 520 235" role="img" aria-label="แผนภาพเซลล์เยื่อบุ"></svg></div><div class="cell-desc" id="cellDesc"></div><div class="lab-foot"><button class="btn small" id="cellReset">'+ICONS.reset+' รีเซ็ตเป็น Normal</button><span class="mut" style="font-size:11.5px;align-self:center">● นิวเคลียส (Nucleus) · ▬ เยื่อฐาน (Basement membrane)</span></div></div></div>';
+  }
+  if(id==="injury"){
+    return '<div class="lab" id="injLab"><div class="lab-head"><span class="lab-ic">'+ICONS.flask+'</span><b>Cell Injury Pathway — เส้นทางการบาดเจ็บของเซลล์</b><span class="lab-tag">SIMULATION LAB</span><small>แบบจำลองเชิงแนวคิดตามแผนภาพสไลด์ 17 — เพิ่ม/เอาสิ่งกระตุ้นออก แล้วดูว่าเซลล์ฟื้นได้หรือเข้าสู่จุดที่ย้อนกลับไม่ได้ (point of no return)</small></div><div class="lab-body"><div class="inj-track" id="injTrack"><span class="inj-node on" data-in="0">Normal</span><span class="inj-arrow">↔</span><span class="inj-node" data-in="1">Adapted</span><span class="inj-arrow">↔</span><span class="inj-node" data-in="2">Reversible injury</span><span class="inj-arrow">→</span><span class="inj-node" data-in="3">Irreversible</span><span class="inj-arrow">→</span><span class="inj-node dead" data-in="4">Cell death</span></div><div class="inj-stage"><svg id="injSvg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="สถานะเซลล์"></svg></div><div class="inj-desc" id="injDesc"></div><div class="lab-foot"><button class="btn small primary" id="injMore">เพิ่มสิ่งกระตุ้น →</button><button class="btn small" id="injLess">← เอาสิ่งกระตุ้นออก</button><div class="ctrl" style="min-width:170px;flex:1"><label style="margin-bottom:3px">กลไกการตาย (เมื่อถึง Cell death)</label><select id="injDeath"><option value="necrosis">Necrosis (มีการอักเสบ)</option><option value="apoptosis">Apoptosis (ไม่มีการอักเสบ)</option></select></div><button class="btn small" id="injReset">'+ICONS.reset+' รีเซ็ต</button></div></div></div>';
+  }
+  return "";
+}
+function heroHTML(){
+  return '<section class="hero reveal" id="s1" data-section="s1"><div class="hero-grid"><div><div class="hero-kicker">SLIDE 01 · COURSE COVER · RADIOPATHOLOGY 2026</div><h1>Introduction of<br>Radiopathology</h1><div class="th-title">บทนำพยาธิวิทยาทางรังสี — ตำรา Interactive</div><p class="lead">บทนำปูพื้นฐานความเข้าใจด้านพยาธิวิทยาและการประยุกต์ใช้กับการสร้างภาพทางรังสี สำหรับนักศึกษารังสีเทคนิค ชั้นปีที่ 2 — อ่านต่อเนื่องแบบตำรา พร้อมแบบจำลอง บัตรคำ แบบทดสอบ และอภิธานศัพท์</p><div class="hero-chips"><span class="chip"><b>40</b> สไลด์ครบ</span><span class="chip"><b>5</b> บทหลัก</span><span class="chip"><b>120</b> นาที</span><span class="chip"><b>4</b> แบบจำลอง</span><span class="chip"><b>38</b> บัตรคำ</span><span class="chip"><b>18</b> ข้อสอบ</span></div><div class="hero-cta"><button class="btn primary" data-goto="s2">'+ICONS.arrow+' เริ่มอ่านบทเรียน</button><button class="btn" data-goto="xrayLab">'+ICONS.bolt+' เปิด X-ray Simulator</button><button class="btn" data-goto="exam">'+ICONS.quiz+' สรุปอ่านสอบ</button></div></div><div class="hero-scan"><span class="scan-tag">CHEST PA · CONCEPTUAL</span><svg viewBox="0 0 300 260" aria-hidden="true"><defs><radialGradient id="hgLung" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#1c2f52"/><stop offset="100%" stop-color="#0a1322"/></radialGradient></defs><rect x="30" y="18" width="240" height="230" rx="34" fill="#111a2e"/><rect x="138" y="26" width="24" height="215" rx="9" fill="#2b3a5e"/><path d="M132 55 C95 60 72 95 70 150 C69 185 76 210 92 214 C112 218 126 205 129 175 C132 140 133 90 132 55 Z" fill="url(#hgLung)" stroke="#3fd6ff" stroke-opacity=".35"/><path d="M168 55 C205 60 228 95 230 150 C231 185 224 210 208 214 C188 218 174 205 171 175 C168 140 167 90 168 55 Z" fill="url(#hgLung)" stroke="#3fd6ff" stroke-opacity=".35"/><ellipse cx="163" cy="168" rx="34" ry="40" fill="#31415f" opacity=".9"/><g stroke="#8fa3cc" stroke-opacity=".4" stroke-width="4" fill="none"><path d="M74 95 Q110 84 130 92"/><path d="M72 125 Q110 114 130 122"/><path d="M71 155 Q110 144 129 152"/><path d="M226 95 Q190 84 170 92"/><path d="M228 125 Q190 114 170 122"/><path d="M229 155 Q190 144 171 152"/><path d="M60 42 Q105 30 140 40"/><path d="M240 42 Q195 30 160 40"/></g><circle cx="215" cy="80" r="5" fill="#ffb224" opacity=".9"/><circle cx="215" cy="80" r="10" fill="none" stroke="#ffb224" stroke-opacity=".5"/></svg><div class="scanline"></div><span class="scan-tag2">kVp 80 · mAs 20 · EI 200</span></div></div><div class="hero-meta"><b>ผู้สอน:</b> อ.ดร.ศิโรรัตน์ ทองรอด · <b>สังกัด:</b> วิทยาลัยเทคโนโลยีทางการแพทย์และสาธารณสุข กาญจนาภิเษก สถาบันพระบรมราชชนก · <b>แหล่งข้อมูล:</b> เอกสารประกอบการสอนรายวิชา Radiopathology (2026) — SUMMARY.md เป็นเนื้อหาหลัก ตรวจสอบกับสไลด์ต้นฉบับ</div></section>';
+}
+function renderContent(){
+  var html = heroHTML();
+  SLIDES.forEach(function(s){
+    if(s.n===1) return;
+    var id = "s"+s.n;
+    if(s.divider){
+      html += '<section class="divider reveal" id="'+id+'" data-section="'+id+'" data-num="'+s.divider.num+'"><div class="d-kick">SLIDE '+String(s.n).padStart(2,"0")+' · CHAPTER '+s.divider.num+'</div><h2>'+s.divider.title+'</h2><p>'+s.divider.sub+'</p></section>';
+    } else {
+      html += '<section class="slide reveal" id="'+id+'" data-section="'+id+'"><div class="slide-head"><span class="slide-num">SLIDE '+String(s.n).padStart(2,"0")+'</span><span class="slide-kicker">'+s.kicker+'</span></div><h2>'+s.title+'</h2>'+s.blocks.map(blockHTML).join("")+'</section>';
+    }
+  });
+  /* PART 2 overview */
+  html += '<section class="bigsec reveal" id="overview" data-section="overview"><div class="bigsec-head"><span class="bs-ic">'+ICONS.book+'</span><div><small>PART 2 · OVERVIEW</small><h2>สรุปภาพรวมเชื่อมโยงทั้งบท</h2></div></div><div class="examcard">'+
+  '<p>บทเรียน <b>Introduction of Radiopathology</b> วางโครงสร้างความรู้เป็นสายโซ่ต่อเนื่องตั้งแต่ระดับเซลล์ไปจนถึงการปฏิบัติงานหน้าเครื่องเอกซเรย์ในโรงพยาบาล เริ่มจากการนิยาม <b>Radiographic pathology</b> ว่าเป็นการเชื่อมโยงความรู้ด้านพยาธิวิทยาเข้ากับเทคนิคการสร้างภาพ (Slide 5–6) เพื่อให้นักรังสีเทคนิคเข้าใจภาษาการแพทย์ในใบส่งตรวจ ไม่ว่าจะเป็นสาเหตุ (<b>Etiology</b>) กลไก (<b>Pathogenesis</b>) อาการที่ผู้ป่วยเล่า (<b>Symptom</b>) อาการแสดงบนภาพรังสี (<b>Sign</b>) รูปแบบการดำเนินโรค (เช่น <b>Acute vs Chronic</b>) ที่มาของโรค (เช่น <b>Congenital, Iatrogenic, Nosocomial</b>) ไปจนถึงการจำแนกโรคออกเป็น 6 หมวดหมู่หลัก (Slide 8–14)</p>'+
+  '<p>เมื่อเข้าใจภาษาพื้นฐานแล้ว บทเรียนเจาะลึกไปที่ระดับเซลล์และเนื้อเยื่อ (Slide 16–26) เพื่ออธิบายว่าพยาธิสภาพบนภาพรังสีมีต้นกำเนิดจากกลไกใด เมื่อเซลล์ถูกกระตุ้นจะ<b>ปรับตัว</b> (Atrophy, Hypertrophy, Hyperplasia, Metaplasia, Dysplasia) หากสิ่งกระตุ้นรุนแรงเกินไปจะเกิดการบาดเจ็บและตาย (<b>Necrosis</b> ซึ่งกระตุ้นการอักเสบ หรือ <b>Apoptosis</b> ซึ่งไม่เกิดการอักเสบ) การบาดเจ็บนำไปสู่การอักเสบทั้งเฉียบพลันและเรื้อรัง ก่อนจบลงด้วยการซ่อมแซมแบบ <b>Regeneration</b> หรือเกิดพังผืด (<b>Fibrosis</b>) นอกจากนี้ ความผิดปกติของการไหลเวียนเลือด (Edema, Ischemia, Infarction, Thrombus, Embolus, Hemorrhage) และการกลายพันธุ์ของดีเอ็นเอจนเกิดเนื้องอก (<b>Benign vs Malignant</b>) ล้วนก่อให้เกิดการเปลี่ยนแปลงเชิงโครงสร้าง (<b>Lesion</b>) ซึ่งภาพรังสีมีบทบาทสำคัญอย่างยิ่ง โดยเฉพาะการทำ <b>Staging (ระบบ TNM)</b> ของโรคมะเร็ง</p>'+
+  '<p>ในส่วนสุดท้าย บทเรียนแปลงความรู้พยาธิวิทยาทั้งหมดให้เป็นการตัดสินใจเชิงเทคนิค (Slide 28–38) โดยอาศัย<b>ความทึบพื้นฐาน 5 ระดับ</b> (จากอากาศดำที่สุดถึงโลหะขาวที่สุด) และค่า <b>Hounsfield units (HU)</b> ในเครื่อง CT พยาธิสภาพที่เพิ่มความหนาแน่น น้ำ หรือเนื้อเยื่อ จัดเป็น <b>Additive disease</b> ซึ่งดูดกลืนรังสีมากขึ้น จึงต้องพิจารณา<b>เพิ่ม exposure factors</b> ในทางกลับกัน พยาธิสภาพที่ลดความหนาแน่นหรือเพิ่มอากาศ จัดเป็น <b>Destructive disease</b> ซึ่งดูดกลืนรังสีน้อยลง จึงต้องพิจารณา<b>ลด exposure factors</b> โดยระมัดระวังการใช้งาน <b>AEC</b> และการเกิด <b>Dose creep</b> ในระบบภาพดิจิทัล ควบคู่กับการตรวจสอบ <b>Exposure Index</b> เสมอ ท้ายที่สุด นักรังสีเทคนิคต้องปฏิบัติงานภายใต้หลัก <b>ALARA</b> เลือกท่าถ่ายและเครื่องมือให้เหมาะสม อ่านประวัติก่อนฉายรังสี รีบแจ้ง <b>Critical findings</b> ให้แพทย์ทราบ และเคารพขอบเขตวิชาชีพโดยไม่วินิจฉัยหรือแจ้งผลการวินิจฉัยแก่ผู้ป่วยด้วยตนเอง</p></div></section>';
+  /* PART 3 exam */
+  html += '<section class="bigsec reveal" id="exam" data-section="exam"><div class="bigsec-head"><span class="bs-ic">'+ICONS.quiz+'</span><div><small>PART 3 · EXAM-FOCUSED</small><h2>สรุปอ่านสอบ (Exam Notes)</h2></div></div>'+
+  '<div class="examcard"><h3>'+ICONS.star+' Key Concepts</h3><ul class="blist">'+
+  '<li><b>Radiographic pathology</b> ในบทนี้เน้นการศึกษาโรคที่ปรากฏบนภาพทางการแพทย์เพื่อเชื่อมโยงกับเทคนิคการสร้างภาพ (ต่างจาก Radiation pathology ในวิชา Radiobiology)</li>'+
+  '<li>ภาพทางรังสีถือเป็น <b>Sign (Objective)</b> ส่วนประวัติผู้ป่วยและการซักถามคือ <b>Symptom (Subjective)</b></li>'+
+  '<li><b>Grading</b> ตรวจระดับเซลล์ใต้กล้องจุลทรรศน์โดยพยาธิแพทย์ ส่วน <b>Staging (TNM)</b> ประเมินขอบเขตทั่วร่างกายโดยใช้ภาพทางรังสี (CT, MRI, PET/CT, Bone scan) เป็นเครื่องมือหลัก</li>'+
+  '<li>การลดทอนรังสีขึ้นกับ 3 ปัจจัย: <b>เลขอะตอม (Z) · ความหนาแน่น · ความหนาของเนื้อเยื่อ</b></li>'+
+  '<li><b>Additive</b> (ทึบขึ้น → เสี่ยง underexposed → เพิ่ม exposure) vs <b>Destructive</b> (โปร่งขึ้น → เสี่ยง overexposed → ลด exposure)</li></ul></div>'+
+  '<div class="examcard"><h3>'+ICONS.bolt+' Important Mechanisms</h3><ul class="blist">'+
+  '<li>ลำดับการเกิดโรค: <b>Etiology → Pathogenesis → Disease (เสีย homeostasis) → Lesion (มองเห็นบนภาพรังสี)</b></li>'+
+  '<li>เส้นทางเซลล์: <b>Normal ↔ Adapted / Reversible injury</b> (cellular swelling, fatty change) <b>→ Irreversible injury → Cell death</b> (Necrosis หรือ Apoptosis)</li>'+
+  '<li>กลไกหลอดเลือดในการอักเสบ: Capillary dilatation → เลือดไหลมาก → <b>ร้อน/แดง</b> · Permeability เพิ่ม → น้ำรั่วออก → <b>บวม/ปวด</b> · เลือดไหลช้า → เม็ดเลือดขาวเคลื่อนสู่บริเวณเนื้อตาย</li>'+
+  '<li>กลไกเนื้องอก: <b>Cancerous agents → DNA damage → Oncogenes ทำงานเกิน + Tumor-suppressing genes ถูกยับยั้ง → Unregulated growth → Neoplastic cell</b></li></ul></div>'+
+  '<div class="examcard"><h3>'+ICONS.book+' Important Terms</h3><ul class="blist">'+
+  '<li><b>Etiology (สาเหตุของโรค)</b> — ปัจจัยก่อโรค เช่น เชื้อโรค พันธุกรรม รังสี</li>'+
+  '<li><b>Pathogenesis (กลไกการเกิดโรค)</b> — ลำดับเหตุการณ์ตั้งแต่รับสาเหตุจนเกิดความผิดปกติของเซลล์และอวัยวะ</li>'+
+  '<li><b>Iatrogenic (เกิดจากการรักษาทางการแพทย์)</b> — เช่น Pneumothorax หลังใส่ central line</li>'+
+  '<li><b>Nosocomial (ติดเชื้อในโรงพยาบาล)</b> — เช่น MRSA</li>'+
+  '<li><b>Dysplasia (การเจริญผิดปกติ)</b> — รูปร่าง ขนาด การเรียงตัวผิดปกติ อาจพัฒนาไปสู่มะเร็ง</li>'+
+  '<li><b>Necrosis (ตายแบบมีการอักเสบ) vs Apoptosis (ตายแบบโปรแกรม)</b> — ต่างกันที่การกระตุ้นการอักเสบหรือไม่</li>'+
+  '<li><b>Anaplasia</b> — เซลล์มะเร็งที่มี differentiation น้อยมากจนถึงไม่มีเลย</li>'+
+  '<li><b>Hounsfield units (HU)</b> — ค่าการลดทอนรังสีบน CT เทียบกับน้ำ (= 0)</li>'+
+  '<li><b>Dose creep</b> — ระบบดิจิทัลปรับความสว่างเองจนเผลอใช้รังสีสูงเกินจำเป็น</li>'+
+  '<li><b>Exposure Index (EI)</b> — ดัชนีตรวจสอบความเหมาะสมของปริมาณรังสีที่ตกกระทบตัวรับภาพดิจิทัล</li></ul></div>'+
+  '<div class="examcard"><h3>'+ICONS.arrow+' Important Comparisons</h3>'+
+  '<h3 class="sub" style="color:var(--cyan);font-size:14.5px;margin:12px 0 8px">1. Acute vs Chronic Inflammation (Slide 19)</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>หัวข้อ</th><th>Acute</th><th>Chronic</th></tr></thead><tbody><tr><td>ระยะเวลา</td><td>นาที ถึง วัน</td><td>สัปดาห์ ถึง ปี</td></tr><tr><td>เซลล์เด่น</td><td>Neutrophil</td><td>Lymphocyte, Macrophage, Plasma cell</td></tr><tr><td>ลักษณะเด่น</td><td>บวม แดง มี exudate</td><td>Fibrosis, Granuloma, เนื้อเยื่อถูกทำลาย</td></tr><tr><td>ตัวอย่าง</td><td>Acute appendicitis</td><td>Tuberculosis, Rheumatoid arthritis</td></tr></tbody></table></div>'+
+  '<h3 class="sub" style="color:var(--cyan);font-size:14.5px;margin:16px 0 8px">2. Benign vs Malignant Neoplasm (Slide 23)</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>หัวข้อ</th><th>Benign</th><th>Malignant</th></tr></thead><tbody><tr><td>อัตราการเจริญ</td><td>ช้า</td><td>เร็ว</td></tr><tr><td>ขอบเขต</td><td>ชัด มักมีแคปซูล</td><td>ไม่ชัด ลุกลามรอบข้าง</td></tr><tr><td>Differentiation</td><td>ดี คล้ายเซลล์ปกติ</td><td>น้อยถึงไม่มี (Anaplasia)</td></tr><tr><td>Metastasis</td><td>ไม่แพร่กระจาย</td><td>แพร่กระจายได้</td></tr><tr><td>กลับเป็นซ้ำ</td><td>พบน้อย</td><td>พบบ่อยกว่า</td></tr></tbody></table></div>'+
+  '<h3 class="sub" style="color:var(--cyan);font-size:14.5px;margin:16px 0 8px">3. Additive vs Destructive Diseases (Slide 30–32)</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>หัวข้อ</th><th>Additive</th><th>Destructive</th></tr></thead><tbody><tr><td>ผลต่อเนื้อเยื่อ</td><td>หนาแน่นขึ้น / น้ำหรือเนื้อเยื่อเพิ่ม</td><td>บางลง / ความหนาแน่นลด / อากาศเพิ่ม</td></tr><tr><td>การลดทอนรังสี</td><td>มากขึ้น (ทึบขึ้น)</td><td>น้อยลง (โปร่งขึ้น)</td></tr><tr><td>ใช้เทคนิคเดิม</td><td>Underexposed</td><td>Overexposed</td></tr><tr><td>การปรับ</td><td>พิจารณาเพิ่ม exposure</td><td>พิจารณาลด exposure</td></tr><tr><td>ตัวอย่างสำคัญ</td><td>Pleural effusion, Pneumonia, Ascites, Osteoblastic metastasis, Osteopetrosis</td><td>Emphysema, Pneumothorax, Bowel obstruction, Osteoporosis, Osteolytic metastasis</td></tr></tbody></table></div>'+
+  '<h3 class="sub" style="color:var(--cyan);font-size:14.5px;margin:16px 0 8px">4. ค่า Hounsfield Units โดยประมาณ (Slide 29)</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>เนื้อเยื่อ</th><th>HU</th></tr></thead><tbody><tr><td>อากาศ (Air)</td><td>−1000</td></tr><tr><td>ไขมัน (Fat)</td><td>−100 ถึง −50</td></tr><tr><td>น้ำ (Water)</td><td>0</td></tr><tr><td>เนื้อเยื่ออ่อน</td><td>+20 ถึง +80</td></tr><tr><td>เลือดออกใหม่</td><td>+50 ถึง +100</td></tr><tr><td>กระดูก</td><td>+400 ถึง +1000 ขึ้นไป</td></tr></tbody></table></div></div>'+
+  '<div class="examcard"><h3>'+ICONS.bolt+' High-Yield Points</h3><ul class="blist">'+
+  '<li>ข้อยกเว้น -oma ที่เป็นมะเร็ง 4 ชนิด: <b>Lymphoma, Melanoma, Multiple myeloma, Seminoma</b></li>'+
+  '<li><b>Carcinoma → น้ำเหลือง · Sarcoma → กระแสเลือด</b></li>'+
+  '<li>5 มะเร็งแพร่ไปกระดูกบ่อย: <b>เต้านม ปอด ต่อมลูกหมาก ไต ไทรอยด์</b></li>'+
+  '<li>ความทึบ 5 ระดับ (ดำ→ขาว): <b>Air/Gas → Fat → Soft tissue/Fluid → Bone/Calcium → Metal/Contrast</b></li>'+
+  '<li>โรคผสม (Additive + Destructive) เช่น COPD + Pneumonia → ยึด <b>Area of interest</b> เป็นหลัก</li>'+
+  '<li>แนวทางปรับ kVp เบื้องต้นจากตำรา <b>~5–15%</b> — อิงเครื่อง ระบบภาพ นโยบายหน่วยงาน และ ALARA</li></ul></div>'+
+  '<div class="examcard"><h3>'+ICONS.warn+' Must Remember</h3><ul class="blist">'+
+  '<li>นักรังสีเทคนิค<b>ไม่วินิจฉัยโรค และไม่แจ้งผลการวินิจฉัยกับผู้ป่วย</b></li>'+
+  '<li>Critical findings ต้องรีบแจ้งแพทย์: <b>Pneumothorax · Free air · ท่อ/สายสวนผิดตำแหน่ง</b></li>'+
+  '<li>AEC: โรคข้างเดียว (pneumothorax/effusion) <b>เลือก chamber ผิดตำแหน่ง = ภาพผิดพลาด</b></li>'+
+  '<li>Digital imaging: <b>ตรวจ Exposure Index ทุกครั้ง</b> ป้องกัน Noise สูงและ Dose creep</li>'+
+  '<li>Case Practice: <b>Ascites → เพิ่ม · Osteoporosis → ลด · Pneumothorax → ลด + Upright ถ้าทำได้</b></li></ul>'+
+  '<div class="lab-foot"><button class="btn small primary" id="examQuizBtn">'+ICONS.quiz+' ทดสอบความเข้าใจ 18 ข้อ</button><button class="btn small" id="examFcBtn">'+ICONS.cards+' ทบทวนด้วยบัตรคำ</button></div></div></section>';
+  /* PART 4 glossary section */
+  html += '<section class="bigsec reveal" id="glossary" data-section="glossary"><div class="bigsec-head"><span class="bs-ic">'+ICONS.book+'</span><div><small>PART 4 · GLOSSARY</small><h2>อภิธานศัพท์ (Glossary) — 68 คำ</h2></div></div><div class="glos-search">'+ICONS.search+'<input id="glosPageInput" type="text" placeholder="ค้นศัพท์ในหน้านี้… เช่น HU, พังผืด, metastasis"></div><div class="glos-count" id="glosPageCount"></div><div id="glosPageList"></div></section>';
+  $("reader").innerHTML = html;
+}
+
+/* ============================================================
+   4) SIDEBAR + NAVIGATION + SCROLLSPY
+============================================================ */
+const NAV_GROUPS = [
+ {label:"เปิดบทเรียน",color:"var(--cyan)",ch:"intro"},
+ {label:"01 · ศัพท์พื้นฐานและการจำแนกโรค",color:"var(--violet)",ch:"ch1"},
+ {label:"02 · เซลล์ การอักเสบ การซ่อมแซม",color:"var(--amber)",ch:"ch2"},
+ {label:"03 · เนื้องอก (Neoplasia)",color:"var(--rose)",ch:"ch3"},
+ {label:"04 · พยาธิสภาพบนภาพรังสี",color:"var(--blue)",ch:"ch4"},
+ {label:"05 · บทบาทวิชาชีพและสรุป",color:"var(--lime)",ch:"ch5"}
+];
+function renderSidebar(){
+  var html = '<div class="side-label">TABLE OF CONTENTS · สารบัญ</div>';
+  NAV_GROUPS.forEach(function(g){
+    html += '<div class="side-group"><div class="side-head"><span class="side-dot" style="background:'+g.color+';color:'+g.color+'"></span>'+g.label+'</div>';
+    SLIDES.filter(function(s){return s.ch===g.ch;}).forEach(function(s){
+      var lab = /LAB/.test(s.short)?'<span class="lab-tag">LAB</span>':"";
+      html += '<button class="navlink" data-goto="s'+s.n+'"><span class="n">'+String(s.n).padStart(2,"0")+'</span><span>'+s.short.replace(" + LAB","")+'</span>'+lab+'</button>';
+    });
+    html += '</div>';
+  });
+  html += '<div class="side-group"><div class="side-head"><span class="side-dot" style="background:var(--amber);color:var(--amber)"></span>ทบทวนก่อนสอบ</div>'+
+  '<button class="navlink" data-goto="overview"><span class="n">P2</span><span>สรุปภาพรวมเชื่อมโยงทั้งบท</span></button>'+
+  '<button class="navlink" data-goto="exam"><span class="n">P3</span><span>สรุปอ่านสอบ (Exam Notes)</span></button>'+
+  '<button class="navlink" data-goto="glossary"><span class="n">P4</span><span>อภิธานศัพท์ 68 คำ</span></button></div>'+
+  '<div class="side-foot">อ่านแล้ว <b id="readPct">0%</b> ของบทเรียน<br><span style="font-size:11px">กด <b>/</b> เพื่อค้นหา · Esc ปิดหน้าต่าง</span></div>';
+  $("sidebar").innerHTML = html;
+}
+function gotoSection(id){
+  var el = $(id);
+  if(!el) return;
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  closeDrawer();
+}
+var sectionEls = [];
+function initScrollSpy(){
+  sectionEls = Array.prototype.slice.call(document.querySelectorAll("[data-section]"));
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var y = window.scrollY + 100, cur = sectionEls[0];
+    for(var i=0;i<sectionEls.length;i++){
+      var top = sectionEls[i].getBoundingClientRect().top + window.scrollY;
+      if(top <= y) cur = sectionEls[i]; else break;
+    }
+    if(cur){
+      var links = document.querySelectorAll(".navlink");
+      links.forEach(function(l){ l.classList.toggle("active", l.getAttribute("data-goto")===cur.id); });
+      var act = document.querySelector(".navlink.active");
+      if(act){
+        var sb = $("sidebar"), r = act.getBoundingClientRect(), sr = sb.getBoundingClientRect();
+        if(r.top < sr.top + 60 || r.bottom > sr.bottom - 40){ sb.scrollTop += (r.top - sr.top) - sb.clientHeight/2; }
+      }
+    }
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h>0 ? Math.min(100, Math.round(window.scrollY/h*100)) : 0;
+    $("progressFill").style.width = pct+"%";
+    var rp = $("readPct"); if(rp) rp.textContent = pct+"%";
+    $("toTop").classList.toggle("show", window.scrollY > 600);
+  }
+  window.addEventListener("scroll", function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }, {passive:true});
+  update();
+}
+function initReveal(){
+  var els = document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:.05,rootMargin:"0px 0px -30px 0px"});
+  els.forEach(function(e){ io.observe(e); });
+}
+function openDrawer(){ $("sidebar").classList.add("open"); $("scrim").classList.add("show"); }
+function closeDrawer(){ $("sidebar").classList.remove("open"); $("scrim").classList.remove("show"); }
+
+/* ============================================================
+   5) THEME
+============================================================ */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  $("themeBtn").innerHTML = t==="dark" ? ICONS.sun : ICONS.moon;
+  try{ localStorage.setItem("rp-theme", t); }catch(e){}
+}
+function initTheme(){
+  var saved = "dark";
+  try{ saved = localStorage.getItem("rp-theme") || "dark"; }catch(e){}
+  applyTheme(saved);
+  $("themeBtn").addEventListener("click", function(){
+    applyTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
+  });
+}
+
+/* ============================================================
+   6) SEARCH
+============================================================ */
+var SEARCH_INDEX = [];
+function buildSearchIndex(){
+  SEARCH_INDEX = SLIDES.map(function(s){
+    var txt = (s.title||"")+" "+(s.kicker||"")+" "+(s.divider? s.divider.title+" "+s.divider.sub : "");
+    s.blocks.forEach(function(b){
+      if(b.html) txt+=" "+b.html;
+      if(b.items) b.items.forEach(function(it){ txt+=" "+(typeof it==="string"? it : (it.en||it.title||it[0]||"")+" "+(it.th||"")+" "+(it.d||it.ans||"")); });
+      if(b.rows) b.rows.forEach(function(r){ txt+=" "+r.join(" "); });
+      if(b.steps) b.steps.forEach(function(st){ txt+=" "+st.h+" "+(st.s||""); });
+    });
+    txt = txt.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+    return {id:"s"+s.n, n:s.n, title:s.divider? s.divider.title : s.title, text:txt};
+  });
+  SEARCH_INDEX.push({id:"overview",n:"P2",title:"สรุปภาพรวมเชื่อมโยงทั้งบท",text:$("overview").textContent.replace(/\s+/g," ")});
+  SEARCH_INDEX.push({id:"exam",n:"P3",title:"สรุปอ่านสอบ (Exam Notes)",text:$("exam").textContent.replace(/\s+/g," ")});
+  SEARCH_INDEX.push({id:"glossary",n:"P4",title:"อภิธานศัพท์ Glossary",text:GLOSSARY.map(function(g){return g.join(" ");}).join(" ")});
+}
+function initSearch(){
+  var input = $("searchInput"), box = $("searchResults");
+  function close(){ box.classList.remove("open"); }
+  function run(){
+    var q = input.value.trim().toLowerCase();
+    if(q.length < 2){ close(); return; }
+    var hits = [];
+    SEARCH_INDEX.forEach(function(item){
+      var idx = item.text.toLowerCase().indexOf(q);
+      var tIdx = item.title.toLowerCase().indexOf(q);
+      if(idx>=0 || tIdx>=0){
+        var pos = idx>=0?idx:0;
+        var start = Math.max(0,pos-30), snip = item.text.slice(start, pos+q.length+50);
+        var re = new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+        hits.push({id:item.id,n:item.n,title:item.title,snip:(start>0?"…":"")+esc(snip).replace(re,"<mark>$1</mark>")+"…",score:tIdx>=0?0:1});
+      }
+    });
+    hits.sort(function(a,b){return a.score-b.score;});
+    hits = hits.slice(0,8);
+    box.innerHTML = hits.length ? hits.map(function(h){
+      return '<button class="sr-item" data-goto="'+h.id+'"><span class="sr-top"><span class="sr-num">'+h.n+'</span>'+esc(h.title)+'</span><span class="sr-snip">'+h.snip+'</span></button>';
+    }).join("") : '<div class="sr-empty">ไม่พบ “'+esc(input.value.trim())+'” — ลองคำอื่น เช่น additive, necrosis, HU, พังผืด</div>';
+    box.classList.add("open");
+    box.querySelectorAll("[data-goto]").forEach(function(b){
+      b.addEventListener("click", function(){ close(); input.blur(); gotoSection(b.getAttribute("data-goto")); });
+    });
+  }
+  input.addEventListener("input", run);
+  input.addEventListener("focus", run);
+  input.addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ var first = box.querySelector(".sr-item"); if(first){ first.click(); } }
+    if(e.key==="Escape"){ close(); input.blur(); }
+  });
+  document.addEventListener("click", function(e){
+    if(!e.target.closest(".searchwrap")) close();
+  });
+}
+
+/* ============================================================
+   7) MODALS
+============================================================ */
+var lastFocus = null;
+function openModal(id){
+  ["fcModal","quizModal","glosModal"].forEach(function(m){ $(m).classList.remove("open"); });
+  lastFocus = document.activeElement;
+  $(id).classList.add("open");
+  document.body.style.overflow = "hidden";
+  var c = $(id).querySelector(".modal-close"); if(c) c.focus();
+}
+function closeModal(id){
+  $(id).classList.remove("open");
+  document.body.style.overflow = "";
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function initModals(){
+  document.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", function(){ closeModal(el.getAttribute("data-close")); });
+  });
+  $("fcBtn").addEventListener("click", function(){ openModal("fcModal"); renderFC(); });
+  $("quizBtn").addEventListener("click", function(){ openModal("quizModal"); renderQuiz(); });
+  $("glosBtn").addEventListener("click", function(){ openModal("glosModal"); $("glosInput").value=""; renderGlossaryList(""); setTimeout(function(){$("glosInput").focus();},60); });
+}
+
+/* ============================================================
+   8) FLASHCARDS
+============================================================ */
+var fcOrder = [], fcIdx = 0;
+function fcResetOrder(){ fcOrder = FLASHCARDS.map(function(_,i){return i;}); fcIdx = 0; }
+function renderFC(){
+  if(!fcOrder.length) fcResetOrder();
+  var c = FLASHCARDS[fcOrder[fcIdx]];
+  $("fcCard").classList.remove("flipped");
+  $("fcTagF").textContent = c.tag; $("fcTagB").textContent = c.tag+" · คำตอบ";
+  $("fcQ").innerHTML = c.q; $("fcA").innerHTML = c.a;
+  $("fcCounter").textContent = (fcIdx+1)+" / "+fcOrder.length;
+  $("fcBar").style.width = ((fcIdx+1)/fcOrder.length*100)+"%";
+}
+function fcGo(d){ fcIdx = (fcIdx + d + fcOrder.length) % fcOrder.length; renderFC(); }
+function initFlashcards(){
+  fcResetOrder();
+  $("fcCard").addEventListener("click", function(){ $("fcCard").classList.toggle("flipped"); });
+  $("fcFlip").addEventListener("click", function(){ $("fcCard").classList.toggle("flipped"); });
+  $("fcPrev").addEventListener("click", function(){ fcGo(-1); });
+  $("fcNext").addEventListener("click", function(){ fcGo(1); });
+  $("fcShuffle").addEventListener("click", function(){
+    for(var i=fcOrder.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=fcOrder[i]; fcOrder[i]=fcOrder[j]; fcOrder[j]=t; }
+    fcIdx = 0; renderFC();
+  });
+}
+
+/* ============================================================
+   9) QUIZ
+============================================================ */
+var quizState = {idx:0, answers:[], done:false};
+function quizReset(){ quizState = {idx:0, answers:[], done:false}; }
+function renderQuiz(){
+  var body = $("quizBody"), foot = $("quizFoot");
+  if(quizState.done){ renderQuizResult(); return; }
+  var i = quizState.idx, q = QUIZ[i], picked = quizState.answers[i];
+  var answered = picked !== undefined;
+  var dots = QUIZ.map(function(_,k){
+    var cls = "qdot"; if(k===i) cls+=" cur";
+    if(quizState.answers[k]!==undefined) cls += quizState.answers[k]===QUIZ[k].a ? " good":" bad";
+    return '<span class="'+cls+'"></span>';
+  }).join("");
+  body.innerHTML = '<div class="quiz-meta"><span class="qnum">ข้อ '+(i+1)+' / '+QUIZ.length+'</span><div class="quiz-dots">'+dots+'</div></div>'+
+  '<div class="quiz-q">'+q.q+'</div><div class="quiz-opts">'+q.o.map(function(o,k){
+    var cls = "qopt";
+    if(answered){ if(k===q.a) cls+=" correct"; else if(k===picked) cls+=" wrong"; }
+    return '<button class="'+cls+'" data-qopt="'+k+'"'+(answered?" disabled":"")+'><span class="ql">'+String.fromCharCode(65+k)+'</span><span>'+o+'</span></button>';
+  }).join("")+'</div>'+
+  '<div class="quiz-exp'+(answered?" show":"")+'">'+(answered?((picked===q.a?'<b class="ok">✓ ถูกต้อง!</b> ':'<b class="no">✗ ยังไม่ถูก</b> — คำตอบที่ถูกคือข้อ '+String.fromCharCode(65+q.a)+'. ')+q.ex+'<span class="ref">อ้างอิง: '+q.ref+' · อ่านทวนได้ที่สไลด์ในสารบัญ</span>'):"")+'</div>';
+  body.querySelectorAll("[data-qopt]").forEach(function(b){
+    b.addEventListener("click", function(){
+      quizState.answers[i] = parseInt(b.getAttribute("data-qopt"),10);
+      renderQuiz();
+    });
+  });
+  var score = quizState.answers.reduce(function(s,a,k){ return s + (a===QUIZ[k].a?1:0); },0);
+  foot.innerHTML = '<span class="qnum" style="font-family:\'JetBrains Mono\',monospace;font-size:12px;color:var(--dim)">คะแนนปัจจุบัน '+score+' / '+QUIZ.length+'</span>'+
+  '<span style="margin-left:auto"></span>'+
+  (answered ? '<button class="btn small primary" id="quizNext">'+(i<QUIZ.length-1?"ข้อถัดไป →":"ดูผลคะแนน")+'</button>' : '<span class="mut" style="font-size:12px">เลือกคำตอบเพื่อดูเฉลยทันที</span>');
+  var nx = $("quizNext");
+  if(nx) nx.addEventListener("click", function(){
+    if(i<QUIZ.length-1){ quizState.idx++; renderQuiz(); }
+    else { quizState.done = true; renderQuiz(); }
+  });
+}
+function renderQuizResult(){
+  var score = quizState.answers.reduce(function(s,a,k){ return s + (a===QUIZ[k].a?1:0); },0);
+  var pct = Math.round(score/QUIZ.length*100);
+  var msg = pct>=90?"ยอดเยี่ยม! พร้อมสอบแล้ว 🎉":pct>=70?"ดีมาก — ทบทวนข้อที่พลาดอีกนิด":"ยังต้องทบทวน — เปิดบัตรคำและอ่านสไลด์ที่อ้างอิง แล้วลองใหม่";
+  var C = 2*Math.PI*62;
+  $("quizBody").innerHTML = '<div class="quiz-result"><div class="score-ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--surface3)" stroke-width="11"/><circle cx="75" cy="75" r="62" fill="none" stroke="url(#qgrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct/100))+'"/><defs><linearGradient id="qgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3fd6ff"/><stop offset="100%" stop-color="#8f7bff"/></linearGradient></defs></svg><div class="sr-txt"><div><b>'+score+'/'+QUIZ.length+'</b><small>'+pct+'%</small></div></div></div><h3>'+msg+'</h3><p>ทบทวนรายการด้านล่าง แล้วกด “ทำใหม่” เพื่อทดสอบซ้ำ</p><div class="quiz-review">'+QUIZ.map(function(q,k){
+    var ok = quizState.answers[k]===q.a;
+    return '<div class="qr-row"><span class="st '+(ok?"ok":"no")+'">'+(ok?"✓":"✗")+'</span><span><b>'+(k+1)+'.</b> '+q.q+(ok?"":' <span class="mut">→ เฉลย: '+q.o[q.a]+'</span>')+'</span></div>';
+  }).join("")+'</div></div>';
+  $("quizFoot").innerHTML = '<button class="btn small primary" id="quizRetry">'+ICONS.reset+' ทำใหม่</button><button class="btn small" id="quizToFc">'+ICONS.cards+' ทบทวนบัตรคำ</button><span style="margin-left:auto"></span><button class="btn small" data-close="quizModal">ปิด</button>';
+  $("quizRetry").addEventListener("click", function(){ quizReset(); renderQuiz(); });
+  $("quizToFc").addEventListener("click", function(){ openModal("fcModal"); renderFC(); });
+  $("quizFoot").querySelector("[data-close]").addEventListener("click", function(){ closeModal("quizModal"); });
+}
+
+/* ============================================================
+   10) GLOSSARY (modal + page)
+============================================================ */
+function glossaryCards(filter){
+  var q = filter.trim().toLowerCase();
+  var list = GLOSSARY.filter(function(g){ return !q || g.join(" ").toLowerCase().indexOf(q)>=0; });
+  var groups = {};
+  list.forEach(function(g){ var L = g[0][0].toUpperCase(); (groups[L]=groups[L]||[]).push(g); });
+  var letters = Object.keys(groups).sort();
+  var html = letters.map(function(L){
+    return '<div class="glos-letter gm-letter">'+L+'</div><div class="glos-grid">'+groups[L].map(function(g){
+      return '<div class="gcard"><div class="g-en">'+esc(g[0])+'</div><div class="g-th">'+esc(g[1])+'</div><div class="g-d">'+esc(g[2])+'</div></div>';
+    }).join("")+'</div>';
+  }).join("");
+  return {html: html || '<div class="empty">ไม่พบศัพท์ที่ตรงกับ “'+esc(filter)+'”</div>', count:list.length};
+}
+function renderGlossaryList(filter){
+  var r = glossaryCards(filter);
+  $("glosList").innerHTML = r.html;
+  $("glosCount").textContent = r.count+" / "+GLOSSARY.length+" คำ";
+}
+function renderGlossaryPage(filter){
+  var r = glossaryCards(filter);
+  $("glosPageList").innerHTML = r.html;
+  $("glosPageCount").textContent = r.count+" / "+GLOSSARY.length+" คำ";
+}
+function initGlossary(){
+  $("glosInput").addEventListener("input", function(){ renderGlossaryList(this.value); });
+  $("glosPageInput").addEventListener("input", function(){ renderGlossaryPage(this.value); });
+  renderGlossaryPage("");
+}
+
+/* ============================================================
+   11) SIM — X-RAY TECHNIQUE
+============================================================ */
+var xr = {cond:"normal", side:"L", kvp:80, mas:20, aec:false, chamber:"C"};
+var xrCtx = null;
+function xrCond(){ return XR_CONDS.find(function(c){return c.id===xr.cond;}); }
+function xrAtts(){
+  var c = xrCond();
+  if(c.id==="mixed") return {L:1.45, R:0.6};
+  if(c.side){ return xr.side==="L" ? {L:c.attL,R:1} : {L:1,R:c.attR}; }
+  return {L:c.attL, R:c.attR};
+}
+function xrCompute(){
+  var att = xrAtts(), pen = Math.pow(xr.kvp/80, 4);
+  var attCh = xr.chamber==="L"?att.L : xr.chamber==="R"?att.R : (att.L+att.R)/2;
+  var masEff = xr.aec ? Math.min(160, Math.max(1, 20*attCh/pen)) : xr.mas;
+  var rL = masEff*pen/att.L/20, rR = masEff*pen/att.R/20;
+  var avg = (rL+rR)/2;
+  var dose = masEff*Math.pow(xr.kvp/80,2)/20;
+  var noise = Math.max(0, Math.min(1, 1.55/Math.sqrt(Math.max(avg,.04)) - 1.15));
+  return {att:att, pen:pen, masEff:masEff, rL:rL, rR:rR, avg:avg, dose:dose, noise:noise, ei:Math.round(200*avg)};
+}
+function xrStatus(r){ return r<0.75?"bad" : r>2.2?"bad" : r>1.35?"warn" : "ok"; }
+function xrStatusTxt(r){ return r<0.75?"น้อยเกิน (Underexposed)" : r>2.2?"มากเกิน — Dose creep!" : r>1.35?"มากเกิน (Overexposed)" : "เหมาะสม"; }
+function xrUpdate(){
+  var c = xrCond(), m = xrCompute();
+  $("xrKvpOut").textContent = xr.kvp;
+  $("xrMasOut").textContent = xr.mas;
+  $("xrMas").disabled = xr.aec;
+  $("xrAec").classList.toggle("on", xr.aec);
+  $("xrAec").setAttribute("aria-checked", xr.aec?"true":"false");
+  document.querySelectorAll("#xrChamber button").forEach(function(b){ b.disabled = !xr.aec; b.classList.toggle("on", b.getAttribute("data-ch")===xr.chamber); });
+  document.querySelectorAll("#xrSide button").forEach(function(b){ b.disabled = !c.side; b.classList.toggle("on", b.getAttribute("data-side")===xr.side); });
+  $("xrEi").textContent = m.ei;
+  var st = xrStatus(m.avg);
+  $("xrEiBox").className = "ro "+(st==="ok"?"ok":st==="warn"?"warn":"bad");
+  $("xrEiStatus").textContent = xrStatusTxt(m.avg);
+  $("xrNoise").textContent = m.noise<0.15?"ต่ำ":m.noise<0.45?"ปานกลาง":"สูง";
+  $("xrNoiseBox").className = "ro "+(m.noise<0.15?"ok":m.noise<0.45?"warn":"bad");
+  $("xrNoiseBar").style.width = Math.round(8+m.noise*92)+"%";
+  $("xrDose").textContent = "×"+m.dose.toFixed(2);
+  $("xrDoseBox").className = "ro "+(m.dose<=1.4?"ok":m.dose<=2.2?"warn":"bad");
+  $("xrDoseBar").style.width = Math.min(100, Math.round(m.dose/3*100))+"%";
+  $("xrMasEff").textContent = xr.aec ? m.masEff.toFixed(1) : xr.mas;
+  $("xrAecNote").textContent = xr.aec ? "AEC เลือกให้ (chamber "+({L:"ซ้าย",C:"กลาง",R:"ขวา"})[xr.chamber]+")" : "Manual";
+  $("xrRegions").innerHTML =
+    '<span class="rchip '+xrStatus(m.rL)+'">ปอดซ้ายภาพ ×'+m.rL.toFixed(2)+' · '+xrStatusTxt(m.rL)+'</span>'+
+    '<span class="rchip '+xrStatus(m.rR)+'">ปอดขวาภาพ ×'+m.rR.toFixed(2)+' · '+xrStatusTxt(m.rR)+'</span>';
+  var msg = $("xrMsg"), rec;
+  if(c.type==="additive") rec = '<b>Additive → พิจารณาเพิ่ม exposure factors</b> (เพิ่ม kVp หรือ mAs ทีละขั้น · แนวทางตำรา ~5–15% kVp) ภายใต้ ALARA และนโยบายหน่วยงาน';
+  else if(c.type==="destructive") rec = '<b>Destructive → พิจารณาลด exposure factors</b> ในสัดส่วนใกล้เคียงกัน'+(c.id==="pneumothorax"?' · พิจารณาท่า Upright ถ้าผู้ป่วยทำได้ และแจ้งแพทย์ตามแนวทาง Critical findings':'');
+  else if(c.type==="mixed") rec = '<b>โรคผสม → ยึดบริเวณที่ต้องการแสดง (Area of interest) เป็นหลัก</b> — ลองเปิด AEC แล้วสลับ chamber ซ้าย/ขวา จะเห็นปอดข้างหนึ่งผิดทันที';
+  else rec = '<b>เทคนิคปกติ</b> — ค่าอ้างอิงจำลอง 80 kVp / 20 mAs ให้ EI ≈ 200 · เลือกพยาธิสภาพเพื่อดูผลของโรค';
+  var aecWarn = "";
+  if(xr.aec && c.type!=="normal"){
+    var att = m.att, attCh = xr.chamber==="L"?att.L : xr.chamber==="R"?att.R : (att.L+att.R)/2;
+    var mismatch = Math.abs(att.L-att.R)>0.2 && Math.abs(attCh-(att.L+att.R)/2)>0.25;
+    if(mismatch) aecWarn = ' <b style="color:var(--rose)">⚠ Chamber ไม่ตรงกับพยาธิสภาพ — ภาพข้างหนึ่งผิดพลาด (สไลด์ 33)</b>';
+  }
+  msg.className = "lab-msg "+(c.type==="additive"?"add":c.type==="destructive"?"des":c.type==="mixed"?"mix":"add");
+  msg.innerHTML = c.desc+"<br>"+rec+aecWarn;
+  xrDraw(m);
+}
+function xrLungPath(ctx){
+  ctx.beginPath();
+  ctx.moveTo(206,78);
+  ctx.bezierCurveTo(150,82,112,120,106,190);
+  ctx.bezierCurveTo(102,245,106,296,122,318);
+  ctx.bezierCurveTo(150,336,196,330,212,300);
+  ctx.bezierCurveTo(224,262,226,150,206,78);
+  ctx.closePath();
+}
+function xrDraw(m){
+  var cv = $("xrCanvas"); if(!cv) return;
+  var dpr = Math.min(2, window.devicePixelRatio||1);
+  var W = 520, H = 400;
+  if(cv.width !== W*dpr){ cv.width = W*dpr; cv.height = H*dpr; }
+  cv.style.aspectRatio = "520/400";
+  var ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = "#04060d"; ctx.fillRect(0,0,W,H);
+  var gBody = Math.max(38, Math.min(205, Math.round(96*Math.pow(m.avg,.3))));
+  ctx.fillStyle = "rgb("+gBody+","+Math.round(gBody*1.04)+","+Math.round(gBody*1.12)+")";
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(58,26,404,352,42); else ctx.rect(58,26,404,352);
+  ctx.fill();
+  var gSp = Math.min(235, gBody+46);
+  ctx.fillStyle = "rgb("+gSp+","+gSp+","+Math.round(gSp*1.05)+")";
+  ctx.fillRect(246,36,28,330);
+  var c = xrCond();
+  ["L","R"].forEach(function(side){
+    var ratio = side==="L"?m.rL:m.rR;
+    var g = Math.max(7, Math.min(235, Math.round(36*Math.pow(ratio,.55))));
+    ctx.save();
+    if(side==="R"){ ctx.translate(W,0); ctx.scale(-1,1); }
+    xrLungPath(ctx);
+    ctx.fillStyle = "rgb("+g+","+Math.round(g*1.05)+","+Math.round(g*1.15)+")";
+    ctx.fill();
+    ctx.clip();
+    var fx = c.id==="mixed" ? (side==="L"?"pneumonia":"emphysema") : c.fx;
+    var affected = c.id==="mixed" || !c.side || xr.side===side;
+    if(affected && fx==="effusion"){
+      var gr = ctx.createLinearGradient(0,240,0,336);
+      gr.addColorStop(0,"rgba(235,240,250,0)"); gr.addColorStop(.45,"rgba(235,240,250,.85)"); gr.addColorStop(1,"rgba(245,248,255,.95)");
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.moveTo(96,268); ctx.quadraticCurveTo(160,238,232,278); ctx.lineTo(232,340); ctx.lineTo(96,340); ctx.closePath(); ctx.fill();
+    }
+    if(affected && fx==="pneumonia"){
+      ctx.fillStyle = "rgba(228,234,246,.5)";
+      [[150,170,30],[178,215,26],[136,235,22],[190,150,18],[160,270,20]].forEach(function(b){
+        ctx.beginPath(); ctx.arc(b[0],b[1],b[2],0,7); ctx.fill();
+      });
+    }
+    if(affected && fx==="edema"){
+      var gr2 = ctx.createRadialGradient(165,210,10,165,210,130);
+      gr2.addColorStop(0,"rgba(226,232,246,.55)"); gr2.addColorStop(1,"rgba(226,232,246,.06)");
+      ctx.fillStyle = gr2; ctx.fillRect(90,60,150,290);
+    }
+    if(affected && fx==="emphysema"){
+      ctx.fillStyle = "rgba(0,0,5,.4)"; ctx.fillRect(90,60,150,290);
+      ctx.strokeStyle = "rgba(150,165,200,.25)"; ctx.lineWidth = 1;
+      for(var k=0;k<5;k++){ ctx.beginPath(); ctx.moveTo(104,120+k*42); ctx.lineTo(222,128+k*42); ctx.stroke(); }
+    }
+    if(affected && fx==="pneumothorax"){
+      ctx.fillStyle = "rgba(0,0,4,.92)";
+      ctx.beginPath(); ctx.moveTo(206,78); ctx.bezierCurveTo(150,82,112,120,106,190); ctx.lineTo(128,196); ctx.bezierCurveTo(136,132,166,100,206,96); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(240,245,255,.9)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(128,196); ctx.bezierCurveTo(136,132,166,100,206,96); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba("+(gBody+55)+","+(gBody+60)+","+(gBody+75)+",.55)";
+    ctx.lineWidth = 5;
+    for(var r=0;r<6;r++){
+      ctx.beginPath();
+      ctx.moveTo(96,96+r*40);
+      ctx.quadraticCurveTo(160,80+r*40,232,100+r*40);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+  var gH = Math.min(230, gBody+34);
+  ctx.fillStyle = "rgb("+gH+","+gH+","+Math.round(gH*1.06)+")";
+  ctx.beginPath(); ctx.ellipse(292,238,58,72,-.18,0,7); ctx.fill();
+  ctx.strokeStyle = "rgba("+(gBody+50)+","+(gBody+55)+","+(gBody+70)+",.8)"; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(70,52); ctx.quadraticCurveTo(150,34,240,48); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(450,52); ctx.quadraticCurveTo(370,34,280,48); ctx.stroke();
+  ctx.strokeStyle = "rgba("+(gBody+42)+","+(gBody+46)+","+(gBody+60)+",.75)"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(96,330); ctx.quadraticCurveTo(165,306,238,332); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(282,332); ctx.quadraticCurveTo(360,308,428,332); ctx.stroke();
+  var nCount = Math.round(m.noise*2600);
+  for(var i=0;i<nCount;i++){
+    var nx = 58+Math.random()*404, ny = 26+Math.random()*352;
+    ctx.fillStyle = Math.random()>.5 ? "rgba(255,255,255,.28)" : "rgba(0,0,0,.34)";
+    ctx.fillRect(nx,ny,1.6,1.6);
+  }
+  var vg = ctx.createRadialGradient(260,200,140,260,200,330);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,10,.55)");
+  ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = "rgba(140,180,255,.85)"; ctx.font = "600 13px 'JetBrains Mono',monospace";
+  ctx.fillText("L", 70, 48); ctx.fillText("R", 440, 48);
+  ctx.fillStyle = "rgba(140,180,255,.6)"; ctx.font = "10px 'JetBrains Mono',monospace";
+  ctx.fillText("PA", 250, 20);
+}
+function initXraySim(){
+  if(!$("xrCanvas")) return;
+  $("xrCond").addEventListener("change", function(){ xr.cond = this.value; xrUpdate(); });
+  $("xrKvp").addEventListener("input", function(){ xr.kvp = parseInt(this.value,10); xrUpdate(); });
+  $("xrMas").addEventListener("input", function(){ xr.mas = parseInt(this.value,10); xrUpdate(); });
+  $("xrAec").addEventListener("click", function(){ xr.aec = !xr.aec; xrUpdate(); });
+  document.querySelectorAll("#xrSide button").forEach(function(b){
+    b.addEventListener("click", function(){ if(b.disabled) return; xr.side = b.getAttribute("data-side"); xrUpdate(); });
+  });
+  document.querySelectorAll("#xrChamber button").forEach(function(b){
+    b.addEventListener("click", function(){ if(b.disabled) return; xr.chamber = b.getAttribute("data-ch"); xrUpdate(); });
+  });
+  $("xrApply").addEventListener("click", function(){
+    var c = xrCond();
+    if(c.type==="additive") xr.kvp = Math.min(120, Math.round(xr.kvp*1.10));
+    else if(c.type==="destructive") xr.kvp = Math.max(50, Math.round(xr.kvp*0.90));
+    else if(c.type==="mixed"){
+      var att = xrAtts();
+      xr.kvp = att[xr.chamber==="R"?"R":"L"] > 1 ? Math.min(120,Math.round(xr.kvp*1.10)) : Math.max(50,Math.round(xr.kvp*0.90));
+    }
+    $("xrKvp").value = xr.kvp;
+    xrUpdate();
+  });
+  $("xrReset").addEventListener("click", function(){
+    xr = {cond:"normal", side:"L", kvp:80, mas:20, aec:false, chamber:"C"};
+    $("xrCond").value = "normal"; $("xrKvp").value = 80; $("xrMas").value = 20;
+    xrUpdate();
+  });
+  window.addEventListener("resize", function(){ xrUpdate(); });
+  xrUpdate();
+}
+
+/* ============================================================
+   12) SIM — HU WINDOW
+============================================================ */
+var HU_TISSUES = [
+ {name:"อากาศ (Air)", hu:-1000, range:"−1000"},
+ {name:"ไขมัน (Fat)", hu:-75, range:"−100…−50"},
+ {name:"น้ำ (Water)", hu:0, range:"0"},
+ {name:"เนื้อเยื่ออ่อน", hu:50, range:"+20…+80"},
+ {name:"เลือดออกใหม่", hu:75, range:"+50…+100"},
+ {name:"กระดูก (Bone)", hu:700, range:"+400…+1000+"}
+];
+var huState = {level:0, width:2000};
+function huGray(hu){
+  var lo = huState.level - huState.width/2;
+  var v = (hu - lo)/huState.width;
+  return Math.max(0, Math.min(1, v));
+}
+function huUpdate(){
+  $("huLevelOut").textContent = huState.level+" HU";
+  $("huWidthOut").textContent = huState.width+" HU";
+  var lo = huState.level - huState.width/2, hi = huState.level + huState.width/2;
+  var b = Math.max(0, Math.min(100, (lo+1000)/2000*100));
+  var w = Math.max(0, Math.min(100, (hi+1000)/2000*100));
+  $("huRamp").style.background = "linear-gradient(90deg,#000 0%,#000 "+b+"%,#fff "+w+"%,#fff 100%)";
+  $("huTicks").innerHTML = HU_TISSUES.map(function(t){
+    var p = (t.hu+1000)/2000*100;
+    return '<span class="hu-tick" style="left:'+p+'%" data-hu="'+t.hu+'"></span>';
+  }).join("");
+  $("huMsg").innerHTML = 'ช่วงที่แสดง: <b class="mono">'+Math.round(lo)+' … '+Math.round(hi)+' HU</b> — เนื้อเยื่อที่ HU ต่ำกว่าช่วงจะ<b>ดำสนิท</b> สูงกว่าช่วงจะ<b>ขาวสนิท</b> · ลองแคบ Width แล้วเล็ง Level เพื่อแยกน้ำ/ไขมัน/เลือด (ค่า HU อิงสไลด์ 29 โดยประมาณ)';
+  $("huTissues").innerHTML = HU_TISSUES.map(function(t,i){
+    var g = Math.round(huGray(t.hu)*255);
+    var st = t.hu < lo ? ["lo","ต่ำกว่าช่วง — ดำสนิท"] : t.hu > hi ? ["hi","高于ช่วง — ขาวสนิท"] : ["ok","อยู่ในช่วง — แยกแยะได้"];
+    if(t.hu > hi) st = ["hi","สูงกว่าช่วง — ขาวสนิท"];
+    return '<button class="hu-tissue" data-hut="'+i+'"><span class="sw" style="background:rgb('+g+','+g+','+g+')"></span><b>'+t.name+'</b><span class="huv">'+t.range+' HU</span><span class="st '+st[0]+'">'+st[1]+'</span></button>';
+  }).join("");
+  document.querySelectorAll("[data-hut]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = HU_TISSUES[parseInt(b.getAttribute("data-hut"),10)];
+      huState.level = t.hu;
+      huState.width = Math.min(huState.width, 300);
+      $("huLevel").value = huState.level; $("huWidth").value = huState.width;
+      huUpdate();
+    });
+  });
+}
+function initHuSim(){
+  if(!$("huLevel")) return;
+  $("huLevel").addEventListener("input", function(){ huState.level = parseInt(this.value,10); huUpdate(); });
+  $("huWidth").addEventListener("input", function(){ huState.width = parseInt(this.value,10); huUpdate(); });
+  $("huReset").addEventListener("click", function(){
+    huState = {level:0, width:2000};
+    $("huLevel").value = 0; $("huWidth").value = 2000;
+    huUpdate();
+  });
+  huUpdate();
+}
+
+/* ============================================================
+   13) SIM — CELL ADAPTATION
+============================================================ */
+var CELL_MODES = {
+ normal:{label:"Normal (เซลล์ปกติ)",d:"เซลล์เยื่อบุทรงสูง (Columnar) ขนาดสม่ำเสมอ เรียงตัวเป็นระเบียบบนเยื่อฐาน — ค่าอ้างอิงเปรียบเทียบ",cells:function(){var a=[];for(var i=0;i<5;i++)a.push({x:60+i*88,w:56,h:112,nr:11,dy:0,rot:0});return a;}},
+ atrophy:{label:"Atrophy (การฝ่อลีบ)",d:"<b>เซลล์/อวัยวะขนาดเล็กลง</b> — เช่น กล้ามเนื้อลีบหลังใส่เฝือกนาน (จำนวนเซลล์เท่าเดิม แต่ทุกเซลล์เล็กลง)",cells:function(){var a=[];for(var i=0;i<5;i++)a.push({x:76+i*88,w:36,h:64,nr:7,dy:0,rot:0});return a;}},
+ hypertrophy:{label:"Hypertrophy (การโตเกิน)",d:"<b>เซลล์แต่ละเซลล์ใหญ่ขึ้น</b> — เช่น หัวใจห้องล่างซ้ายโตจากความดันโลหิตสูง (จำนวนเท่าเดิม แต่เซลล์ใหญ่และนิวเคลียสโตขึ้น)",cells:function(){var a=[];for(var i=0;i<5;i++)a.push({x:44+i*92,w:76,h:152,nr:15,dy:0,rot:0});return a;}},
+ hyperplasia:{label:"Hyperplasia (การเพิ่มจำนวน)",d:"<b>จำนวนเซลล์เพิ่มขึ้น</b> — เช่น Benign prostatic hyperplasia (BPH) · เซลล์ขนาดปกติแต่แออัดกันมากขึ้น",cells:function(){var a=[];for(var i=0;i<9;i++)a.push({x:42+i*50,w:42,h:106,nr:9,dy:0,rot:0});return a;}},
+ metaplasia:{label:"Metaplasia (การเปลี่ยนชนิดเซลล์)",d:"<b>เซลล์ชนิดหนึ่งเปลี่ยนเป็นอีกชนิด</b>เพื่อทนสิ่งระคายเคือง — เยื่อบุหลอดลมผู้สูบบุหรี่เปลี่ยนจาก Columnar (ทรงสูง) → Squamous (แบน)",cells:function(){var a=[];for(var i=0;i<7;i++)a.push({x:44+i*64,w:58,h:32,nr:8,dy:0,rot:0,flat:true});return a;}},
+ dysplasia:{label:"Dysplasia (การเจริญผิดปกติ)",d:"<b>รูปร่าง ขนาด การเรียงตัวผิดปกติ</b> นิวเคลียสโตเข้ม varied — อาจพัฒนาไปสู่มะเร็ง เช่น Cervical dysplasia",cells:function(){
+   var spec=[[52,44,70,9,-14,7],[112,66,132,15,10,4],[196,38,56,8,-18,-6],[248,72,146,17,6,10],[338,50,92,12,-8,-3],[404,62,118,14,14,5]];
+   return spec.map(function(s){return {x:s[0],w:s[1],h:s[2],nr:s[3],rot:s[4],dy:s[5],dys:true};});}}
+};
+function cellRender(mode){
+  var m = CELL_MODES[mode];
+  var svg = '<g class="cellpop">';
+  svg += '<rect x="24" y="196" width="472" height="9" rx="4.5" fill="var(--violet)" opacity=".55"/>';
+  svg += '<text x="24" y="224" font-size="10.5" fill="var(--faint)" font-family="IBM Plex Sans Thai">Basement membrane (เยื่อฐาน)</text>';
+  svg += '<circle cx="380" cy="220" r="5" fill="#8f7bff"/><text x="390" y="224" font-size="10.5" fill="var(--faint)" font-family="IBM Plex Sans Thai">Nucleus (นิวเคลียส)</text>';
+  m.cells().forEach(function(c){
+    var top = 196 - c.h + c.dy;
+    var fill = c.dys ? "rgba(255,93,122,.16)" : "rgba(63,214,255,.14)";
+    var stroke = c.dys ? "rgba(255,93,122,.65)" : "rgba(63,214,255,.55)";
+    var cx = c.x + c.w/2, cy = top + c.h*0.62;
+    svg += '<g transform="rotate('+c.rot+' '+cx+' '+(top+c.h)+')">';
+    svg += '<rect x="'+c.x+'" y="'+top+'" width="'+c.w+'" height="'+c.h+'" rx="'+(c.flat?7:12)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.6"/>';
+    if(c.flat) svg += '<ellipse cx="'+cx+'" cy="'+(top+c.h/2)+'" rx="'+(c.nr+3)+'" ry="'+(c.nr-3)+'" fill="#8f7bff" opacity=".9"/>';
+    else svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+c.nr+'" fill="'+(c.dys?"#c94f7c":"#8f7bff")+'" opacity=".9"/>';
+    svg += '</g>';
+  });
+  svg += '</g>';
+  $("cellSvg").innerHTML = svg;
+  $("cellDesc").innerHTML = '<b>'+m.label+'</b> — '+m.d;
+  document.querySelectorAll("#cellModes button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mode")===mode); });
+}
+function initCellSim(){
+  if(!$("cellSvg")) return;
+  document.querySelectorAll("#cellModes button").forEach(function(b){
+    b.addEventListener("click", function(){ cellRender(b.getAttribute("data-mode")); });
+  });
+  $("cellReset").addEventListener("click", function(){ cellRender("normal"); });
+  cellRender("normal");
+}
+
+/* ============================================================
+   14) SIM — CELL INJURY PATHWAY
+============================================================ */
+var injState = {step:0, death:"necrosis"};
+var INJ_DESC = [
+ "<b>Normal cell (เซลล์ปกติ)</b> — Homeostasis สมดุล · กด “เพิ่มสิ่งกระตุ้น” เพื่อจำลองการขาดออกซิเจน สารเคมี เชื้อโรค หรือรังสี",
+ "<b>Adapted (เซลล์ปรับตัว)</b> — เซลล์ปรับขนาด/จำนวน/ชนิดเพื่อทนสิ่งกระตุ้น (สไลด์ 16) · เอาสิ่งกระตุ้นออกตอนนี้ → กลับปกติได้",
+ "<b>Reversible injury</b> — เซลล์บวม (Cellular swelling) และ Fatty change · <b>ยังกลับคืนได้</b>ถ้าสาเหตุหมดไป — ลองกด “เอาสิ่งกระตุ้นออก”",
+ "<b>Irreversible injury</b> — ผ่านจุดที่ย้อนกลับไม่ได้แล้ว (point of no return) · เอาสิ่งกระตุ้นออกก็<b>ไม่ฟื้น</b> — เซลล์จะตาย",
+ "<b>Cell death</b> — "
+];
+function injRender(){
+  document.querySelectorAll("#injTrack .inj-node").forEach(function(nd){
+    nd.classList.toggle("on", parseInt(nd.getAttribute("data-in"),10)===injState.step);
+  });
+  var s = injState.step, svg = "";
+  var cx=160, cy=100;
+  if(s===0){
+    svg += '<circle cx="160" cy="100" r="46" fill="rgba(63,214,255,.15)" stroke="#3fd6ff" stroke-width="2.5"/><circle cx="160" cy="100" r="15" fill="#8f7bff"/>';
+  } else if(s===1){
+    svg += '<circle cx="160" cy="100" r="54" fill="rgba(143,123,255,.15)" stroke="#8f7bff" stroke-width="2.5"/><circle cx="160" cy="100" r="18" fill="#8f7bff"/>';
+  } else if(s===2){
+    svg += '<circle cx="160" cy="100" r="64" fill="rgba(255,178,36,.13)" stroke="#ffb224" stroke-width="2.5" stroke-dasharray="7 4"/><circle cx="160" cy="100" r="19" fill="#8f7bff" opacity=".8"/>';
+    svg += '<circle cx="128" cy="78" r="7" fill="rgba(255,220,150,.5)"/><circle cx="190" cy="122" r="9" fill="rgba(255,220,150,.5)"/><circle cx="142" cy="132" r="5" fill="rgba(255,220,150,.5)"/>';
+    svg += '<text x="160" y="185" text-anchor="middle" font-size="11" fill="#ffb224" font-family="IBM Plex Sans Thai">เซลล์บวม + fatty change (ยังฟื้นได้)</text>';
+  } else if(s===3){
+    svg += '<circle cx="160" cy="100" r="64" fill="rgba(255,93,122,.12)" stroke="#ff5d7a" stroke-width="2.5"/>';
+    svg += '<path d="M118 62 L150 96 L128 118 M200 66 L172 100 L196 132 M136 150 L160 118 L184 152" stroke="#ff5d7a" stroke-width="2" fill="none"/>';
+    svg += '<circle cx="160" cy="100" r="17" fill="#c94f7c"/>';
+    svg += '<text x="160" y="185" text-anchor="middle" font-size="11" fill="#ff5d7a" font-family="IBM Plex Sans Thai">เยื่อหุ้มเซลล์เสียหาย — ย้อนกลับไม่ได้</text>';
+  } else {
+    if(injState.death==="necrosis"){
+      svg += '<circle cx="160" cy="100" r="78" fill="rgba(255,93,122,.14)"/><circle cx="160" cy="100" r="78" fill="none" stroke="#ff5d7a" stroke-width="1.5" stroke-dasharray="4 5"/>';
+      [[128,72,17],[186,80,14],[142,128,15],[190,126,12],[160,96,13]].forEach(function(f){
+        svg += '<circle cx="'+f[0]+'" cy="'+f[1]+'" r="'+f[2]+'" fill="rgba(255,93,122,.4)" stroke="#ff5d7a" stroke-width="1.5"/>';
+      });
+      svg += '<text x="160" y="192" text-anchor="middle" font-size="11" fill="#ff5d7a" font-family="IBM Plex Sans Thai">Necrosis: เซลล์แตกสลาย → มีการอักเสบรอบข้าง (วงแดง)</text>';
+    } else {
+      [[136,76,12],[184,76,12],[136,124,12],[184,124,12]].forEach(function(f){
+        svg += '<circle cx="'+f[0]+'" cy="'+f[1]+'" r="'+f[2]+'" fill="rgba(143,123,255,.3)" stroke="#8f7bff" stroke-width="1.5"/>';
+        svg += '<circle cx="'+f[0]+'" cy="'+f[1]+'" r="4" fill="#8f7bff"/>';
+      });
+      svg += '<text x="160" y="192" text-anchor="middle" font-size="11" fill="#8f7bff" font-family="IBM Plex Sans Thai">Apoptosis: แตกเป็นก้อนเรียบร้อย → ไม่มีการอักเสบ</text>';
+    }
+  }
+  $("injSvg").innerHTML = '<g class="cellpop">'+svg+'</g>';
+  var d = INJ_DESC[s];
+  if(s===4) d += injState.death==="necrosis"
+    ? "<b>Necrosis</b> — เซลล์แตกสลาย กระตุ้นการอักเสบในเนื้อเยื่อข้างเคียง (เช่น Coagulative ในหัวใจ/ไต infarct, Caseous ในวัณโรค)"
+    : "<b>Apoptosis</b> — การตายตามโปรแกรมที่ร่างกายกำหนด <b>ไม่มีการอักเสบ</b>";
+  $("injDesc").innerHTML = d;
+}
+function initInjurySim(){
+  if(!$("injSvg")) return;
+  $("injMore").addEventListener("click", function(){ if(injState.step<4){ injState.step++; injRender(); } });
+  $("injLess").addEventListener("click", function(){
+    if(injState.step===1 || injState.step===2){ injState.step = 0; }
+    injRender();
+    if(injState.step>=3){ $("injDesc").innerHTML = INJ_DESC[injState.step] + (injState.step===4?(injState.death==="necrosis"?"<b>Necrosis</b> — มีการอักเสบ":"<b>Apoptosis</b> — ไม่มีการอักเสบ"):"") + ' <b style="color:var(--rose)">⚠ เอาสิ่งกระตุ้นออกแล้วแต่ย้อนกลับไม่ได้ — ผ่าน point of no return</b>'; }
+  });
+  $("injDeath").addEventListener("change", function(){ injState.death = this.value; injRender(); });
+  $("injReset").addEventListener("click", function(){
+    injState = {step:0, death:"necrosis"}; $("injDeath").value = "necrosis"; injRender();
+  });
+  injRender();
+}
+
+/* ============================================================
+   15) FLOWS / CASES / DENSITY
+============================================================ */
+var flowTimers = {};
+function initFlows(){
+  document.querySelectorAll("[data-flowplay]").forEach(function(btn){
+    var id = btn.getAttribute("data-flowplay");
+    btn.addEventListener("click", function(){
+      var box = document.querySelector('[data-flow="'+id+'"]');
+      var steps = box.querySelectorAll(".flow-steps li");
+      if(flowTimers[id]){ clearInterval(flowTimers[id]); flowTimers[id]=null; }
+      steps.forEach(function(s){ s.classList.remove("lit"); });
+      var i = 0;
+      flowTimers[id] = setInterval(function(){
+        if(i>0) steps[i-1].classList.remove("lit");
+        if(i>=steps.length){ clearInterval(flowTimers[id]); flowTimers[id]=null; steps.forEach(function(s){s.classList.add("lit");}); return; }
+        steps[i].classList.add("lit"); i++;
+      }, 950);
+    });
+  });
+  document.querySelectorAll("[data-flowreset]").forEach(function(btn){
+    var id = btn.getAttribute("data-flowreset");
+    btn.addEventListener("click", function(){
+      if(flowTimers[id]){ clearInterval(flowTimers[id]); flowTimers[id]=null; }
+      document.querySelectorAll('[data-flow="'+id+'"] .flow-steps li').forEach(function(s){ s.classList.remove("lit"); });
+    });
+  });
+  document.querySelectorAll(".flow-steps li").forEach(function(li){
+    li.addEventListener("click", function(){
+      var box = li.closest("[data-flow]"), id = box.getAttribute("data-flow");
+      if(flowTimers[id]){ clearInterval(flowTimers[id]); flowTimers[id]=null; }
+      var idx = parseInt(li.getAttribute("data-fi"),10);
+      box.querySelectorAll(".flow-steps li").forEach(function(s,k){ s.classList.toggle("lit", k<=idx); });
+    });
+  });
+}
+function initCases(){
+  document.querySelectorAll("[data-casereveal]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".case");
+      var open = card.classList.toggle("revealed");
+      btn.innerHTML = open ? ICONS.eye+" ซ่อนเฉลย" : ICONS.eye+" แสดงเฉลย";
+    });
+  });
+}
+function initDensity(){
+  var info = $("densityInfo"); if(!info) return;
+  function show(i){
+    var d = DENSITIES[i];
+    info.innerHTML = '<b>'+d.name+' ('+d.th+')</b> · '+d.label+' — '+d.d;
+    document.querySelectorAll("#densityScale .dband").forEach(function(b,k){ b.classList.toggle("active", k===i); });
+  }
+  document.querySelectorAll("#densityScale .dband").forEach(function(b){
+    b.addEventListener("click", function(){ show(parseInt(b.getAttribute("data-di"),10)); });
+  });
+  show(0);
+}
+
+/* ============================================================
+   16) GLOBAL EVENTS + INIT
+============================================================ */
+function initGlobal(){
+  document.addEventListener("click", function(e){
+    var g = e.target.closest("[data-goto]");
+    if(g && !g.classList.contains("sr-item")){ gotoSection(g.getAttribute("data-goto")); }
+  });
+  $("menuBtn").addEventListener("click", function(){
+    $("sidebar").classList.contains("open") ? closeDrawer() : openDrawer();
+  });
+  $("scrim").addEventListener("click", closeDrawer);
+  $("toTop").addEventListener("click", function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+  document.addEventListener("keydown", function(e){
+    var openM = document.querySelector(".modal.open");
+    if(e.key==="Escape"){
+      if(openM){ closeModal(openM.id); return; }
+      closeDrawer(); $("searchResults").classList.remove("open");
+    }
+    if(e.key==="/" && !openM && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+      e.preventDefault(); $("searchInput").focus();
+    }
+    if(openM && openM.id==="fcModal"){
+      if(e.key==="ArrowRight") fcGo(1);
+      if(e.key==="ArrowLeft") fcGo(-1);
+      if(e.key===" " && !/BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); $("fcCard").classList.toggle("flipped"); }
+    }
+  });
+  var eq = $("examQuizBtn"), ef = $("examFcBtn");
+  if(eq) eq.addEventListener("click", function(){ openModal("quizModal"); renderQuiz(); });
+  if(ef) ef.addEventListener("click", function(){ openModal("fcModal"); renderFC(); });
+}
+function initIcons(){
+  $("brandMark").innerHTML = ICONS.lung;
+  $("menuBtn").innerHTML = ICONS.menu;
+  $("searchIc").innerHTML = ICONS.search;
+  $("glosSearchIc").innerHTML = ICONS.search;
+  $("toTop").innerHTML = ICONS.up;
+  $("fcBtn").querySelector(".bt-ic").innerHTML = ICONS.cards;
+  $("quizBtn").querySelector(".bt-ic").innerHTML = ICONS.quiz;
+  $("glosBtn").querySelector(".bt-ic").innerHTML = ICONS.book;
+  $("fcHeadIc").innerHTML = ICONS.cards;
+  $("quizHeadIc").innerHTML = ICONS.quiz;
+  $("glosHeadIc").innerHTML = ICONS.book;
+  document.querySelectorAll(".modal-close").forEach(function(b){ b.innerHTML = ICONS.x; });
+}
+(function init(){
+  renderContent();
+  renderSidebar();
+  initIcons();
+  initTheme();
+  initGlobal();
+  buildSearchIndex();
+  initSearch();
+  initModals();
+  initFlashcards();
+  quizReset(); renderQuiz();
+  initGlossary();
+  initDensity();
+  initFlows();
+  initCases();
+  initXraySim();
+  initHuSim();
+  initCellSim();
+  initInjurySim();
+  initScrollSpy();
+  initReveal();
+})();
+</script>
+</body>
+</html>

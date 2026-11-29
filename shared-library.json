@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T14:45:29.489Z",
+  "updatedAt": "2026-11-29T15:40:29.711Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -308,8 +308,8 @@
               "title": "002 X-ray machine B 2022 English",
               "type": "pdf",
               "updatedAt": "2026-11-29",
-              "repoPath": "shared-assets/slides/sl-1795963515380.pdf",
-              "url": "shared-assets/slides/sl-1795963515380.pdf"
+              "url": "shared-assets/slides/sl-1795963515380.pdf",
+              "repoPath": "shared-assets/slides/sl-1795963515380.pdf"
             }
           ]
         },
@@ -337,8 +337,8 @@
               "title": "001 X-ray machine A 2022 English",
               "type": "pdf",
               "updatedAt": "2026-11-29",
-              "repoPath": "shared-assets/slides/sl-1795963441417.pdf",
-              "url": "shared-assets/slides/sl-1795963441417.pdf"
+              "url": "shared-assets/slides/sl-1795963441417.pdf",
+              "repoPath": "shared-assets/slides/sl-1795963441417.pdf"
             }
           ]
         }
@@ -353,7 +353,37 @@
       "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v8\"/><path d=\"M12 10c-2 0-3-2-5-2-2.5 0-4 2.5-4 6 0 3.5 1.5 5 4 5 2 0 3-1 3-3V10\"/><path d=\"M12 10c2 0 3-2 5-2 2.5 0 4 2.5 4 6 0 3.5-1.5 5-4 5-2 0-3-1-3-3V10\"/></svg>",
       "accent": "from-pink-500 via-purple-500 to-indigo-500",
       "lastUpdated": "2026-11-26",
-      "topics": []
+      "topics": [
+        {
+          "id": "top-1795966823276",
+          "title": "Introduction of Radiopathology (2026)",
+          "subtitle": "",
+          "updatedAt": "2026-11-29",
+          "createdAt": 1795966823276,
+          "link": {
+            "id": "lnk-1795966823269",
+            "title": "Introduction of Radiopathology (2026)",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1795966823269.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-11-29",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_5c1b0396-1095-493f-b5f9-06d2ab5bfa81",
+            "repoPath": "shared-assets/links/lnk-1795966823269.html"
+          },
+          "slides": [
+            {
+              "id": "sl-1795966823270",
+              "title": "Introduction of Radiopathology (2026)",
+              "type": "pdf",
+              "updatedAt": "2026-11-29",
+              "repoPath": "shared-assets/slides/sl-1795966823270.pdf",
+              "url": "shared-assets/slides/sl-1795966823270.pdf"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
