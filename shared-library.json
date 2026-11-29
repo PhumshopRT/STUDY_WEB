@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T14:38:23.175Z",
+  "updatedAt": "2026-11-29T14:39:58.155Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -219,16 +219,27 @@
           "title": "ซักประวัติและประเมินสภาพร่างกาย_รังสีเทคนิคปี2 (1).pptx",
           "subtitle": "",
           "updatedAt": "2026-11-29",
-          "createdAt": 1795963100060,
-          "link": null,
+          "createdAt": 1795963194387,
+          "link": {
+            "id": "lnk-1795963194387",
+            "title": "ซักประวัติและประเมินสภาพร่างกาย_รังสีเทคนิคปี2 (1).pptx",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1795963194387.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-11-29",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_f9ddc0c1-012d-4efc-83ab-02be49f9d05b",
+            "repoPath": "shared-assets/links/lnk-1795963194387.html"
+          },
           "slides": [
             {
               "id": "sl-1795963100051",
               "title": "ซักประวัติและประเมินสภาพร่างกาย_รังสีเทคนิคปี2 (1).pptx",
               "type": "pdf",
               "updatedAt": "2026-11-29",
-              "repoPath": "shared-assets/slides/sl-1795963100051.pdf",
-              "url": "shared-assets/slides/sl-1795963100051.pdf"
+              "url": "shared-assets/slides/sl-1795963100051.pdf",
+              "repoPath": "shared-assets/slides/sl-1795963100051.pdf"
             }
           ]
         },
