@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T15:40:29.711Z",
+  "updatedAt": "2026-11-29T15:42:18.249Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -191,7 +191,37 @@
       "icon": "📘",
       "accent": "from-amber-500 to-orange-500",
       "lastUpdated": "2026-11-26",
-      "topics": []
+      "topics": [
+        {
+          "id": "top-1795966920891",
+          "title": "Lect 1 film",
+          "subtitle": "",
+          "updatedAt": "2026-11-29",
+          "createdAt": 1795966920891,
+          "link": {
+            "id": "lnk-1795966920875",
+            "title": "Lect 1 film",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1795966920875.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-11-29",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_aa057ec8-f21b-486e-815b-0bc1cebf94cf",
+            "repoPath": "shared-assets/links/lnk-1795966920875.html"
+          },
+          "slides": [
+            {
+              "id": "sl-1795966920876",
+              "title": "Lect 1 film",
+              "type": "pdf",
+              "updatedAt": "2026-11-29",
+              "repoPath": "shared-assets/slides/sl-1795966920876.pdf",
+              "url": "shared-assets/slides/sl-1795966920876.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "sub-1795656782467",
