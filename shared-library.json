@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T14:41:39.901Z",
+  "updatedAt": "2026-11-29T14:44:08.093Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -283,7 +283,37 @@
       "icon": "📘",
       "accent": "from-pink-500 to-rose-500",
       "lastUpdated": "2026-11-26",
-      "topics": []
+      "topics": [
+        {
+          "id": "top-1795963441426",
+          "title": "001 X-ray machine A 2022 English",
+          "subtitle": "",
+          "updatedAt": "2026-11-29",
+          "createdAt": 1795963441426,
+          "link": {
+            "id": "lnk-1795963441416",
+            "title": "001 X-ray machine A 2022 English",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1795963441416.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-11-29",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_d5644361-a506-4c42-a97c-5970a36ecd8c",
+            "repoPath": "shared-assets/links/lnk-1795963441416.html"
+          },
+          "slides": [
+            {
+              "id": "sl-1795963441417",
+              "title": "001 X-ray machine A 2022 English",
+              "type": "pdf",
+              "updatedAt": "2026-11-29",
+              "repoPath": "shared-assets/slides/sl-1795963441417.pdf",
+              "url": "shared-assets/slides/sl-1795963441417.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rad-path",
