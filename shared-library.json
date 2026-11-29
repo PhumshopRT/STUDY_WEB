@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T14:39:58.155Z",
+  "updatedAt": "2026-11-29T14:41:39.901Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -215,6 +215,35 @@
       "lastUpdated": "2026-11-26",
       "topics": [
         {
+          "id": "top-1795963076167",
+          "title": "จารสละ",
+          "subtitle": "",
+          "updatedAt": "2026-11-29",
+          "createdAt": 1795963296745,
+          "link": {
+            "id": "lnk-1795963296745",
+            "title": "จารสละ",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1795963296745.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-11-29",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_fa37639c-fe04-4206-9fbf-009ca33adfcb",
+            "repoPath": "shared-assets/links/lnk-1795963296745.html"
+          },
+          "slides": [
+            {
+              "id": "sl-1795963076126",
+              "title": "บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการ",
+              "type": "pdf",
+              "updatedAt": "2026-11-29",
+              "url": "shared-assets/slides/sl-1795963076126.pdf",
+              "repoPath": "shared-assets/slides/sl-1795963076126.pdf"
+            }
+          ]
+        },
+        {
           "id": "top-1795963100060",
           "title": "ซักประวัติและประเมินสภาพร่างกาย_รังสีเทคนิคปี2 (1).pptx",
           "subtitle": "",
@@ -240,24 +269,6 @@
               "updatedAt": "2026-11-29",
               "url": "shared-assets/slides/sl-1795963100051.pdf",
               "repoPath": "shared-assets/slides/sl-1795963100051.pdf"
-            }
-          ]
-        },
-        {
-          "id": "top-1795963076167",
-          "title": "จารสละ",
-          "subtitle": "",
-          "updatedAt": "2026-11-29",
-          "createdAt": 1795963076167,
-          "link": null,
-          "slides": [
-            {
-              "id": "sl-1795963076126",
-              "title": "บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการ",
-              "type": "pdf",
-              "updatedAt": "2026-11-29",
-              "url": "shared-assets/slides/sl-1795963076126.pdf",
-              "repoPath": "shared-assets/slides/sl-1795963076126.pdf"
             }
           ]
         }

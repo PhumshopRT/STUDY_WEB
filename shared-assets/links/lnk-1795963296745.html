@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a11">
+<title>บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการดูแลผู้ป่วย · ตำราดิจิทัลแบบโต้ตอบ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5.0.20/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5.0.20/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.0.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.0.8/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.0.8/600.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070d16'/%3E%3Cg transform='translate(16,16)' fill='%23ffb020'%3E%3Ccircle r='3'/%3E%3Cpath d='M-3 -5.2L-9 -15.6A18 18 0 0 1 9 -15.6L3 -5.2A6 6 0 0 0 -3 -5.2Z'/%3E%3Cpath d='M-3 -5.2L-9 -15.6A18 18 0 0 1 9 -15.6L3 -5.2A6 6 0 0 0 -3 -5.2Z' transform='rotate(120)'/%3E%3Cpath d='M-3 -5.2L-9 -15.6A18 18 0 0 1 9 -15.6L3 -5.2A6 6 0 0 0 -3 -5.2Z' transform='rotate(240)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--h:190;--aS:92%;--aL:62%;--acc:hsl(var(--h) var(--aS) var(--aL));--bg:#060a11;--bg2:#0a1018;--surf:#0e1622;--surf2:#131e2c;--line:#1d2a3c;--line2:#27374d;--ink:#e9f2f9;--ink2:#a6bccf;--ink3:#6d8298;--glass:rgba(9,15,23,.84);--glass2:rgba(14,22,34,.94);--cy:#38e1ff;--am:#ffb020;--gr:#4ade80;--rd:#ff5470;--top:64px;--sb:296px;--jump:calc(var(--top) + 98px);--sh:0 18px 50px rgba(0,0,0,.45);--grain:.05}
+html[data-theme=light]{--aS:82%;--aL:34%;--bg:#eaeff5;--bg2:#e3e9f1;--surf:#fff;--surf2:#f4f8fc;--line:#d5dfea;--line2:#c2d0e0;--ink:#0b1622;--ink2:#43586e;--ink3:#6d8298;--glass:rgba(255,255,255,.88);--glass2:rgba(255,255,255,.96);--cy:#0e7490;--am:#b45309;--gr:#15803d;--rd:#dc2626;--sh:0 16px 40px rgba(20,40,70,.14);--grain:.03}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai","Segoe UI",sans-serif;font-size:16.5px;line-height:1.9;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+h1,h2,h3,h4{font-family:"Chakra Petch","IBM Plex Sans Thai",sans-serif;font-weight:700;line-height:1.35;margin:0}
+p{margin:0 0 14px}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+::selection{background:hsl(var(--h) 90% 55%/.35)}
+[data-ico]{display:inline-flex;align-items:center}
+*{scrollbar-width:thin;scrollbar-color:hsl(var(--h) 70% 50%/.6) var(--bg2)}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,hsl(var(--h) 85% 55%/.9),hsl(calc(var(--h) + 45) 85% 50%/.85));border:3px solid var(--bg2);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:hsl(var(--h) 95% 65%)}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;mix-blend-mode:screen}
+html[data-theme=light] .blob{mix-blend-mode:multiply;opacity:.2}
+.b1{width:52vw;height:52vw;left:-12vw;top:-14vw;background:radial-gradient(circle,#0ea5e9,transparent 68%);animation:d1 26s ease-in-out infinite}
+.b2{width:46vw;height:46vw;right:-10vw;top:18vh;background:radial-gradient(circle,#7c3aed,transparent 68%);animation:d2 32s ease-in-out infinite}
+.b3{width:40vw;height:40vw;left:26vw;bottom:-16vw;background:radial-gradient(circle,#f59e0b,transparent 70%);animation:d3 38s ease-in-out infinite}
+@keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,10vh)}}
+@keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(-9vw,-8vh)}}
+@keyframes d3{0%,100%{transform:translate(0,0)}50%{transform:translate(6vw,-10vh)}}
+.gridfx{position:absolute;inset:0;background-image:linear-gradient(hsl(190 80% 60%/.055) 1px,transparent 1px),linear-gradient(90deg,hsl(190 80% 60%/.055) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 78%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 78%)}
+.grainfx{position:absolute;inset:-150%;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 6s steps(5) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:60;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;padding:0 15px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#1b2a3d,#0b131d);border:1px solid var(--line2);box-shadow:0 0 22px hsl(38 95% 55%/.28);flex:none}
+.mark svg{width:22px;height:22px}
+.brand b{font-family:"Chakra Petch",sans-serif;font-size:15px;display:block;line-height:1.25;white-space:nowrap}
+.brand span{font-size:10px;color:var(--ink3);letter-spacing:1.6px;text-transform:uppercase;font-family:"Chakra Petch",sans-serif}
+.tb-sp{flex:1}
+.spot-btn{display:flex;align-items:center;gap:9px;height:38px;padding:0 12px;min-width:230px;border:1px solid var(--line2);border-radius:11px;background:var(--surf);color:var(--ink3);transition:.2s}
+.spot-btn:hover{border-color:var(--acc);color:var(--ink2);box-shadow:0 0 0 4px hsl(var(--h) 90% 55%/.1)}
+.spot-btn kbd{margin-left:auto;font-family:"Chakra Petch",sans-serif;font-size:11px;border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
+.tb-tools{display:flex;align-items:center;gap:6px}
+.tbtn{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line2);background:var(--surf);font-size:13.5px;font-weight:500;transition:.18s;white-space:nowrap}
+.tbtn:hover{transform:translateY(-1px);border-color:var(--acc);color:var(--acc);box-shadow:0 6px 18px hsl(var(--h) 90% 45%/.18)}
+.tbtn.ico{padding:0;width:38px;justify-content:center}
+.tbtn svg{width:17px;height:17px}
+.tbtn.hot{background:linear-gradient(135deg,hsl(38 95% 55%/.2),hsl(330 90% 60%/.16));border-color:hsl(38 90% 55%/.45)}
+.readbar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,#38e1ff,#a3e635,#ffb020,#ff5fa2);box-shadow:0 0 12px hsl(190 90% 60%/.6)}
+#btnMenu{display:none}
+.sidebar{position:fixed;top:var(--top);bottom:0;left:0;width:var(--sb);z-index:55;background:var(--glass2);backdrop-filter:blur(12px);border-right:1px solid var(--line);overflow-y:auto;padding:14px 12px 40px;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.sb-now{position:sticky;top:-14px;z-index:3;background:var(--glass2);padding:8px 8px 10px;margin:-14px -4px 8px;border-bottom:1px solid var(--line)}
+.sb-now small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--ink3);text-transform:uppercase;font-family:"Chakra Petch",sans-serif}
+.sb-now b{display:block;font-size:12.5px;color:var(--acc);line-height:1.5}
+.sb-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surf);margin-bottom:12px}
+.sb-search input{border:0;background:none;outline:none;height:34px;width:100%;font-size:13px}
+.sb-search svg{width:14px;height:14px;color:var(--ink3)}
+.nav-ch{margin-bottom:4px;border-radius:12px;border:1px solid transparent}
+.nav-ch.open{background:hsl(var(--h) 80% 50%/.06);border-color:hsl(var(--h) 80% 50%/.22)}
+.nav-ch.act .ch-no{background:var(--acc);color:#04080e;border-color:transparent}
+html[data-theme=light] .nav-ch.act .ch-no{color:#fff}
+.ch-row{display:flex;align-items:center;gap:9px;padding:8px;border-radius:11px}
+.ch-row:hover{background:hsl(var(--h) 80% 50%/.1)}
+.ch-no{font-family:"Chakra Petch",sans-serif;font-size:12px;font-weight:700;width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line2);color:var(--acc);background:var(--surf)}
+.ch-tt{flex:1;min-width:0;text-align:left;font-size:13px;font-weight:600;line-height:1.45}
+.ch-tt em{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);font-family:"Chakra Petch",sans-serif}
+.chev{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;color:var(--ink3);transition:.2s}
+.chev svg{width:14px;height:14px}.chev:hover{color:var(--acc);background:var(--surf2)}
+.nav-ch.open .chev{transform:rotate(90deg)}
+.nav-list{display:none;padding:2px 6px 8px 10px;margin-left:14px;border-left:1px dashed var(--line2)}
+.nav-ch.open .nav-list{display:block;animation:si .26s ease}
+@keyframes si{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nav-s{display:flex;gap:8px;width:100%;text-align:left;padding:6px 8px;border-radius:8px;font-size:12.2px;color:var(--ink2);line-height:1.5}
+.nav-s i{font-style:normal;font-family:"Chakra Petch",sans-serif;font-size:10.5px;color:var(--ink3);min-width:20px;padding-top:2px}
+.nav-s span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nav-s:hover{background:var(--surf2);color:var(--ink)}
+.nav-s.act{background:hsl(var(--h) 85% 50%/.16);color:var(--ink);box-shadow:inset 2px 0 0 var(--acc)}
+.nav-s.act i{color:var(--acc)}
+.sb-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:4px}
+.sb-foot button{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;font-size:12.8px;color:var(--ink2);text-align:left}
+.sb-foot button:hover{background:var(--surf2);color:var(--acc)}.sb-foot svg{width:15px;height:15px}
+.scrim{position:fixed;inset:0;z-index:54;background:rgba(3,7,13,.66);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.28s}
+.scrim.on{opacity:1;visibility:visible}
+main{position:relative;z-index:1;margin-left:var(--sb);padding-top:var(--top)}
+.wrap{max-width:940px;margin:0 auto;padding:0 26px 110px}
+section[id],article[id]{scroll-margin-top:var(--jump)}
+#ch-1,#overview,#exam,#glossary,#top{scroll-margin-top:calc(var(--top) + 14px)}
+.hero{padding:48px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"Chakra Petch",sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--am);border:1px solid hsl(38 90% 55%/.35);background:hsl(38 90% 55%/.1);padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.hero h1{font-size:clamp(29px,4vw,48px);line-height:1.24;letter-spacing:-.4px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#38e1ff,#a3e635 45%,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ink2);font-size:15.8px;margin:16px 0 20px;max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.stat{display:flex;align-items:baseline;gap:6px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:5px 11px;font-size:12px;color:var(--ink2)}
+.stat b{font-family:"Chakra Petch",sans-serif;font-size:16px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 19px;border-radius:13px;font-weight:600;font-size:14.5px;border:1px solid var(--line2);background:var(--surf);transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 12px 26px hsl(var(--h) 80% 40%/.22)}
+.btn svg{width:17px;height:17px}
+.btn.pri{background:linear-gradient(135deg,#38e1ff,#5b8cff 55%,#c084fc);color:#04121c;border-color:transparent;box-shadow:0 12px 30px hsl(200 90% 45%/.35)}
+html[data-theme=light] .btn.pri{color:#fff}
+.src{margin-top:18px;font-size:12px;color:var(--ink3);line-height:1.7}
+.hero-art{display:grid;place-items:center;min-height:290px}
+.hero-art svg{width:min(100%,320px);height:auto;overflow:visible}
+.spin{transform-origin:160px 160px;animation:sp 44s linear infinite}
+.spin-r{transform-origin:160px 160px;animation:sp 30s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.scanline{animation:sc 4.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes sc{0%,100%{transform:translateY(-96px);opacity:0}10%,90%{opacity:1}50%{transform:translateY(96px);opacity:1}}
+.pulse{animation:pu 3.4s ease-in-out infinite}@keyframes pu{0%,100%{opacity:.6}50%{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 30px;border-bottom:1px solid var(--line)}
+.chip{border:1px solid var(--line2);background:var(--surf);border-radius:99px;padding:6px 13px;font-size:12.4px;color:var(--ink2);transition:.18s;display:inline-flex;gap:7px;align-items:center}
+.chip i{font-style:normal;font-family:"Chakra Petch",sans-serif;color:var(--acc);font-size:11px}
+.chip:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--acc);background:hsl(var(--h) 85% 50%/.12)}
+.chapter{padding-top:28px}
+.ch-head{position:sticky;top:var(--top);z-index:20;display:flex;align-items:center;gap:14px;padding:13px 18px;margin-bottom:18px;border-radius:16px;border:1px solid hsl(var(--h) 70% 50%/.3);background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.ch-head::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:9px;background:linear-gradient(180deg,var(--acc),transparent)}
+.ch-big{font-family:"Chakra Petch",sans-serif;font-size:26px;font-weight:700;color:var(--acc);line-height:1;flex:none;text-shadow:0 0 22px hsl(var(--h) 90% 55%/.45)}
+.ch-head h2{font-size:16px;line-height:1.45}
+.ch-head p{margin:2px 0 0;font-size:11.6px;color:var(--ink3);line-height:1.5}
+.ch-range{margin-left:auto;flex:none;font-family:"Chakra Petch",sans-serif;font-size:11px;color:var(--acc);border:1px solid hsl(var(--h) 80% 55%/.4);background:hsl(var(--h) 80% 50%/.12);padding:3px 10px;border-radius:99px}
+.slide{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--surf),var(--surf2));border-radius:18px;padding:23px 25px;margin-bottom:17px;box-shadow:0 8px 26px rgba(0,0,0,.16);transition:.25s}
+.slide::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:2px;border-radius:9px;background:linear-gradient(180deg,var(--acc),hsl(calc(var(--h) + 45) 90% 55%/.1))}
+.slide:hover{border-color:hsl(var(--h) 70% 50%/.45);transform:translateY(-2px)}
+.slide.hit,.g-card.hit{animation:hi 2s ease}
+@keyframes hi{0%{box-shadow:0 0 0 0 hsl(var(--h) 90% 55%/.7)}30%{box-shadow:0 0 0 8px hsl(var(--h) 90% 55%/.18)}100%{box-shadow:0 0 0 0 hsl(var(--h) 90% 55%/0)}}
+.s-top{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.s-num{font-family:"Chakra Petch",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1px;color:#04080e;background:var(--acc);padding:2px 9px;border-radius:6px}
+html[data-theme=light] .s-num{color:#fff}
+.s-tag{font-size:11.5px;color:var(--ink3);border:1px dashed var(--line2);padding:2px 9px;border-radius:6px}
+.s-copy{margin-left:auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink3);border:1px solid transparent}
+.s-copy:hover{color:var(--acc);border-color:var(--line2);background:var(--surf2)}.s-copy svg{width:15px;height:15px}
+.s-title{font-size:19.5px;line-height:1.45;margin-bottom:13px}
+.b-p{color:var(--ink2);font-size:15.5px}
+.b-h{font-size:13.5px;color:var(--acc);margin:15px 0 8px}
+.b-sub{display:flex;align-items:center;gap:9px;font-size:14.5px;margin:17px 0 8px}
+.b-sub::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--acc);box-shadow:0 0 12px var(--acc);flex:none}
+.b-ul,.b-ol{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.b-ul li,.b-ol li{position:relative;padding-left:24px;font-size:15.3px;color:var(--ink2)}
+.b-ul li::before{content:"";position:absolute;left:6px;top:13px;width:6px;height:6px;border-radius:2px;transform:rotate(45deg);background:var(--acc)}
+.b-ol{counter-reset:o}.b-ol li{counter-increment:o}
+.b-ol li::before{content:counter(o);position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:6px;font-family:"Chakra Petch",sans-serif;font-size:10.5px;display:grid;place-items:center;background:hsl(var(--h) 80% 50%/.18);color:var(--acc);line-height:1}
+.b-ul b,.b-ol b,.b-fig b{color:var(--ink);font-weight:600}
+.b-ul b::after,.b-ol b::after{content:" — ";color:var(--ink3);font-weight:400}
+.b-note{display:flex;gap:11px;border:1px dashed hsl(38 90% 55%/.45);background:hsl(38 90% 55%/.09);border-radius:12px;padding:11px 14px;margin:0 0 14px}
+.b-note svg{width:17px;height:17px;color:var(--am);flex:none;margin-top:5px}
+.b-note b{display:block;font-size:11.5px;color:var(--am);font-family:"Chakra Petch",sans-serif}
+.b-note p{margin:2px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.75}
+.b-fig{border:1px solid hsl(190 85% 55%/.35);background:hsl(190 85% 55%/.07);border-radius:12px;padding:12px 15px;margin-bottom:14px}
+.fig-h{display:flex;align-items:center;gap:8px;font-family:"Chakra Petch",sans-serif;font-size:11.5px;color:var(--cy);margin-bottom:7px}
+.fig-h svg{width:15px;height:15px}
+.b-fig ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.b-fig li{font-size:13.7px;color:var(--ink2);line-height:1.75;padding-left:16px;position:relative}
+.b-fig li::before{content:"▸";position:absolute;left:0;color:var(--cy)}
+.b-fig b::after{content:" | ";color:var(--ink3);font-weight:400}
+.b-q{margin:0 0 15px;padding:15px 19px;border-left:3px solid var(--acc);border-radius:0 14px 14px 0;background:hsl(var(--h) 80% 50%/.1);font-family:"Chakra Petch",sans-serif;font-size:17.5px;line-height:1.6}
+.b-q cite{display:block;margin-top:8px;font-family:"IBM Plex Sans Thai",sans-serif;font-size:12.5px;font-style:normal;color:var(--ink3)}
+.b-hl{border:1px solid hsl(var(--h) 80% 55%/.4);background:linear-gradient(120deg,hsl(var(--h) 85% 50%/.16),hsl(calc(var(--h) + 40) 85% 50%/.07));border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15.1px}
+.s-key{margin-top:15px;border-top:1px dashed var(--line2);padding-top:13px}
+.s-key h4{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.2px;color:var(--acc);text-transform:uppercase;margin-bottom:8px}
+.s-key h4 svg{width:14px;height:14px}
+.s-key ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.s-key li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.75}
+.s-key li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+.s-terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.term-chip{font-family:"Chakra Petch",sans-serif;font-size:11.5px;border:1px solid var(--line2);background:var(--surf2);color:var(--ink2);border-radius:99px;padding:3px 11px;transition:.16s}
+.term-chip:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-1px)}
+mark.hit{background:hsl(38 95% 55%/.35);color:var(--ink);border-radius:4px;padding:0 2px}
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.sec{padding-top:44px}
+.sec-k{font-family:"Chakra Petch",sans-serif;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:6px}
+.sec-h h2{font-size:clamp(21px,2.6vw,29px)}
+.sec-d{color:var(--ink3);font-size:13.5px;margin:8px 0 20px}
+.panel{border:1px solid var(--line);background:var(--surf);border-radius:16px;padding:19px 21px;margin-bottom:15px}
+.panel>h3{font-size:15.5px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:3px;background:var(--acc);box-shadow:0 0 12px var(--acc);flex:none}
+.ov{display:grid;gap:13px}
+.ov-card{border:1px solid var(--line);border-left:3px solid var(--acc);background:linear-gradient(110deg,hsl(var(--h) 85% 50%/.1),var(--surf) 42%);border-radius:14px;padding:17px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px}
+.ov-n{font-family:"Chakra Petch",sans-serif;font-size:33px;font-weight:700;color:var(--acc);opacity:.75;line-height:1}
+.ov-card h3{font-size:15.5px;margin-bottom:4px}
+.ov-card small{font-family:"Chakra Petch",sans-serif;font-size:11px;color:var(--ink3)}
+.ov-card p{margin:7px 0 0;font-size:14.5px;color:var(--ink2)}
+.cx{display:grid;gap:10px}
+.cx-i{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:start;border:1px solid var(--line);background:var(--surf2);border-radius:12px;padding:12px 15px}
+.cx-i i{font-style:normal;font-family:"Chakra Petch",sans-serif;font-size:12px;color:var(--acc);border:1px solid hsl(var(--h) 80% 55%/.4);border-radius:7px;width:26px;height:26px;display:grid;place-items:center;background:hsl(var(--h) 80% 50%/.12)}
+.cx-i b{display:block;font-size:14.5px}.cx-i p{margin:0;font-size:13.9px;color:var(--ink2)}
+.mini{font-size:11.5px;font-family:"Chakra Petch",sans-serif;color:var(--ink3);border:1px solid var(--line2);border-radius:8px;padding:3px 9px;white-space:nowrap;height:fit-content}
+.mini:hover{color:var(--acc);border-color:var(--acc);background:hsl(var(--h) 85% 50%/.1)}
+.mech{margin-bottom:14px}.tbl-blk{margin-bottom:18px}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:10px 13px;border-radius:11px;background:var(--surf2);border:1px solid var(--line)}
+.step b{font-size:13.3px;color:var(--acc);font-family:"Chakra Petch",sans-serif}
+.step span{font-size:14.1px;color:var(--ink2)}
+.tlist{display:grid;gap:8px}
+.trow{border-bottom:1px dashed var(--line);padding-bottom:8px}
+.trow:last-child{border:0;padding-bottom:0}
+.trow b{font-size:14.3px;display:block}.trow span{font-size:13.7px;color:var(--ink2)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:13.5px}
+th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.7}
+th{background:hsl(var(--h) 70% 45%/.2);font-family:"Chakra Petch",sans-serif;font-size:12.5px}
+td{color:var(--ink2)}td:first-child{color:var(--ink);font-weight:600}
+tbody tr:hover td{background:hsl(var(--h) 70% 50%/.07)}
+tbody tr:last-child td{border-bottom:0}
+.tbl-note{font-size:11px;font-family:"Chakra Petch",sans-serif;color:var(--rd);border:1px solid hsl(345 85% 60%/.45);background:hsl(345 85% 55%/.12);border-radius:99px;padding:2px 10px;margin-left:8px}
+.hy{display:grid;gap:9px}
+.hy-i{display:flex;gap:12px;border:1px solid hsl(345 80% 60%/.3);background:hsl(345 80% 55%/.08);border-radius:12px;padding:11px 15px;font-size:14.1px;color:var(--ink2)}
+.hy-i svg{width:17px;height:17px;color:var(--rd);flex:none;margin-top:5px}
+.must{display:grid;gap:8px}
+.must-i{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--surf2);border-radius:12px;padding:11px 15px;font-size:14.3px;color:var(--ink2);transition:.18s}
+.must-i:hover{border-color:var(--acc);transform:translateX(3px)}
+.must-i .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);flex:none;display:grid;place-items:center;margin-top:4px;font-size:12px;color:transparent}
+.must-i.on{border-color:hsl(145 70% 45%/.5);background:hsl(145 70% 45%/.1)}
+.must-i.on .box{background:var(--gr);border-color:var(--gr);color:#04120a}
+.must-i.on span{color:var(--ink3);text-decoration:line-through}
+.must-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.must-bar b{font-family:"Chakra Petch",sans-serif;color:var(--gr)}
+.g-search{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--surf);border-radius:12px;padding:0 14px;margin-bottom:14px}
+.g-search input{border:0;background:none;outline:none;height:44px;width:100%;font-size:14.5px}
+.g-search svg{width:17px;height:17px;color:var(--ink3);flex:none}
+.g-count{font-size:12px;color:var(--ink3);font-family:"Chakra Petch",sans-serif;white-space:nowrap}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:12px}
+.g-card{border:1px solid var(--line);background:linear-gradient(160deg,var(--surf),var(--surf2));border-radius:14px;padding:14px 17px;transition:.2s}
+.g-card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.g-en{font-family:"Chakra Petch",sans-serif;font-size:14.6px;color:var(--acc);line-height:1.4}
+.g-th{font-size:13.5px;font-weight:600;margin:3px 0 6px}
+.g-df{font-size:13.3px;color:var(--ink2);line-height:1.75;margin:0}
+.g-sl{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.g-sl button{font-family:"Chakra Petch",sans-serif;font-size:10.5px;color:var(--ink3);border:1px solid var(--line2);border-radius:6px;padding:1px 7px}
+.g-sl button:hover{color:var(--acc);border-color:var(--acc)}
+.empty{border:1px dashed var(--line2);border-radius:14px;padding:24px;text-align:center;color:var(--ink3);font-size:14px}
+.foot{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot b{color:var(--ink2);font-family:"Chakra Petch",sans-serif}
+.layer{position:fixed;inset:0;z-index:90;display:none}.layer.on{display:block}
+.layer-bd{position:absolute;inset:0;background:rgba(3,7,13,.72);backdrop-filter:blur(6px);animation:fa .25s ease}
+@keyframes fa{from{opacity:0}to{opacity:1}}
+.panel-pop{position:relative;margin:7vh auto 0;width:min(780px,94vw);max-height:86vh;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--sh);overflow:hidden;animation:po .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes po{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.pop-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--glass2);flex:none}
+.pop-h h3{font-size:15.5px;display:flex;align-items:center;gap:10px}
+.pop-h h3 svg{width:18px;height:18px;color:var(--acc)}
+.pop-h .sub{font-size:11.5px;color:var(--ink3);font-family:"Chakra Petch",sans-serif}
+.x{margin-left:auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--ink3);border:1px solid var(--line);transition:.18s;flex:none}
+.x:hover{color:var(--rd);border-color:var(--rd);transform:rotate(90deg)}.x svg{width:16px;height:16px}
+.pop-b{padding:18px;overflow-y:auto;flex:1}
+.pop-f{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:var(--glass2);flex:none;flex-wrap:wrap}
+.grow{flex:1}
+.mini-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--surf);font-size:13.4px;font-weight:500;transition:.18s}
+.mini-btn:hover:not(:disabled){border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.mini-btn:disabled{opacity:.4;cursor:not-allowed}.mini-btn svg{width:15px;height:15px}
+.mini-btn.acc{background:hsl(var(--h) 85% 50%/.16);border-color:hsl(var(--h) 85% 55%/.5);color:var(--acc)}
+.mini-btn.ok{background:hsl(145 70% 45%/.16);border-color:hsl(145 70% 45%/.5);color:var(--gr)}
+.mini-btn.no{background:hsl(38 90% 55%/.14);border-color:hsl(38 90% 55%/.5);color:var(--am)}
+.bar{height:4px;border-radius:9px;background:var(--surf2);overflow:hidden;flex:1;min-width:70px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),hsl(calc(var(--h) + 50) 90% 55%));transition:width .35s ease}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.chk input{accent-color:var(--acc);width:15px;height:15px}
+.fc{perspective:1600px;margin-bottom:14px}
+.fc-in{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.1,.2,1);cursor:pointer}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line2);border-radius:18px;padding:24px;min-height:250px;display:flex;flex-direction:column;background:linear-gradient(150deg,var(--surf),var(--surf2));box-shadow:inset 0 0 60px hsl(var(--h) 80% 50%/.07)}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(150deg,hsl(var(--h) 80% 45%/.2),var(--surf2));border-color:hsl(var(--h) 80% 55%/.5)}
+.fc-lab{font-family:"Chakra Petch",sans-serif;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.tagn{margin-left:auto;color:var(--ink3);letter-spacing:0;text-transform:none;font-size:11px;border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
+.fc-q{font-family:"Chakra Petch",sans-serif;font-size:clamp(17px,2.3vw,22px);line-height:1.55}
+.fc-a{font-size:15.5px;line-height:1.9;margin:0}
+.fc-hint{margin-top:auto;padding-top:15px;font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:7px}
+.fc-hint svg{width:14px;height:14px}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.q-n{font-family:"Chakra Petch",sans-serif;font-size:12px;color:var(--acc);border:1px solid hsl(var(--h) 80% 55%/.45);background:hsl(var(--h) 80% 50%/.12);border-radius:99px;padding:2px 11px}
+.q-topic{font-size:11.5px;color:var(--ink3)}
+.q-text{font-family:"Chakra Petch",sans-serif;font-size:18.5px;line-height:1.6;margin-bottom:15px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line2);background:var(--surf);border-radius:12px;padding:12px 15px;font-size:14.7px;color:var(--ink2);transition:.18s;line-height:1.7}
+.opt:hover:not(:disabled){border-color:var(--acc);background:hsl(var(--h) 80% 50%/.1);transform:translateX(4px);color:var(--ink)}
+.opt i{font-style:normal;font-family:"Chakra Petch",sans-serif;font-size:12.5px;width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--ink3);margin-top:2px}
+.opt.ok{border-color:hsl(145 70% 45%/.65);background:hsl(145 70% 45%/.14);color:var(--ink)}
+.opt.ok i{background:var(--gr);color:#04120a;border-color:transparent}
+.opt.no{border-color:hsl(345 80% 60%/.6);background:hsl(345 80% 55%/.12);color:var(--ink)}
+.opt.no i{background:var(--rd);color:#fff;border-color:transparent}
+.opt.dim{opacity:.55}.opt:disabled{cursor:default}
+.exp{margin-top:14px;border-radius:12px;padding:13px 16px;border:1px solid var(--line2);background:var(--surf2);animation:si .3s ease}
+.exp b{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;font-family:"Chakra Petch",sans-serif}
+.exp b svg{width:16px;height:16px}
+.exp.good b{color:var(--gr)}.exp.bad b{color:var(--rd)}
+.exp p{margin:0 0 8px;font-size:14.1px;color:var(--ink2)}
+.res{display:grid;place-items:center;text-align:center;padding:6px 0 16px}
+.ring{position:relative;width:150px;height:150px;margin-bottom:13px}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bgc{stroke:var(--surf2)}
+.ring .fgc{stroke:url(#qgrad);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.3,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-size:33px}
+.res h3{font-size:20px;margin-bottom:6px}.res p{color:var(--ink2);font-size:14.3px;margin:0}
+.res-stats{display:flex;gap:10px;margin:15px 0 4px;flex-wrap:wrap;justify-content:center}
+.rs{border:1px solid var(--line);border-radius:11px;padding:6px 15px;font-size:12.5px;color:var(--ink3);background:var(--surf)}
+.rs b{display:block;font-family:"Chakra Petch",sans-serif;font-size:19px;color:var(--ink)}
+.rev{display:grid;gap:8px;margin-top:15px;text-align:left}
+.rev-i{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--surf);display:grid;grid-template-columns:auto 1fr;gap:12px}
+.rev-i .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.rev-i.good .ic{background:hsl(145 70% 45%/.2);color:var(--gr)}
+.rev-i.bad .ic{background:hsl(345 80% 55%/.2);color:var(--rd)}
+.rev-i b{font-size:14.1px;display:block;line-height:1.6}
+.rev-i span{font-size:13.1px;color:var(--ink2);display:block;margin-top:3px}
+.rev-i em{font-style:normal;color:var(--gr)}
+.rev-i .mini{margin-top:7px;display:inline-block}
+.drawer{position:fixed;top:var(--top);bottom:0;right:0;width:min(430px,94vw);z-index:80;background:var(--bg2);border-left:1px solid var(--line2);box-shadow:var(--sh);transform:translateX(103%);transition:transform .34s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);flex:none}
+.dr-h h3{font-size:15px;display:flex;align-items:center;gap:9px}
+.dr-h h3 svg{width:17px;height:17px;color:var(--acc)}
+.dr-b{padding:14px 16px 30px;overflow-y:auto;flex:1}.dr-b .g-grid{grid-template-columns:1fr}
+.spot-panel{position:relative;margin:9vh auto 0;width:min(720px,94vw);max-height:76vh;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--sh);overflow:hidden;animation:po .26s cubic-bezier(.2,.8,.3,1)}
+.spot-in{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex:none}
+.spot-in svg{width:19px;height:19px;color:var(--acc);flex:none}
+.spot-in input{flex:1;border:0;background:none;outline:none;font-size:16.5px;height:34px;min-width:0}
+.spot-list{overflow-y:auto;padding:8px;flex:1}
+.sr{display:grid;grid-template-columns:auto 1fr;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid transparent}
+.sr:hover,.sr.sel{background:hsl(var(--h) 80% 50%/.14);border-color:hsl(var(--h) 80% 55%/.35)}
+.kind{font-family:"Chakra Petch",sans-serif;font-size:10px;border-radius:6px;padding:2px 7px;height:fit-content;margin-top:3px;border:1px solid var(--line2);color:var(--ink3);white-space:nowrap}
+.sr.slide .kind{color:var(--cy);border-color:hsl(190 85% 55%/.45)}
+.sr.term .kind{color:#a3e635;border-color:hsl(82 75% 50%/.45)}
+.sr.exam .kind{color:var(--am);border-color:hsl(38 90% 55%/.45)}
+.sr b{display:block;font-size:13.9px;line-height:1.5}
+.sr p{margin:2px 0 0;font-size:12.5px;color:var(--ink3);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr mark{background:hsl(38 95% 55%/.3);color:var(--ink);border-radius:3px;padding:0 2px}
+.spot-f{display:flex;gap:14px;padding:9px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);flex:none;flex-wrap:wrap}
+.spot-f kbd{font-family:"Chakra Petch",sans-serif;border:1px solid var(--line2);border-radius:5px;padding:0 5px;margin-right:4px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);z-index:120;background:var(--glass2);backdrop-filter:blur(12px);border:1px solid var(--acc);border-radius:12px;padding:11px 18px;font-size:13.5px;box-shadow:var(--sh);opacity:0;visibility:hidden;transition:.28s;display:flex;align-items:center;gap:9px;max-width:92vw}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast svg{width:16px;height:16px;color:var(--acc);flex:none}
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--glass2);backdrop-filter:blur(10px);border:1px solid var(--line2);color:var(--ink2);box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.fab.on{opacity:1;visibility:visible;transform:none}
+.fab:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-3px)}.fab svg{width:19px;height:19px}
+@media(max-width:1180px){.sidebar{transform:translateX(-103%);box-shadow:var(--sh)}.sidebar.on{transform:none}main{margin-left:0}#btnMenu{display:grid}.hero{grid-template-columns:1fr;gap:18px;padding-top:32px}.hero-art{order:-1;min-height:210px}.hero-art svg{width:min(72%,260px)}}
+@media(max-width:860px){.tbtn .lbl{display:none}.tbtn{padding:0;width:38px;justify-content:center}.spot-btn{min-width:0;width:38px;padding:0;justify-content:center}.spot-btn .ph,.spot-btn kbd{display:none}.brand span{display:none}}
+@media(max-width:640px){:root{--top:58px;--jump:calc(var(--top) + 84px)}.wrap{padding:0 15px 90px}.brand b{font-size:13px;max-width:118px;overflow:hidden;text-overflow:ellipsis}.topbar{gap:7px;padding:0 11px}.slide{padding:17px 15px;border-radius:15px}.s-title{font-size:17px}.ch-head{padding:10px 13px;gap:10px}.ch-head h2{font-size:13.6px}.ch-head p{display:none}.ch-big{font-size:20px}.step{grid-template-columns:1fr;gap:3px}.panel{padding:15px 14px}.pop-b{padding:14px}.panel-pop{margin:4vh auto 0;max-height:92vh;width:96vw}.fc-face{padding:19px 17px;min-height:300px}.pop-f{padding:11px 13px;gap:8px}.mini-btn{height:36px;padding:0 11px;font-size:12.6px}.ov-card{grid-template-columns:1fr;gap:5px}.g-grid{grid-template-columns:1fr}.foot{flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.06s!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="gridfx"></div><div class="grainfx"></div></div>
+
+<header class="topbar">
+ <button class="tbtn ico" id="btnMenu" data-act="menu" aria-label="เปิดสารบัญ"><span data-ico="menu"></span></button>
+ <div class="brand">
+  <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(16,16)" fill="#ffb020"><circle r="3.2"/><path d="M-3 -5.2L-9 -15.6A18 18 0 0 1 9 -15.6L3 -5.2A6 6 0 0 0 -3 -5.2Z"/><path d="M-3 -5.2L-9 -15.6A18 18 0 0 1 9 -15.6L3 -5.2A6 6 0 0 0 -3 -5.2Z" transform="rotate(120)"/><path d="M-3 -5.2L-9 -15.6A18 18 0 0 1 9 -15.6L3 -5.2A6 6 0 0 0 -3 -5.2Z" transform="rotate(240)"/></g></svg></div>
+  <div><b>จริยธรรมนักรังสีเทคนิค</b><span>Radiologic Ethics · 59 Slides</span></div>
+ </div>
+ <div class="tb-sp"></div>
+ <button class="spot-btn" id="btnSpot" data-act="spot" aria-label="ค้นหาในบทเรียน"><span data-ico="search"></span><span class="ph">ค้นหาในบทเรียน…</span><kbd>Ctrl K</kbd></button>
+ <div class="tb-tools">
+  <button class="tbtn" id="btnFlash" data-act="flash"><span data-ico="cards"></span><span class="lbl">บัตรคำ</span></button>
+  <button class="tbtn hot" id="btnQuiz" data-act="quiz"><span data-ico="quiz"></span><span class="lbl">แบบทดสอบ</span></button>
+  <button class="tbtn" id="btnGloss" data-act="gloss"><span data-ico="book"></span><span class="lbl">ศัพท์</span></button>
+  <button class="tbtn ico" id="btnSound" data-act="sound" aria-label="เสียงตอบโต้" aria-pressed="true"><span data-ico="sound"></span></button>
+  <button class="tbtn ico" id="btnTheme" data-act="theme" aria-label="สลับธีม"><span data-ico="moon"></span></button>
+ </div>
+ <div class="readbar" id="readBar"></div>
+</header>
+
+<aside class="sidebar" id="sidebar" aria-label="สารบัญบทเรียน">
+ <div class="sb-now"><small>กำลังอ่าน</small><b id="sbNow">เริ่มต้นบทเรียน</b></div>
+ <div class="sb-search"><span data-ico="search"></span><input id="navFilter" type="search" placeholder="กรองหัวข้อ / เลขสไลด์" aria-label="กรองหัวข้อในสารบัญ"></div>
+ <nav id="navTree"></nav>
+ <div class="sb-foot">
+  <button data-act="nav" data-target="overview"><span data-ico="layers"></span>สรุปภาพรวมเชื่อมโยงทั้งบท</button>
+  <button data-act="nav" data-target="exam"><span data-ico="target"></span>สรุปอ่านสอบ (Exam Notes)</button>
+  <button data-act="nav" data-target="glossary"><span data-ico="book"></span>อภิธานศัพท์ 22 คำ</button>
+  <button data-act="flash"><span data-ico="cards"></span>บัตรคำทบทวน</button>
+  <button data-act="quiz"><span data-ico="quiz"></span>แบบทดสอบ 16 ข้อ</button>
+ </div>
+</aside>
+<div class="scrim" id="scrim" data-act="close-menu"></div>
+
+<main><div class="wrap">
+ <section class="hero" id="top">
+  <div>
+   <span class="eyebrow">หลักสูตรรังสีเทคนิค · ตำราดิจิทัลแบบโต้ตอบ</span>
+   <h1>บทบาทหน้าที่และ<em>จริยธรรม</em>ของนักรังสีเทคนิคในการดูแลผู้ป่วย</h1>
+   <p class="lead">อ่านต่อเนื่องแบบตำรา ครบทั้ง 59 สไลด์ ตั้งแต่วันมหิดลและปณิธานวิชาชีพ นิยามจรรยาบรรณ–จริยธรรม มาตรฐานสากล ISRRT ระเบียบกระทรวงสาธารณสุข พ.ศ. 2547 จนถึงการสื่อสารกับผู้ป่วยทุกกลุ่มเฉพาะ</p>
+   <div class="stats"><span class="stat"><b>59</b>สไลด์</span><span class="stat"><b>8</b>บท</span><span class="stat"><b>22</b>ศัพท์</span><span class="stat"><b id="statCards">80</b>บัตรคำ</span><span class="stat"><b>16</b>ข้อสอบ</span></div>
+   <div class="cta">
+    <button class="btn pri" data-act="nav" data-target="ch-1"><span data-ico="play"></span>เริ่มอ่านบทเรียน</button>
+    <button class="btn" data-act="flash-shuffle"><span data-ico="shuffle"></span>สุ่มบัตรคำ</button>
+    <button class="btn" data-act="quiz"><span data-ico="quiz"></span>ทดสอบความรู้</button>
+   </div>
+   <p class="src">เรียบเรียงจากไฟล์สรุปบทเรียนและตรวจสอบกับสไลด์ต้นฉบับ · คงลำดับหัวข้อเดิมทุกประการ · จุดที่ข้อความบนสไลด์ไม่ชัดถูกระบุด้วยกรอบหมายเหตุสีเหลือง</p>
+  </div>
+  <div class="hero-art" id="heroArt">
+   <svg viewBox="0 0 320 320" role="img" aria-label="สัญลักษณ์รังสีและกรอบจำกัดลำแสง">
+    <defs><radialGradient id="beam" cx="50%" cy="0" r="90%"><stop offset="0" stop-color="#38e1ff" stop-opacity=".5"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+    <circle cx="160" cy="160" r="140" fill="none" stroke="#38e1ff" stroke-opacity=".18"/>
+    <g class="spin"><circle cx="160" cy="160" r="126" fill="none" stroke="#38e1ff" stroke-opacity=".45" stroke-dasharray="3 12" stroke-linecap="round"/></g>
+    <g class="spin-r"><circle cx="160" cy="160" r="112" fill="none" stroke="#a3e635" stroke-opacity=".3" stroke-dasharray="30 22"/></g>
+    <path d="M160 30 250 250H70Z" fill="url(#beam)" opacity=".5"/>
+    <path d="M160 20V300M20 160H300" stroke="#38e1ff" stroke-opacity=".3"/>
+    <path d="M40 74V40h34M246 40h34v34M280 246v34h-34M74 280H40v-34" fill="none" stroke="#ffb020" stroke-width="2" stroke-opacity=".8"/>
+    <g transform="translate(160,160)" class="pulse" fill="url(#blade)"><circle r="11"/><path d="M-8 -13.9L-27 -46.8A54 54 0 0 1 27 -46.8L8 -13.9A16 16 0 0 0 -8 -13.9Z"/><path d="M-8 -13.9L-27 -46.8A54 54 0 0 1 27 -46.8L8 -13.9A16 16 0 0 0 -8 -13.9Z" transform="rotate(120)"/><path d="M-8 -13.9L-27 -46.8A54 54 0 0 1 27 -46.8L8 -13.9A16 16 0 0 0 -8 -13.9Z" transform="rotate(240)"/></g>
+    <g class="scanline"><rect x="34" y="158" width="252" height="2" fill="#a3e635" opacity=".85"/><rect x="34" y="150" width="252" height="18" fill="#a3e635" opacity=".08"/></g>
+    <text x="160" y="302" text-anchor="middle" fill="#38e1ff" font-family="Chakra Petch,sans-serif" font-size="11" letter-spacing="3" opacity=".85">ALARA · JUSTIFICATION · OPTIMIZATION</text>
+   </svg>
+  </div>
+ </section>
+ <div class="chips" id="heroChips"></div>
+ <div id="lessons"></div>
+
+ <section class="sec" id="overview" style="--h:190">
+  <div class="sec-h"><span class="sec-k">PART 2 · Overview</span><h2>สรุปภาพรวมเชื่อมโยงทั้งบท</h2></div>
+  <p class="sec-d">โครงสร้างความรู้ของนักรังสีเทคนิค 4 ชั้นที่เชื่อมโยงต่อเนื่องกัน จากระดับอุดมการณ์ไปสู่การปฏิบัติจริงหน้างาน</p>
+  <div class="ov" id="ovList"></div>
+ </section>
+
+ <section class="sec" id="exam" style="--h:38">
+  <div class="sec-h"><span class="sec-k">PART 3 · Exam-Focused</span><h2>สรุปอ่านสอบ (Exam Notes)</h2></div>
+  <p class="sec-d">แนวคิดหลัก กลไกขั้นตอน โครงสร้างกฎหมาย ตารางเปรียบเทียบ และรายการที่ต้องจำให้แม่น</p>
+  <div class="panel" id="exam-concepts"><h3><span class="dot"></span>Key Concepts · แนวคิดหลัก</h3><div class="cx" id="cxList"></div></div>
+  <div class="panel" id="exam-mech"><h3><span class="dot"></span>Important Mechanisms · กลไกและโครงสร้างกฎหมาย</h3><div id="mechList"></div></div>
+  <div class="panel" id="exam-terms"><h3><span class="dot"></span>Important Terms · คำศัพท์และองค์กรสำคัญ</h3><div class="tlist" id="termList"></div></div>
+  <div class="panel" id="exam-tables"><h3><span class="dot"></span>Important Comparisons · ตารางเปรียบเทียบ</h3><div id="tableList"></div></div>
+  <div class="panel" id="exam-high"><h3><span class="dot"></span>High-Yield Points · ออกสอบแน่</h3><div class="hy" id="highList"></div></div>
+  <div class="panel" id="exam-must"><h3><span class="dot"></span>Must Remember · เช็กลิสต์ก่อนเข้าห้องสอบ</h3>
+   <div class="must-bar"><span>ติ๊กเมื่อจำได้แล้ว</span><b id="mustCount">0 / 8</b><button class="mini" data-act="must-reset">ล้างเช็กลิสต์</button></div>
+   <div class="must" id="mustList"></div></div>
+ </section>
+
+ <section class="sec" id="glossary" style="--h:82">
+  <div class="sec-h"><span class="sec-k">PART 4 · Glossary</span><h2>อภิธานศัพท์</h2></div>
+  <p class="sec-d">ศัพท์อังกฤษ–ไทยพร้อมความหมายและเลขสไลด์ที่ปรากฏ คลิกเลขสไลด์เพื่อกระโดดไปอ่านบริบทจริง</p>
+  <div class="g-search"><span data-ico="search"></span><input id="glossSecInput" type="search" placeholder="ค้นหาศัพท์ เช่น ALARA, Empathy, จรรยาบรรณ" aria-label="ค้นหาอภิธานศัพท์"><span class="g-count" id="glossSecCount">22 คำ</span></div>
+  <div class="g-grid" id="glossGrid"></div>
+ </section>
+
+ <footer class="foot">
+  <div><b>บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการดูแลผู้ป่วย</b><br>วิชาจริยธรรมและบทบาทหน้าที่ของนักรังสีเทคนิค (หลักสูตรรังสีเทคนิค) · 59 สไลด์</div>
+  <div>แหล่งข้อมูล: ไฟล์ประกอบการเรียนและสรุปบทเรียน</div>
+ </footer>
+</div></main>
+
+<div class="layer" id="spot" role="dialog" aria-modal="true" aria-label="ค้นหาในบทเรียน">
+ <div class="layer-bd" data-act="spot-close"></div>
+ <div class="spot-panel">
+  <div class="spot-in"><span data-ico="search"></span><input id="spotInput" type="search" placeholder="ค้นหาสไลด์ ศัพท์ หรือสรุปอ่านสอบ…" autocomplete="off" aria-label="คำค้นหา"><span class="g-count" id="spotCount"></span><button class="x" data-act="spot-close" aria-label="ปิด"><span data-ico="x"></span></button></div>
+  <div class="spot-list" id="spotList"></div>
+  <div class="spot-f"><span><kbd>↑↓</kbd>เลือก</span><span><kbd>Enter</kbd>กระโดดไปอ่าน</span><span><kbd>Esc</kbd>ปิด</span><span><kbd>Ctrl K</kbd>เปิดค้นหา</span></div>
+ </div>
+</div>
+
+<div class="layer" id="flash" role="dialog" aria-modal="true" aria-label="บัตรคำ">
+ <div class="layer-bd" data-act="flash-close"></div>
+ <div class="panel-pop" id="flashPanel">
+  <div class="pop-h"><h3><span data-ico="cards"></span>บัตรคำ (Flashcards)</h3><span class="sub" id="fcPos"></span><button class="x" data-act="flash-close" aria-label="ปิด"><span data-ico="x"></span></button></div>
+  <div class="pop-b">
+   <div class="fc" id="fcCard"><div class="fc-in" data-act="fc-flip">
+    <div class="fc-face"><div class="fc-lab">คำถาม<span class="tagn" id="fcTagQ"></span></div><div class="fc-q" id="fcQ"></div><div class="fc-hint"><span data-ico="flip"></span>แตะบัตรหรือกด Space เพื่อพลิกดูเฉลย</div></div>
+    <div class="fc-face fc-back"><div class="fc-lab">เฉลย<span class="tagn" id="fcTagA"></span></div><p class="fc-a" id="fcA"></p><div class="fc-hint"><span data-ico="flip"></span>แตะอีกครั้งเพื่อกลับด้านคำถาม</div></div>
+   </div></div>
+   <div class="pop-f" style="border:0;background:none;padding:0">
+    <select class="mini-btn" id="fcTopic" aria-label="เลือกชุดบัตรคำ"></select>
+    <label class="chk"><input type="checkbox" id="fcHide">ซ่อนใบที่จำได้</label>
+    <span class="grow"></span><span class="g-count" id="fcKnown"></span>
+   </div>
+   <div class="bar" style="margin-top:12px"><i id="fcBar"></i></div>
+  </div>
+  <div class="pop-f">
+   <button class="mini-btn" id="btnFcPrev" data-act="fc-prev"><span data-ico="left"></span>ก่อนหน้า</button>
+   <button class="mini-btn acc" id="btnFcFlip" data-act="fc-flip"><span data-ico="flip"></span>พลิกบัตร</button>
+   <button class="mini-btn" id="btnFcNext" data-act="fc-next">ถัดไป<span data-ico="right"></span></button>
+   <span class="grow"></span>
+   <button class="mini-btn" id="btnFcShuffle" data-act="fc-shuffle"><span data-ico="shuffle"></span>สลับ</button>
+   <button class="mini-btn no" id="btnFcAgain" data-act="fc-again">ต้องทวน</button>
+   <button class="mini-btn ok" id="btnFcKnown" data-act="fc-known"><span data-ico="check"></span>จำได้</button>
+  </div>
+ </div>
+</div>
+
+<div class="layer" id="quiz" role="dialog" aria-modal="true" aria-label="แบบทดสอบ">
+ <div class="layer-bd" data-act="quiz-close"></div>
+ <div class="panel-pop">
+  <div class="pop-h"><h3><span data-ico="quiz"></span>แบบทดสอบ</h3><span class="sub" id="qzPos"></span><button class="x" data-act="quiz-close" aria-label="ปิด"><span data-ico="x"></span></button></div>
+  <div class="pop-b" id="qzBody"></div>
+  <div class="pop-f" id="qzFoot"></div>
+ </div>
+</div>
+
+<aside class="drawer" id="glossDrawer" aria-label="อภิธานศัพท์แบบด่วน">
+ <div class="dr-h"><h3><span data-ico="book"></span>อภิธานศัพท์</h3><span class="g-count" id="glossCount"></span><button class="x" data-act="gloss-close" aria-label="ปิด"><span data-ico="x"></span></button></div>
+ <div class="dr-b"><div class="g-search"><span data-ico="search"></span><input id="glossInput" type="search" placeholder="ค้นหาศัพท์…" aria-label="ค้นหาศัพท์ในแผงด่วน"></div><div class="g-grid" id="glossList"></div></div>
+</aside>
+
+<button class="fab" id="toTop" data-act="top" aria-label="กลับขึ้นบนสุด"><span data-ico="up"></span></button>
+<div class="toast" id="toast"><span data-ico="check"></span><span id="toastMsg"></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#a3e635"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+
+<script>
+/* ===== 1. ข้อมูลบทเรียน: บท / สไลด์ / สรุป / ศัพท์ / บัตรคำ / ข้อสอบ ===== */
+const CHAPTERS=[
+{id:1,st:'ปณิธานวิชาชีพและวิวัฒนาการงานรังสีเทคนิค',t:'ปณิธานแห่งวิชาชีพและวิวัฒนาการงานรังสีเทคนิค',r:'Slide 1–3',h:38,d:'รากฐานคุณธรรมและจิตวิญญาณของวิชาชีพ'},
+{id:2,st:'ความหมายของจรรยาบรรณและจริยธรรม',t:'ความหมายและความสำคัญของจรรยาบรรณและจริยธรรม',r:'Slide 4–7',h:190,d:'นิยาม รากศัพท์ และเหตุผลที่วิชาชีพต้องมี'},
+{id:3,st:'บทบาทหน้าที่และจริยธรรมในการดูแลผู้ป่วย',t:'บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการดูแลผู้ป่วย',r:'Slide 8–10',h:145,d:'4 เสาหลักของงานรังสีเทคนิค'},
+{id:4,st:'จรรยาบรรณระดับสากลของ ISRRT',t:'จรรยาบรรณวิชาชีพรังสีเทคนิคระดับสากลของ ISRRT',r:'Slide 11–18',h:222,d:'หน้าที่ 5 มิติ ที่ละเอียดกว่ากฎหมายขั้นต่ำ'},
+{id:5,st:'ระเบียบกระทรวงสาธารณสุขฯ พ.ศ. 2547',t:'ระเบียบกระทรวงสาธารณสุข ว่าด้วยการรักษาจรรยาบรรณแห่งวิชาชีพของผู้ประกอบโรคศิลปะสาขารังสีเทคนิค พ.ศ. 2547',r:'Slide 19–27',h:275,d:'7 หมวด 32 ข้อ ใช้บังคับจริงในประเทศไทย'},
+{id:6,st:'การสื่อสารและการปฏิสัมพันธ์กับผู้ป่วย',t:'การสื่อสารและการปฏิสัมพันธ์ที่ดีกับผู้ป่วยในงานรังสีวิทยา',r:'Slide 28–38',h:330,d:'ศิลปะ + วิทยาศาสตร์ ของการสื่อสาร'},
+{id:7,st:'การดูแลผู้ป่วยกลุ่มเฉพาะ',t:'แนวทางการสื่อสารและการดูแลผู้ป่วยกลุ่มเฉพาะ',r:'Slide 39–57',h:82,d:'กระสับกระส่าย · มองเห็น · ได้ยิน · จิต · สูงอายุ · เด็ก · วัยรุ่น'},
+{id:8,st:'บทสรุปและภาพปิดท้ายบทเรียน',t:'บทสรุปหัวใจสำคัญของการดูแลผู้ป่วยและภาพปิดท้ายบทเรียน',r:'Slide 58–59',h:38,d:'ความเมตตาคือหัวใจที่ใช้ได้กับทุกคน'}];
+
+const SLIDES=[
+{n:1,c:1,t:'วันมหิดล — พระราชดำรัสสมเด็จพระบรมราชชนก',g:'ปณิธานวิชาชีพ',b:[
+{k:'p',v:'น้อมนำพระราชดำรัสสมเด็จพระมหิตลาธิเบศร อดุลยเดชวิกรม พระบรมราชชนก (พระบิดาแห่งการแพทย์แผนปัจจุบันของไทย) เนื่องในวันมหิดล วางรากฐานคุณธรรมและจิตวิญญาณของบุคลากรทางการแพทย์ ให้ยึดประโยชน์ของเพื่อนมนุษย์ (ผู้ป่วย) เหนือประโยชน์ส่วนตน เมื่อรักษาธรรมะและจรรยาบรรณให้บริสุทธิ์ เกียรติยศและผลตอบแทนที่ดีย่อมตามมาเอง'},
+{k:'q',v:'ประโยชน์ส่วนตนเป็นที่สอง ประโยชน์ของเพื่อนมนุษย์เป็นกิจที่หนึ่ง',by:'สมเด็จพระมหิตลาธิเบศร อดุลยเดชวิกรม พระบรมราชชนก — วันมหิดล ๒๔ กันยายน'},
+{k:'note',v:'สไลด์พิมพ์ “๓๔ กันยายน” และ “เป็นที่ลอง” คาดว่าคลาดเคลื่อนจากการแปลงตัวอักษร ต้นฉบับคือ “๒๔ กันยายน” และ “เป็นที่สอง”'}],
+key:['ยึดประโยชน์ของเพื่อนมนุษย์เป็นกิจที่หนึ่ง ประโยชน์ส่วนตนเป็นลำดับรอง','การทรงธรรมแห่งอาชีพให้บริสุทธิ์เป็นรากฐานของความไว้วางใจและเกียรติภูมิในวิชาชีพ']},
+{n:2,c:1,t:'วิวัฒนาการของห้องปฏิบัติการและงานรังสีวิทยา',g:'หน้าภาพประกอบ',b:[
+{k:'p',v:'หน้าภาพประกอบล้วน (มีอักขระ “mmm” เล็กน้อย ไม่มีข้อความบรรยาย) เชื่อมจากปณิธานวิชาชีพสู่บริบทงานรังสีวิทยา เปรียบเทียบยุคค้นพบรังสีเอกซ์กับห้องตรวจรังสีวินิจฉัยปัจจุบัน'},
+{k:'fig',v:['บนซ้ายและล่างซ้าย|ภาพขาว-ดำห้องปฏิบัติการฟิสิกส์/รังสีวิทยายุคแรก โต๊ะไม้ เครื่องมือทดลอง ขดลวดเหนี่ยวนำ หลอดสุญญากาศ','บนขวา|ผู้ปฏิบัติงานยุคแรกใช้ฉากเรืองแสง (Fluoroscopic screen: ฉากเรืองแสงดูภาพรังสี) โดยไม่มีอุปกรณ์ป้องกันรังสีและไม่มีฉากกั้น สะท้อนความเสี่ยงยุคบุกเบิก','ล่างขวา|ห้องตรวจเอกซเรย์สมัยใหม่ มีหลอดเอกซเรย์แขวนเพดาน (Overhead X-ray tube) เตียงตรวจ อุปกรณ์รับภาพ และเสื้อตะกั่ว (Lead apron) แขวนที่ผนัง']}],
+key:['แสดงวิวัฒนาการจากการทดลองในห้องแล็บยุคแรก สู่ห้องตรวจทางคลินิกที่มีมาตรฐานความปลอดภัยสูง']},
+{n:3,c:1,t:'บทบาทหน้าที่ และจริยธรรมของนักรังสีเทคนิคในการดูแลผู้ป่วย',g:'หน้าเปิดบทเรียน',b:[
+{k:'p',v:'หน้าเปิดชื่อเรื่องอย่างเป็นทางการ (สไลด์พิมพ์ “ผู้ปวย” ตกไม้เอก) เข้าสู่เนื้อหาบทบาทหน้าที่ จรรยาบรรณ และจริยธรรมในการดูแลผู้รับบริการ'},
+{k:'fig',v:['ภาพบน|ปกบทสัมภาษณ์สื่อ The Coverage คุณสละ อุบลฉาย นายกสมาคมรังสีเทคนิคแห่งประเทศไทย วาระที่ 11 (พ.ศ. 2566–2568) สื่อถึงองค์กรวิชาชีพในไทย','ภาพล่าง|การ์ตูนสถานพยาบาล บุคลากรสวมหน้ากากให้บริการที่เคาน์เตอร์ ผู้ป่วย 2 รายนั่งรอโดยเว้นระยะ (มีสัญลักษณ์ห้ามนั่งเก้าอี้ตรงกลาง) สะท้อนมาตรฐานบริการและความปลอดภัย']}],
+key:['บทเรียนครอบคลุมทั้ง “บทบาทหน้าที่” เชิงเทคนิคและการดูแล และ “จริยธรรม” ในการทำงานจริง']},
+{n:4,c:2,t:'จรรยาบรรณ — ความหมายและความสำคัญ',g:'นิยาม',b:[
+{k:'p',v:'Code of Ethics / Professional Ethics (จรรยาบรรณ) คือ ประมวลความประพฤติ ข้อบังคับ หรือมารยาทที่กลุ่มบุคคลหรือผู้ประกอบวิชาชีพแต่ละสาขาร่วมกันกำหนดขึ้น เพื่อเป็นแนวทางประพฤติตนให้เหมาะสม รักษาและส่งเสริมเกียรติคุณ ชื่อเสียง และฐานะของสมาชิกวิชาชีพ อาจจัดทำเป็นลายลักษณ์อักษรหรือไม่ก็ได้'},
+{k:'hl',v:'รากศัพท์: “จรรยา” (ความประพฤติ, กิริยาที่ควรประพฤติ) + “บรรณ” (หนังสือ) = หนังสือที่รวบรวมความประพฤติปฏิบัติ'}],
+key:['จรรยาบรรณคือประมวลความประพฤติเฉพาะกลุ่มวิชาชีพ เพื่อรักษาเกียรติคุณและมาตรฐาน','รากศัพท์: จรรยา (ความประพฤติ) + บรรณ (หนังสือ)']},
+{n:5,c:2,t:'ความสำคัญของจรรยาบรรณ และตัวอย่างวิชาชีพต่าง ๆ',g:'ความสำคัญ',b:[
+{k:'ol',h:'ทำไมทุกวิชาชีพต้องมีจรรยาบรรณ',v:['เป็นเสมือน “เข็มทิศทางจริยธรรม” กำกับให้ทำสิ่งที่ถูกต้องเสมอแม้ไม่มีใครมองเห็น','สร้างความน่าเชื่อถือและความไว้วางใจจากสังคมและผู้รับบริการ','ป้องกันไม่ให้ผู้ประกอบวิชาชีพนำความรู้ความชำนาญไปใช้ในทางที่ผิดหรือเอาเปรียบผู้อื่น']},
+{k:'ul',h:'ตัวอย่างจรรยาบรรณวิชาชีพอื่น',v:['แพทย์|รักษาความลับผู้ป่วย ไม่เลือกปฏิบัติ ดูแลด้วยความเมตตา','ครู|เมตตาต่อศิษย์ เป็นแบบอย่างที่ดี ไม่แสวงหาผลประโยชน์โดยมิชอบจากนักเรียน','สื่อสารมวลชน (นักข่าว)|การนำเสนอข่าวตามข้อ…']},
+{k:'note',v:'ข้อความท้ายบรรทัดของจรรยาบรรณนักข่าวถูกตัดขอบที่คำว่า “ตามข้อ”'}],
+key:['จรรยาบรรณเปรียบเสมือน “เข็มทิศทางจริยธรรม” ที่สร้างความไว้วางใจและป้องกันการใช้วิชาความรู้ในทางมิชอบ']},
+{n:6,c:2,t:'จริยธรรม หมายถึง',g:'นิยาม',b:[
+{k:'p',v:'Ethics (จริยธรรม) คือ หลักเกณฑ์ แนวทาง หรือข้อประพฤติปฏิบัติที่ดีงามที่สังคมหรือกลุ่มคนกำหนดขึ้น เพื่อตัดสินและควบคุมพฤติกรรมให้มนุษย์อยู่ร่วมกันอย่างเหมาะสมและสงบสุข'},
+{k:'hl',v:'รากศัพท์: “จริย” (ความประพฤติ) + “ธรรม” (หลักปฏิบัติหรือความดีงาม) = หลักแห่งความประพฤติ · คำพ้อง/ใกล้เคียง: ศีลธรรม (Morality), หลักความประพฤติ, จรรยาบรรณ'}],
+key:['จริยธรรมมีขอบเขตกว้างระดับสังคม เป็นหลักปฏิบัติที่ดีงามเพื่อการอยู่ร่วมกันอย่างสงบสุข','รากศัพท์: จริย (ความประพฤติ) + ธรรม (หลักปฏิบัติหรือความดีงาม)']},
+{n:7,c:2,t:'ตัวอย่างการใช้งาน (จริยธรรม)',g:'การประยุกต์ใช้',b:[
+{k:'ul',h:'3 บริบทสำคัญของชีวิต',v:['ชีวิตประจำวัน|พูดจาสุภาพ ไม่เบียดเบียนผู้อื่น รักษาคำมั่นสัญญา','การทำงานและวิชาชีพ|ปฏิบัติตามจรรยาบรรณวิชาชีพ ไม่ทุจริต รักษาความลับของผู้รับบริการหรือลูกค้า','สังคมและเทคโนโลยี|เคารพสิทธิส่วนบุคคล ไม่เผยแพร่ข้อมูลเท็จ และการ…']},
+{k:'note',v:'ข้อความท้ายประโยคถูกตัดขอบที่คำว่า “และการ”'}],
+key:['จริยธรรมครอบคลุมตั้งแต่ระดับบุคคลในชีวิตประจำวัน ระดับวิชาชีพ ไปจนถึงระดับสังคมและเทคโนโลยีสารสนเทศ']},
+{n:8,c:3,t:'บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการดูแลผู้ป่วย',g:'แก่นวิชาชีพ',b:[
+{k:'p',v:'Radiological Technologist (นักรังสีเทคนิค) คือผู้ใช้รังสีและเทคโนโลยีการสร้างภาพทางการแพทย์เพื่อการวินิจฉัยและรักษาโรคอย่างปลอดภัย'},
+{k:'ul',h:'หน้าที่หลัก 4 ด้าน',v:['ถ่ายภาพทางการแพทย์|ควบคุมเครื่องเอกซเรย์ทั่วไป (X-ray), CT Scan (Computed Tomography Scan: เอกซเรย์คอมพิวเตอร์) และเครื่องมือทางรังสีอื่น','จัดท่าและดูแลผู้ป่วย|อธิบายการเตรียมตัว จัดท่าให้ถูกต้องตามหลักกายวิภาค ดูแลความปลอดภัยก่อนและระหว่างตรวจ','ตรวจสอบคุณภาพภาพรังสี|ประเมินความคมชัดและความถูกต้องเบื้องต้นก่อนส่งรังสีแพทย์/แพทย์วินิจฉัย ลดการถ่ายซ้ำโดยไม่จำเป็น','ป้องกันอันตรายจากรังสี|ควบคุมปริมาณรังสี ดูแลความปลอดภัยต่อผู้ป่วย ผู้ร่วมงาน และตนเอง รวมถึงงานรังสีรักษา (Radiotherapy) และเวชศาสตร์นิว…']},
+{k:'note',v:'ท้ายข้อความถูกตัดที่ “เวชศาสตร์นิว” ซึ่งในบริบทวิชาชีพคือ เวชศาสตร์นิวเคลียร์'}],
+key:['4 เสาหลัก: สร้างภาพทางการแพทย์ · จัดท่าและดูแลผู้ป่วย · ควบคุมคุณภาพภาพ · ป้องกันอันตรายจากรังสี']},
+{n:9,c:3,t:'บทบาทและหน้าที่หลักในการดูแลผู้ป่วย',g:'หน้างานจริง 3 ขั้น',b:[
+{k:'ul',v:['การเตรียมและการสื่อสาร|อธิบายขั้นตอนการตรวจ/รักษา แนะนำการเตรียมตัวและปฏิบัติตัว ตรวจสอบความพร้อมและความยินยอม (Consent) ก่อนเริ่มหัตถการ','การจัดท่าและควบคุมเครื่องมือ|จัดท่าและใช้อุปกรณ์ยึดตำแหน่งให้แม่นยำ ควบคุมเอกซเรย์, CT, MRI (Magnetic Resonance Imaging: คลื่นแม่เหล็กไฟฟ้า), อัลตราซาวด์ (Ultrasound), เครื่องฉายรังสี หรือเวชศาสตร์นิวเคลียร์ ตามแผนตรวจรักษา','ความปลอดภัยและป้องกันรังสี|ปรับค่าเทคนิคและจำกัดขอบเขตลำแสง (Collimation) เท่าที่จำเป็น จัดหาอุปกรณ์ป้องกันรังสี และเฝ้าระวังอาการผิดปกติตลอดการรับบริการ']},
+{k:'note',v:'มีข้อความพิมพ์ซ้ำซ้อน เช่น “ให้การดูแลความปลอดภัยและการป้องกันรั” และมีอักขระผิดปกติส่วนล่างของสไลด์'}],
+key:['ก่อนตรวจต้องสื่อสารและตรวจสอบความยินยอมเสมอ ระหว่างตรวจจัดท่าแม่นยำ จำกัดลำแสงเท่าที่จำเป็น และเฝ้าระวังอาการผู้ป่วยตลอดเวลา']},
+{n:10,c:3,t:'จริยธรรมและจรรยาบรรณในการดูแลผู้ป่วย',g:'หลักจริยธรรม 4 ประการ',b:[
+{k:'ul',v:['เคารพศักดิ์ศรีและความเสมอภาค|สุภาพ อ่อนโยน เห็นอกเห็นใจ ดูแลเท่าเทียมไม่เลือกปฏิบัติตามเชื้อชาติ ศาสนา หรือฐานะ','รักษาความลับและสิทธิผู้ป่วย|เก็บข้อมูลสุขภาพและความลับเคร่งครัด เคารพสิทธิ ไม่เปิดเผยโดยไม่ได้รับอนุญาต','ซื่อสัตย์และรับผิดชอบ|ทำงานตามมาตรฐาน ตรงไปตรงมา ไม่ออกใบรับรองเท็จ ไม่แสวงหาประโยชน์ส่วนตน ไม่ปฏิเสธการช่วยผู้ป่วยในภาวะอันตราย','พัฒนาตนเองและทำงานร่วมกัน|พัฒนาความรู้ทักษะต่อเนื่อง ให้เกียรติและประสานง…']},
+{k:'note',v:'ท้ายบรรทัดถูกตัดที่ “ประสานง” บริบทคือประสานงานกับทีมสหวิชาชีพ'}],
+key:['จริยธรรม 4 ด้าน: ศักดิ์ศรีและความเสมอภาค · ความลับและสิทธิผู้ป่วย · ความซื่อสัตย์และความรับผิดชอบ · การพัฒนาตนเองและทำงานร่วมกัน']},
+{n:11,c:4,t:'บทบาทและหน้าที่จริยธรรมรังสีเทคนิคในการให้บริการของ ISRRT',g:'มาตรฐานสากล',b:[
+{k:'p',v:'ISRRT (International Society of Radiographers and Radiological Technologists: สมาคมนักรังสีเทคนิคระหว่างประเทศ) จรรยาบรรณพัฒนาโดยสมาชิกและรับรองโดยคณะกรรมการบริหาร เพื่อกำหนดพฤติกรรมทางจริยธรรมและความรับผิดชอบที่คาดหวังจากนักรังสีเทคนิคทุกคน'},
+{k:'ol',h:'หน้าที่รับผิดชอบของสมาชิก 2 ประการ',v:['ทำความเข้าใจ นำไปใช้ และส่งเสริมคุณค่าและพฤติกรรมตามจรรยาบรรณ','ตระหนักและปฏิบัติตามกฎหมาย ข้อบังคับ มาตรฐาน และหลักเกณฑ์ที่ควบคุมการปฏิบัติงานด้านรังสีวิทยาในเขตอำนาจของตนเสมอ']},
+{k:'p',v:'จริยธรรมเป็นกระบวนการ กฎ หรือหลักการที่เมื่อเรียนรู้แล้วนำไปประยุกต์ตัดสินปัญหาทางจริยธรรมใด ๆ ก็ได้ สร้างวัฒนธรรมซื่อสัตย์สุจริต บรรยากาศเชิงบวก ขวัญกำลังใจ และความภักดีทั้งภายในและภายนอ…'},
+{k:'note',v:'ข้อความท้ายสุดถูกตัดที่คำว่า “ภายนอ”'}],
+key:['จรรยาบรรณ ISRRT เป็นมาตรฐานกลางระดับสากล แต่สมาชิกยังต้องปฏิบัติตามกฎหมายและข้อบังคับในประเทศตนควบคู่กัน']},
+{n:12,c:4,t:'แนวคิดพื้นฐานของจรรยาบรรณวิชาชีพ ISRRT (ต่อ)',g:'กฎหมาย vs จริยธรรม',b:[
+{k:'p',v:'จรรยาบรรณเป็นกรอบให้นักรังสีเทคนิคประเมินพฤติกรรมวิชาชีพตนต่อ 4 กลุ่ม คือ ผู้ป่วย ผู้บริโภคด้านสุขภาพ นายจ้าง และผู้เชี่ยวชาญด้านสุขภาพอื่น เพื่อรักษามาตรฐานจริยธรรมระดับสูงและปกป้องความปลอดภัยและความสะดวกสบายของผู้ป่วย'},
+{k:'hl',v:'กฎหมายไม่ได้กำหนดหน้าที่ละเอียดชัดเจนในทุกระดับเท่าที่จริยธรรมวิชาชีพกำหนด นอกเหนือจากสิทธิและสิทธิพิเศษในฐานะผู้ประกอบวิชาชีพ จึงยังมีภาระผูกพันทางจริยธรรมต่อผู้ป่วยและสังคมในรูปของ “หน้าที่” (Duty)'},
+{k:'note',v:'ท้ายบรรทัดถูกตัดที่ “ภาร” และมีคำสะกดคลาดเคลื่อน เช่น “ผู้ปาย”, “ฆ้องตน”'}],
+key:['จริยธรรมวิชาชีพมีมาตรฐานและรายละเอียดของ “หน้าที่” สูงและลึกซึ้งกว่าข้อกำหนดขั้นต่ำของกฎหมาย']},
+{n:13,c:4,t:'หน้าที่ต่อผู้ป่วย (ISRRT)',g:'Duties to the Patient',b:[
+{k:'ul',v:['ยึดผลประโยชน์สูงสุดของผู้ป่วยเป็นอันดับแรก','ทำเฉพาะขั้นตอน/หัตถการที่ตนเชี่ยวชาญเท่านั้น','สนับสนุนการดูแลรักษาที่เหมาะสมที่สุดสำหรับผู้ป่วย','ไม่นำอำนาจหน้าที่ผู้เชี่ยวชาญไปใช้ในทางที่ผิด','ไม่ให้อคติส่วนตัวกระทบความสัมพันธ์ทางวิชาชีพ','ยึดหลักป้องกันรังสี 3 ประการ: Justification (ความคุ้มค่า), Optimization (หาค่าเหมาะสมที่สุด), ALARA','เคารพและรักษาความเป็นส่วนตัวและความลับของผู้ป…']},
+{k:'note',v:'ถูกตัดที่ “ของผู้ป” และสไลด์พิมพ์ ALARA เพี้ยนเป็น “Always Are You Again” — คำเต็มที่ถูกต้องคือ As Low As Reasonably Achievable (ปริมาณรังสีต่ำที่สุดเท่าที่ทำได้อย่างสมเหตุสมผล)'}],
+key:['ยึดหลัก Radiation Protection 3 ข้อ (Justification, Optimization, ALARA) และทำเฉพาะหัตถการที่ตนเองเชี่ยวชาญ']},
+{n:14,c:4,t:'หน้าที่ต่อผู้ป่วย (ISRRT) (ต่อ)',g:'สิทธิการตัดสินใจ',b:[
+{k:'ul',v:['สนับสนุนให้ผู้ป่วย ครอบครัว ผู้ดูแล มีทางเลือกอย่างอิสระและรอบรู้ รวมถึงเคารพการปฏิเสธหรือถอนตัวจากการตรวจวินิจฉัยด้วยภาพและการรักษา','ยึดหลัก Informed Consent (ความยินยอมโดยแจ้งให้ทราบครบถ้วน) ตลอดกระบวนการ','ปฏิบัติต่อทุกคนด้วยความเคารพและศักดิ์ศรี ไม่เลือกปฏิบัติจากเชื้อชาติ ชาติพันธุ์ สีผิว เพศ รสนิยมทางเพศ ศาสนา การเมือง อายุ ประเภทโรค หรือความสามารถทางจิต/ร่างกาย','ให้ความรู้ด้วยข้อมูลที่เข้าใจง่ายเพื่อประกอบการตัดสินใจอย่างรอบด้าน','ตอบคำถามครบถ้วนตรงไปตรงมาในขอบเขตความรู้ อำนาจ และความรับผิดชอบ หากเกินขอบเขตให้หาข้อมูลเพิ่มหรือส่งต่อผู้ให้บริการที่เหมาะสมที่สุด']},
+{k:'note',v:'บรรทัดล่างสุดเลือน/คลาดเคลื่อนเป็น “ผู้ให้บริกาธค้าบ ณภาพที่เหมาะซบที่ชด”'}],
+key:['ผู้ป่วยมีสิทธิได้รับข้อมูลครบถ้วน (Informed Consent) และสิทธิปฏิเสธหรือถอนตัวจากการตรวจ','คำถามที่เกินขอบเขตต้องส่งต่อผู้เชี่ยวชาญที่เหมาะสม ไม่คาดเดาคำตอบเอง']},
+{n:15,c:4,t:'หน้าที่ต่อผู้ป่วย (ISRRT) (ต่อ)',g:'หน้าที่เชิงรุก',b:[
+{k:'ul',h:'หน้าที่ต่อผู้ป่วยส่วนสุดท้าย 4 ประการ',v:['เคารพสิทธิของผู้ป่วยทุกประการ','ร่วมมือและปรึกษาหารือกับผู้ป่วย ผู้มีอำนาจตัดสินใจ และบุคลากรทางการแพทย์อื่น เพื่อประโยชน์สูงสุดของผู้ป่วย','รักษาความรู้มาตรฐานความปลอดภัยทางรังสีวิทยาให้ทันสมัย และตรวจทุกขั้นตอนให้สอดคล้องมาตรฐาน','เข้าแทรกแซง (Intervene) เมื่อพบการล่วงละเมิด หรือการปฏิบัติที่ไม่ปลอดภัย ไร้ความสามารถ หรือผิดจรรยาบรรณ เพื่อปกป้องผู้ป่วย']}],
+key:['นักรังสีเทคนิคมีหน้าที่เชิงรุกต้อง “เข้าแทรกแซง” เมื่อพบการปฏิบัติที่ไม่ปลอดภัยหรือผิดจรรยาบรรณต่อผู้ป่วย']},
+{n:16,c:4,t:'หน้าที่ต่อบุคลากรทางการแพทย์ สังคม และสิ่งแวดล้อม (ISRRT)',g:'อีก 3 มิติ',b:[
+{k:'sub',v:'หน้าที่ของบุคลากรทางการแพทย์ (ต่อทีมสุขภาพ)'},
+{k:'ul',v:['ให้เกียรติผู้ประกอบวิชาชีพด้านสุขภาพท่านอื่น','งดแสดงความคิดเห็นที่ไม่มีหลักฐานเกี่ยวกับเพื่อนร่วมงานและสถาบันต่อหน้าผู้ป่วยหรือบุคคลอื่น']},
+{k:'sub',v:'หน้าที่ต่อสังคม'},
+{k:'ul',v:['เคารพสิทธิมนุษยชนทุกประการ','จัดการกับรังสีอย่างรับผิดชอบโดยยึดหลัก ALARA','ปฏิบัติต่อทุกคนด้วยความเคารพ ศักดิ์ศรี ปราศจากการเลือกปฏิบัติทุกมิติ (เชื้อชาติ วัฒนธรรม ชาติกำเนิด สังคม สีผิว เพศ สถานภาพสมรส รสนิยมทางเพศ ศาสนา การเมือง ภาษา อายุ โรค ความสามารถทางจิต/ร่างกาย)']},
+{k:'sub',v:'หน้าที่ต่อสิ่งแวดล้อม'},
+{k:'ul',v:['ลดการสัมผัสรังสีโดยไม่จำเป็น','กำจัดขยะทางการแพทย์อย่างถูกต้อง','สร้างสภาพแวดล้อมปลอดภัยและลดความเสี่ยง เช่น การสัมผัสรังสี สนามแม่เหล็กแรงสูงในห้อง MRI และการติดเชื้อ']},
+{k:'note',v:'คำว่า “รังสี” ขาดเป็น “รัง” และ ALARA พิมพ์เพี้ยนเป็น “Always Are You Common Reinforcement, Al-Australian…” คำถูกคือ As Low As Reasonably Achievable'}],
+key:['ไม่วิจารณ์เพื่อนร่วมงานหรือสถาบันโดยไม่มีหลักฐานต่อหน้าผู้ป่วย','หน้าที่ต่อสิ่งแวดล้อมครอบคลุมรังสี ขยะทางการแพทย์ สนามแม่เหล็กแรงสูง และการควบคุมการติดเชื้อ']},
+{n:17,c:4,t:'หน้าที่ต่อตนเอง (ISRRT)',g:'พัฒนาตนเอง',b:[
+{k:'ul',v:['ปฏิบัติงานอย่างมืออาชีพ รักษามาตรฐานความเป็นมืออาชีพ','ยกระดับมาตรฐานด้วย CPD (Continuing Professional Development: การพัฒนาวิชาชีพต่อเนื่อง) ผ่านการศึกษาและฝึกอบรมที่เหมาะสม','ส่งเสริมการเรียนรู้ตลอดชีวิต (Lifelong learning) เพื่อรักษาสมรรถนะระดับสูงสม่ำเสมอ','ติดตามความก้าวหน้าและแนวโน้มวิชาชีพ ตัดสินใจบนหลักฐานเชิงประจักษ์ Evidence-Based Practice แล้วประยุกต์ใช้ทั้งคลินิกและวิจัย','มุ่งมั่นบรรลุประสิทธิภาพการทำงานระดับสูงเสมอ','รักษาและส่งเสริมสุขภาพตนเอง ห้ามปฏิบัติหน้าที่ขณะอยู่ภายใต้ฤทธิ์สารเสพติด หรือเจ็บป่วยที่กระทบต่อคุณภา…']},
+{k:'note',v:'ถูกตัดที่ “ต่อคุณภา” บริบทคือคุณภาพการดูแลผู้ป่วย'}],
+key:['CPD และการใช้หลักฐานเชิงประจักษ์ (Evidence-based) เป็นหน้าที่ต่อตนเองที่สำคัญ','ห้ามปฏิบัติงานหากอยู่ภายใต้ฤทธิ์สารเสพติดหรือมีสภาวะสุขภาพที่กระทบความปลอดภัยของงาน']},
+{n:18,c:4,t:'หน้าที่ต่อตนเอง (ISRRT) (ต่อ)',g:'รับผิดชอบ · กฎหมาย · วิจัย',b:[
+{k:'ul',v:['รับผิดชอบต่อการกระทำ การตัดสินใจ และความผิดพลาดในหน้าที่การงานของตน','ตรวจสอบให้คำพูดและคำกล่าวทั้งหมดเป็นความจริง ชัดเจน กระชับ','ตรวจสอบให้กิจกรรมวิชาชีพเหมาะสมและไม่ก่อ Conflict of Interest (ผลประโยชน์ทับซ้อน)','ดำเนินกิจกรรมวิชาชีพในลักษณะที่รักษาความไว้วางใจของสาธารณชน','ใช้กลไกทางวิชาชีพ สถาบัน หรือกฎระเบียบเข้าแทรกแซงเมื่อพบการล่วงละเมิด/ปฏิบัติไม่ปลอดภัย พร้อมสนับสนุนเพื่อนร่วมงานที่แจ้งหน่วยงานที่เกี่ยวข้อง','ส่งเสริมวัฒนธรรมการวิจัยรังสีวิทยาเพื่อพัฒนาแนวทางอิงหลักฐาน โดยวิจัยที่เกี่ยวข้องกับผู้ป่วยหรือเวชระเบียนต้องรักษาความลับและมีความยินยอมโดยสมัครใจชัดเจน','ปฏิบัติตามกฎหมายการต่ออายุทะเบียนหรือใบอนุญาตประกอบวิชาชีพ']}],
+key:['รับผิดชอบแม้ความผิดพลาดของตน หลีกเลี่ยงผลประโยชน์ทับซ้อน สนับสนุนผู้แจ้งเบาะแส และต่ออายุใบอนุญาตตามกฎหมายเคร่งครัด']},
+{n:19,c:5,t:'ระเบียบกระทรวงสาธารณสุขฯ พ.ศ. 2547 — ที่มาและชื่อระเบียบ',g:'กฎหมายไทย',b:[
+{k:'p',v:'จากกรอบสากลสู่กฎหมายที่ใช้บังคับจริงในไทย ระเบียบนี้ตราขึ้นโดยอาศัยอำนาจตาม พระราชบัญญัติการประกอบโรคศิลปะ พ.ศ. 2542 (มีบทบัญญัติจำกัดสิทธิเสรีภาพตามรัฐธรรมนูญ มาตรา 29, 35, 36, 39, 48 และ 50) รัฐมนตรีว่าการกระทรวงสาธารณสุขออกตามคำแนะนำของคณะกรรมการการประกอบโรคศิลปะ'},
+{k:'ul',v:['ข้อ 1|ชื่อ “ระเบียบกระทรวงสาธารณสุขว่าด้วยการรักษาจรรยาบรรณแห่งวิชาชีพของผู้ประกอบโรคศิลปะสาขารังสีเทคนิค พ.ศ. 2547”','ข้อ 2|ให้ใช้บังคับตั้งแต่วันถัดจากวันประกา…']},
+{k:'note',v:'เลขข้อ 2 พิมพ์เพี้ยนเป็น “ข้อเ” และท้ายข้อความถูกตัดที่ “ประกา” ซึ่งตามรูปแบบกฎหมายคือวันประกาศในราชกิจจานุเบกษา'}],
+key:['กฎหมายแม่บท: พ.ร.บ. การประกอบโรคศิลปะ พ.ศ. 2542 · ระเบียบจรรยาบรรณเฉพาะสาขา: พ.ศ. 2547']},
+{n:20,c:5,t:'หมวด 1 หลักทั่วไป และ หมวด 2 การโฆษณาการประกอบโรคศิลปะ',g:'หมวด 1–2',b:[
+{k:'sub',v:'หมวด 1 หลักทั่วไป'},
+{k:'ul',v:['ข้อ 3|ดำรงตนให้สมควรในสังคมโดยธรรม เคารพและปฏิบัติตามบทกฎหมายของประเทศ','ข้อ 4|ไม่ประพฤติหรือกระทำการใดอันเป็นเหตุให้เสื่อมเสียเกียรติศักดิ์แห่งวิชาชีพ','ข้อ 5|ประกอบวิชาชีพด้วยเจตนาดี ไม่คำนึงถึงฐานะ เชื้อชาติ สัญชาติ ศาสนา สังคม หรือลัทธิการเมือง']},
+{k:'sub',v:'หมวด 2 การโฆษณาการประกอบโรคศิลปะ'},
+{k:'ul',v:['ข้อ 6|การโฆษณาการประกอบโรคศิลปะและความรู้ความชำนาญ อาจกระทำได้ในกรณีต่อไปนี้…']},
+{k:'note',v:'เลขข้อ 6 เลือนหาย และข้อย่อย 6.1–6.2 ไม่ปรากฏบนสไลด์ สไลด์ถัดไปเริ่มที่ 6.3'}],
+key:['หมวด 1 เน้น 3 หลัก: ดำรงตนตามกฎหมาย · ไม่ทำให้วิชาชีพเสื่อมเสีย · ปฏิบัติงานด้วยเจตนาดีไม่เลือกปฏิบัติ']},
+{n:21,c:5,t:'หมวด 2 การโฆษณาการประกอบโรคศิลปะ (ต่อ)',g:'ข้อ 6.3–7.2',b:[
+{k:'ul',v:['ข้อ 6.3|การแสดงผลงานหรือความก้าวหน้าทางวิชาการเพื่อการศึกษาของมวลชน','ข้อ 6.4|การประกาศเกียรติคุณเป็นทางการโดยสถาบันวิชาการ สมาคม หรือมูลนิธิ ทั้งนี้ต้องไม่เป็นการแสวงหาประโยชน์ต่อการประกอบโรคศิลปะหรือสถานที่ทำการส่วนตน/ส่วนบุคคล','ข้อ 7|อาจติดป้ายหรืออักษรที่สำนักงานและที่อยู่ของตน และแจ้งความได้เฉพาะข้อความที่กำหนด','ข้อ 7.1|ชื่อ นามสกุล และอาจมีคำประกอบชื่อได้','ข้อ 7.2|ชื่อปริญญา วุฒิบัตร หนังสืออนุมัติ หรือหนังสือแสดงคุณวุฒิอย่างอื่น (เต็มหรือย่อ) ตามที่ปรากฏในทะเบียนผู้ประกอบโรคศิลปะซึ่งได้มาโดยถูกต้องตามเกณฑ์ของ…']},
+{k:'note',v:'ข้อความท้ายข้อ 7.2 ถูกตัดขอบ'}],
+key:['การโฆษณาผลงานวิชาการหรือประกาศเกียรติคุณต้องทำเพื่อประโยชน์สาธารณะ/การศึกษา ห้ามแสวงหาประโยชน์ส่วนตน']},
+{n:22,c:5,t:'หมวด 2 การโฆษณาการประกอบโรคศิลปะ (ต่อ)',g:'ข้อ 7.3–8',b:[
+{k:'ul',h:'ข้อความที่อนุญาตให้แสดงในป้าย/การแจ้งความ (ต่อ)',v:['ข้อ 7.3|ที่อยู่ ที่ตั้งสำนักงาน หมายเลขโทรศัพท์ โทรสาร อีเมล หรือสื่ออื่น','ข้อ 7.4|ประเภทใบอนุญาตและสาขาแห่งการประกอบโรคศิลปะของตน','ข้อ 7.5|ความรู้ความสามารถเฉพาะทางที่คณะกรรมการวิชาชีพสาขารังสีเทคนิคอนุมัติแล้ว','ข้อ 7.6|เวลาทำงาน','ข้อ 7.7|สถานพยาบาลในกรณีที่แจ้งความ']},
+{k:'hl',v:'ข้อ 8: ผู้ที่เผยแพร่ข้อมูลวิชาการหรือตอบปัญหาวิชาชีพทางสื่อมวลชน หากแสดงตนเป็นผู้ประกอบโรคศิลปะ ต้องไม่แจ้งสถานที่ทำการส่วนตัวในทำนองโฆษณาเพื่อหวังผลตอบแทน และต้องไม่แจ้งความตามข้อ 7 ในที่เดียวกันหรือขณะเดียวกัน'},
+{k:'note',v:'เลขข้อ 8 เลือนหายบนสไลด์ และข้อ 9 ไม่ปรากฏในสไลด์'}],
+key:['การให้ความรู้ทางวิชาการผ่านสื่อมวลชน ห้ามแฝงโฆษณาสถานที่ทำงานหรือคลินิกส่วนตัวไปพร้อมกัน']},
+{n:23,c:5,t:'หมวด 3 การประกอบโรคศิลปะสาขารังสีเทคนิค',g:'ข้อ 10–14',b:[
+{k:'ul',v:['ข้อ 10|รักษามาตรฐานการประกอบวิชาชีพรังสีเทคนิคตามที่คณะกรรมการวิชาชีพสาขารังสีเทคนิคกำหนด','ข้อ 11|ไม่เรียกร้องสินจ้างรางวัลพิเศษนอกเหนือจากค่าบริการที่ประกาศไว้','ข้อ 12|ไม่จูงใจหรือชักชวนผู้ป่วยให้มารับบริการเพื่อประโยชน์ของตน','ข้อ 13|ปฏิบัติต่อผู้ป่วยโดยสุภาพ มีน้ำใจ มีมนุษยสัมพันธ์ที่ดี','ข้อ 14|ไม่หลอกลวงผู้ป่วยให้หลงเข้าใจผิดในการประกอบวิชาชีพเพื่อประโยชน์ของตน']},
+{k:'note',v:'ข้อ 15 ไม่ปรากฏในสไลด์'}],
+key:['ข้อห้ามหมวด 3 ตอนต้น: ห้ามเรียกสินจ้างพิเศษ · ห้ามชักชวนผู้ป่วยเพื่อประโยชน์ตน · ห้ามหลอกลวงผู้ป่วย']},
+{n:24,c:5,t:'หมวด 3 การประกอบโรคศิลปะสาขารังสีเทคนิค (ต่อ)',g:'ข้อ 16–20 · ออกสอบบ่อย',b:[
+{k:'ul',v:['ข้อ 16|มีหน้าที่อธิบายผู้ป่วยให้เข้าใจสาระสำคัญของการตรวจและบริการ เพื่อใช้ประกอบการตัดสินใจวินิจฉัย ติดตาม บำบัดรักษา และประเมินภาวะสุขภาพ','ข้อ 17|ไม่ออกใบรับรองอันเป็นเท็จโดยเจตนา หรือให้ความเห็นไม่สุจริตในเรื่องที่เกี่ยวกับวิชาชีพตน','ข้อ 18|ไม่เปิดเผยความลับผู้ป่วยที่ทราบจากการประกอบวิชาชีพ เว้นแต่ด้วยความยินยอมของผู้ป่วย หรือเมื่อต้องปฏิบัติตามกฎหมายหรือตามหน้าที่','ข้อ 19|ไม่ปฏิเสธการช่วยเหลือผู้ที่อยู่ในระยะอันตรายจากการเจ็บป่วย เมื่อได้รับคำขอร้องและตนอยู่ในฐานะที่จะช่วยได้','ข้อ 20|ไม่ใช้หรือสนับสนุนผู้อื่นให้ประกอบวิชาชีพรังสีเทคนิคโดยผิด…']},
+{k:'note',v:'ท้ายข้อ 20 ถูกตัดที่ “โดยผิด” บริบทคือโดยผิดกฎหมาย และข้อ 21 ไม่ปรากฏในสไลด์'}],
+key:['ข้อยกเว้นเปิดเผยความลับตามข้อ 18 มี 3 กรณี: ผู้ป่วยยินยอม · ปฏิบัติตามกฎหมาย · ปฏิบัติตามหน้าที่','ห้ามปฏิเสธช่วยเหลือผู้ป่วยในระยะอันตรายหากตนช่วยได้ (ข้อ 19)']},
+{n:25,c:5,t:'หมวด 4 การปฏิบัติต่อผู้ร่วมวิชาชีพ',g:'ข้อ 22–25',b:[
+{k:'ul',v:['ข้อ 22|พึงยกย่องให้เกียรติและเคารพในศักดิ์ศรีซึ่งกันและกัน','ข้อ 23|ไม่ดูหมิ่น ทับถม ให้ร้าย หรือกลั่นแกล้งกัน','ข้อ 24|พึงร่วมมือ สนับสนุน และส่งเสริมต่อองค์กรทางวิชาชีพ','ข้อ 25|ไม่ชักจูงผู้ป่วยของผู้ประกอบโรคศิลปะสาขารังสีเทคนิคอื่นมาเป็นของตน']},
+{k:'note',v:'ข้อ 26 ไม่ปรากฏในสไลด์'}],
+key:['ความสามัคคีในวิชาชีพ: ให้เกียรติ ไม่ทับถมให้ร้าย สนับสนุนองค์กรวิชาชีพ และไม่แย่งผู้ป่วยของเพื่อนร่วมวิชาชีพ']},
+{n:26,c:5,t:'หมวด 5 การปฏิบัติต่อผู้ร่วมงาน และ หมวด 6 การทดลองในมนุษย์',g:'ข้อ 27–31',b:[
+{k:'sub',v:'หมวด 5 การปฏิบัติต่อผู้ร่วมงาน'},
+{k:'ul',v:['ข้อ 27|พึงยกย่องให้เกียรติและเคารพในศักดิ์ศรีของผู้ร่วมงาน','ข้อ 28|ไม่ดูหมิ่น ทับถม ให้ร้าย หรือกลั่นแกล้งผู้ร่วมงาน','ข้อ 29|พึงส่งเสริมและสนับสนุนการประกอบวิชาชีพของผู้ร่วมงาน']},
+{k:'sub',v:'หมวด 6 การทดลองในมนุษย์'},
+{k:'ul',v:['ข้อ 30|ผู้ทำการทดลองในมนุษย์ต้องได้รับความยินยอมจากผู้ถูกทดลองเป็นลายลักษณ์อักษร (Written Informed Consent) และได้รับความเห็นชอบจากคณะกรรมการว่าด้วยจริยธรรมการทำวิจัยในมนุษย์ (IRB/EC)','ข้อ 31|ผู้ทำการทดลองโดยใช้สิ่งตัว…']},
+{k:'note',v:'ข้อ 31 ถูกตัดขอบที่ “ใช้สิ่งตัว” ไม่สามารถอ่านรายละเอียดต่อได้'}],
+key:['วิจัย/ทดลองในมนุษย์ต้องมีครบ 2 เงื่อนไข: ความยินยอมเป็นลายลักษณ์อักษร และผ่านความเห็นชอบจากคณะกรรมการจริยธรรมการวิจัยในมนุษย์']},
+{n:27,c:5,t:'หมวด 7 การปฏิบัติตนเกี่ยวกับสถานพยาบาล',g:'ข้อ 32',b:[
+{k:'ul',v:['ข้อ 32|ผู้ประกอบโรคศิลปะสาขารังสีเทคนิคต้องปฏิบัติตนเกี่ยวกับสถานพยาบาลตามกฎหมายว่าด้วยสถานพยาบาล']}],
+key:['ต้องปฏิบัติตนให้สอดคล้องกับกฎหมายว่าด้วยสถานพยาบาลด้วย นอกเหนือจากกฎหมายวิชาชีพโดยตรง']},
+{n:28,c:6,t:'การสื่อสารและการปฏิสัมพันธ์ที่ดีช่วยลดความวิตกกังวลของผู้ป่วย',g:'หน้าคั่นหัวข้อ',b:[
+{k:'p',v:'หน้าคั่นเข้าสู่พาร์ทที่ 2 ว่าด้วยทักษะการสื่อสารและการปฏิสัมพันธ์กับผู้ป่วย (Patient Communication and Interaction) ไม่มีเนื้อหารายละเอียดเพิ่มเติม'}],
+key:['จุดเปลี่ยนเข้าสู่เรื่องการสื่อสารในงานรังสีเทคนิค โดยเป้าหมายหลักคือลดความวิตกกังวลของผู้ป่วย']},
+{n:29,c:6,t:'การสื่อสารด้วยวาจาและการให้ข้อมูล',g:'ข้อ 1 · Verbal',b:[
+{k:'p',v:'การสื่อสารดีมี 3 ประโยชน์: ลดความวิตกกังวล · ป้องกันความผิดพลาดในการตรวจ · ได้ภาพรังสีคุณภาพถูกต้องตั้งแต่ครั้งแรก (ลดถ่ายซ้ำและรับรังสีเกินจำเป็น) แนวทางข้อ 1 คือ Verbal Communication (การสื่อสารด้วยวาจาและการให้ข้อมูล)'},
+{k:'ul',v:['ใช้ภาษาเข้าใจง่าย|เลี่ยงศัพท์แพทย์ (Medical jargon) หรือคำย่อซับซ้อน อธิบายสั้นชัดว่ากำลังทำอะไรและผู้ป่วยต้องปฏิบัติตัวอย่างไร','ยืนยันความเข้าใจ|ให้ผู้ป่วยทวนคำแนะนำสำคัญ เช่น กลั้นหายใจหรืออยู่นิ่ง ๆ (เทคนิค Teach-back) และเปิดโอกาสให้ซักถาม','ซักประวัติรอบคอบ|ถามข้อมูลสำคัญก่อนตรวจเสมอ เช่น แพ้สารทึบรังสี (Contrast media allergy) ความเจ็บปวด และข้อจำกัดในการเคลื่อนไห…']},
+{k:'note',v:'ท้ายบรรทัดถูกตัดที่ “เคลื่อนไห” คือการเคลื่อนไหว'}],
+key:['การสื่อสารดีช่วยให้ได้ภาพคุณภาพถูกต้องในครั้งแรก ลดการได้รับรังสีซ้ำซ้อน','การซักประวัติก่อนตรวจและให้ผู้ป่วยทวนคำแนะนำ ช่วยป้องกันความผิดพลาดทางคลินิก']},
+{n:30,c:6,t:'2. การสื่อสารที่ไม่ใช้คำพูดและน้ำเสียง',g:'ข้อ 2 · Nonverbal',b:[
+{k:'ul',h:'Nonverbal Communication (การสื่อสารที่ไม่ใช้คำพูด) และน้ำเสียง',v:['น้ำเสียงและจังหวะ|นุ่มนวล ชัดเจน ไม่เร่งรีบ โดยเฉพาะเมื่อผู้ป่วยอยู่ลำพังในห้องตรวจหรือสื่อสารผ่านอินเตอร์คอม (Intercom) ซึ่งมองไม่เห็นสีหน้าเจ้าหน้าที่','ภาษากายและความเป็นมืออาชีพ|สบตาด้วยความใส่ใจ ยิ้ม/สีหน้าเป็นมิตร แต่งกายสะอาดเรียบร้อย แสดงท่าทีพร้อมช่วยเหลือ','การสัมผัสอย่างเหมาะสม|แจ้งและขออนุญาตก่อนสัมผัสตัวทุกครั้ง เช่น ขณะจัด…']},
+{k:'note',v:'ท้ายบรรทัดถูกตัดที่ “ขณะจัด” บริบทคือขณะจัดท่าตรวจ'}],
+key:['พูดผ่านอินเตอร์คอมต้องนุ่มนวล ชัดเจน ไม่เร่งรีบ เพราะเป็นช่องทางเดียวที่เชื่อมความรู้สึกกับผู้ป่วยในห้องตรวจ']},
+{n:31,c:6,t:'3. การสร้างความไว้วางใจและการรับฟัง และ 4. การปรับรูปแบบตามกลุ่มผู้ป่วย',g:'ข้อ 3–4',b:[
+{k:'sub',v:'3. การสร้างความไว้วางใจและการรับฟัง'},
+{k:'ul',v:['ฟังอย่างตั้งใจ (Active Listening)|รับฟังความกังวล ความเจ็บปวด หรือข้อจำกัด โดยไม่ขัดจังหวะและไม่ตัดสิน','แสดงความเข้าใจอารมณ์|รับรู้และตอบสนองต่อความกลัว เช่น กลัวที่แคบ (Claustrophobia) ในเครื่อง MRI หรือความกังวลเรื่องรัง…']},
+{k:'sub',v:'4. การปรับรูปแบบให้เหมาะกับผู้ป่วยแต่ละกลุ่ม'},
+{k:'ul',v:['เด็ก|ใช้คำเปรียบเทียบเข้าใจง่าย ให้เวลา และประสานผู้ปกครองช่วยจับหรือปลอบอย่างปลอดภัย','ผู้สูงอายุ/ผู้มีข้อจำกัดทางร่างกาย|พูดช้าลง ชัดเจนขึ้น ตรวจสอบการได้ยินและการมองเห็น เคลื่อนย้ายและจัดท่านุ่มนวล','ผู้ป่วยวิตกกังวลสูง|อธิบายเสียงเครื่องมือ ลำดับขั้นตอน และย้ำว่ากดปุ่มเรียกเจ้าหน้าที่ (Call button) ได้ทันทีเมื่อไม่สบายตัว']},
+{k:'note',v:'ถูกตัดที่ “เรื่องรัง” (เรื่องรังสี) และคำว่า “เด็ก:” ด้านหน้าถูกตัดออก'}],
+key:['รับฟังโดยไม่ขัดจังหวะ และบอกล่วงหน้าถึงเสียงเครื่องมือ/ปุ่มเรียกเจ้าหน้าที่ ช่วยลดความกลัวในผู้ป่วยวิตกกังวลสูง']},
+{n:32,c:6,t:'การสื่อสารและการปฏิสัมพันธ์ (ศิลปะและวิทยาศาสตร์)',g:'มุมมองเชิงลึก',b:[
+{k:'p',v:'การสื่อสารอย่างมีประสิทธิภาพเป็นองค์ประกอบสำคัญที่มักถูกมองข้ามและลดคุณค่าลง โดยนิยามว่าเป็นทั้ง “ศิลปะ” และ “วิทยาศาสตร์”'},
+{k:'ul',v:['ศิลปะ (Art)|สร้างความสัมพันธ์ที่ดี ความอบอุ่น และความไว้วางใจกับผู้ป่วย','วิทยาศาสตร์ (Science)|ใช้เครื่องมือ เทคนิค และเทคโนโลยีที่ทำให้ความสัมพันธ์นั้นเกิดขึ้นได้จริงอย่างมีประสิทธิภาพ']},
+{k:'p',v:'มนุษย์เป็นสิ่งมีชีวิตทางสังคม ต้องการความช่วยเหลือจากผู้อื่นโดยเฉพาะช่วงอ่อนแอที่สุดเมื่อเจ็บป่วย นักรังสีเทคนิคจึงมีบทบาทมอบความเห็นอกเห็นใจและความอดทน แม้ผู้ป่วยมีลักษณะทางประชากรต่างกัน แต่ทุกคนต้องการความใส่ใจและการปรับตัวให้เข้ากับความแตกต่างของ…'},
+{k:'note',v:'ท้ายประโยคถูกตัดที่คำว่า “ของ”'}],
+key:['การสื่อสาร = ศิลปะ (สร้างความสัมพันธ์) + วิทยาศาสตร์ (ใช้เครื่องมือและเทคโนโลยีสนับสนุน)']},
+{n:33,c:6,t:'ทำไมการสื่อสารจึงมีความสำคัญในงานรังสีวิทยา?',g:'ประโยชน์ 2 ระดับ',b:[
+{k:'ul',v:['ประโยชน์โดยตรง (Direct Benefit)|ผู้ป่วยผ่อนคลาย ได้รับความรู้ ขจัดความกังวลหรือความเข้าใจผิดเกี่ยวกับการฉายรังสี/กระบวนการถ่ายภาพ','ประโยชน์รอง (Secondary Benefit)|สร้างความเชื่อมั่นให้ผู้ป่วยมองว่านักรังสีเทคนิคเป็นผู้มีความรู้ความสามารถและเชี่ยวชาญด้านเทคนิคการถ่ายภาพรังสี']},
+{k:'note',v:'ข้อความซ้ายล่างเพี้ยนและถูกตัดที่ “ผู้ปายอะบองว่าคกเขีความรู้ความสามารถ เพรา” แต่กรอบสรุปด้านขวายืนยันความหมายได้'}],
+key:['การสื่อสารดีให้ผล 2 ต่อ: ผู้ป่วยผ่อนคลาย + เสริมภาพลักษณ์ความเป็นมืออาชีพของผู้ปฏิบัติงาน']},
+{n:34,c:6,t:'การรับฟัง และตอบสนองต่อผู้ป่วย',g:'Empathy ไม่ใช่ Sympathy',b:[
+{k:'p',v:'ต้องแสดงความสนใจอย่างแท้จริงเพื่อให้ผู้ป่วยรู้ว่าข้อมูลที่เขาเล่ามีความสำคัญ แสดงความเคารพ ซื่อสัตย์ และมี Empathy (ความเข้าใจเข้าถึงความรู้สึก) มากกว่า Sympathy (ความสงสาร/เห็นใจแบบผิวเผิน) สไลด์ระบุชัดว่าต้อง “เข้าใจ (ไม่ใช่เห็นใจ) สถานการณ์ของผู้ป่วย”'},
+{k:'p',v:'องค์ประกอบของการสื่อสารด้วยวาจา gồm คำพูด คำเขียน น้ำเสียง คำแสลง ศัพท์เฉพาะ และการเรียงประโยค ส่วนอารมณ์ขัน (Humor) เป็นเครื่องมือสื่อสารอย่างหนึ่งแต่ต้องใช้ด้วยความระมัดระวัง โดย…'},
+{k:'note',v:'ท้ายประโยคถูกตัดที่คำว่า “โดย”'},
+{k:'fig',v:['ภาพเจ้าหน้าที่หญิงชุดสครับน้ำเงินนั่งข้างโต๊ะ โน้มตัวเข้าหา สบตาด้วยสีหน้าใส่ใจ และจับมือผู้ป่วยสูงอายุอย่างอ่อนโยน แสดง Active Listening และการให้กำลังใจผ่านภาษากายและการสัมผัส']}],
+key:['หัวใจการตอบสนองคือ Empathy (เข้าใจสถานการณ์ผู้ป่วย) ไม่ใช่แค่ Sympathy (สงสาร)','ใช้อารมณ์ขันอย่างระมัดระวัง เพื่อไม่ให้กระทบความรู้สึกผู้ป่วยที่กำลังเครียด']},
+{n:35,c:6,t:'การสื่อสารที่ไม่ใช้คำพูด (ภาษากายและภาษาเสริม)',g:'Paralanguage vs Body Language',b:[
+{k:'p',v:'รูปแบบ Nonverbal Communication ได้แก่ ภาษากาย การสัมผัส ภาษาเสริม การแต่งกายแบบมืออาชีพ การแสดงออกทางกายภาพ การสบตา และความสะอาดส่วนบุคคล แยกองค์ประกอบสำคัญ 2 กลุ่ม'},
+{k:'ul',v:['Paralanguage (ภาษาเสริม/น้ำเสียง)|น้ำเสียง ระดับเสียง การหยุดชั่วคราว การเน้นเสียง อัตราความเร็ว สำเนียง และคุณภาพของเสียง','Body Language (ภาษากาย)|การสบตา (Eye contact) การแสดงออกทางสีหน้า และการเคลื่อนไหวของแขนขา']},
+{k:'p',v:'ควรใช้การสบตายืนยันความใส่ใจและตรวจว่าผู้ป่วยเข้าใจคำแนะนำ สำคัญคือคำพูดกับภาษากายต้องสอดคล้องกัน (Congruence) เช่น ปากตอบ “ใช่” แต่ส่ายหน้าหรือกอดอก จะสื่อความหมายขัดแย้งว่าค…'},
+{k:'note',v:'หัวข้อถูกตัดเหลือ “รสบตา” คาดว่ามาจาก “การสบตา” และท้ายประโยคถูกตัดที่ “ว่าค”'}],
+key:['แยก Paralanguage (ลักษณะของเสียง) ออกจาก Body Language (สีหน้า สายตา ท่าทาง) ให้ได้','ภาษากายต้องสอดคล้องกับคำพูดเสมอ']},
+{n:36,c:6,t:'บุคลิกภาพและความสะอาดส่วนบุคคล',g:'Professional Appearance',b:[
+{k:'p',v:'Professional Appearance (บุคลิกภาพแบบมืออาชีพ) และ Personal Hygiene (สุขอนามัยส่วนบุคคล) เป็นส่วนของการสื่อสารที่ไม่ใช้คำพูด เสื้อผ้าเครื่องแบบต้องสะอาดเรียบร้อยเพื่อสร้างความเชื่อมั่น ดูแลเส้นผม เล็บ ป้องกันกลิ่นปาก ลดกลิ่นตัวจากบุหรี่ และควรหลีกเลี่ยงน้ำหอมกลิ่นแรง เพราะผู้ป่วยบางรายอาจแพ้หรือถูกกระตุ้นอาการระบบทางเดินหายใจ'}],
+key:['หลีกเลี่ยงน้ำหอมกลิ่นแรงและกลิ่นบุหรี่ขณะปฏิบัติงาน เพราะผู้ป่วยอาจแพ้หรือคลื่นไส้ได้']},
+{n:37,c:6,t:'การสัมผัสทางกายภาพกับผู้ป่วย',g:'Physical Touch 3 รูปแบบ',b:[
+{k:'p',v:'Physical Touch (การสัมผัสทางกายภาพ) มีกฎเหล็กคือ ต้องขออนุญาตผู้ป่วยก่อนสัมผัสหรือแตะต้องตัวทุกครั้ง โดยแบ่งเป็น 3 วัตถุประสงค์'},
+{k:'ul',v:['Touching for Emphasis (เพื่อเน้นย้ำ)|ขยับส่วนของร่างกายให้อยู่ในท่าเฉพาะเพื่อชี้จุดหรือเน้นคำแนะนำ','Touching for Emotional Support (เพื่อให้กำลังใจทางอารมณ์)|ลูบศีรษะทารกเบา ๆ หรือจับมือให้ผู้ป่วยอุ่นใจ','Touching for Positioning and Palpation (เพื่อจัดท่าและคลำตรวจ)|จำเป็นอย่างยิ่งในงานรังสีเทคนิค เพื่อหา Bony Landmarks (ตำแหน่งอ้างอิงทางกระดูก) ใช้ปลายนิ้วหนึ่งหรือสองนิ้วคลำระบุตำแหน่งอย่างสุภาพและแม่นยำ']},
+{k:'note',v:'บรรทัดที่ 2 บางส่วนเลือน/เพี้ยน และท้ายประโยคถูกตัดที่ “เจ้าหน้าที่เทค”'}],
+key:['การสัมผัสมี 3 วัตถุประสงค์: เน้นย้ำ · ให้กำลังใจทางอารมณ์ · จัดท่า/คลำหาตำแหน่งกระดูก (Palpation)','คลำตรวจใช้เพียงปลายนิ้ว 1–2 นิ้ว และขออนุญาตก่อนสัมผัสทุกครั้ง']},
+{n:38,c:6,t:'สรุปความจำเป็นของการสัมผัสตัวผู้ป่วย',g:'หน้าเน้นข้อความ',b:[
+{k:'q',v:'การสัมผัสตัวผู้ป่วยอาจจำเป็น เพื่อเน้นย้ำ ให้กำลังใจทางอารมณ์ และจัดท่าทางให้เหมาะสม',by:'สไลด์เน้นย้ำ (Highlight slide) จากสไลด์ที่ 37 — ไม่มีเนื้อหาใหม่'}],
+key:['ทบทวน 3 วัตถุประสงค์ของการสัมผัสตัวผู้ป่วย ก่อนเข้าสู่หัวข้อผู้ป่วยกลุ่มเฉพาะ']},
+{n:39,c:7,t:'ผู้ป่วยที่มีอาการกระสับกระส่าย',g:'กลุ่มที่ 1 · หน้าคั่นพร้อมภาพ',b:[
+{k:'p',v:'หน้าคั่นเข้าสู่ผู้ป่วยกลุ่มเฉพาะกลุ่มที่ 1 Agitated / Angry Patients (ผู้ป่วยกระสับกระส่ายหรือโกรธเกรี้ยว) ไม่มีข้อความเนื้อหาเพิ่มเติม'},
+{k:'fig',v:['ภาพจำลองในโรงพยาบาล ผู้ป่วยชายสูงอายุนั่งรถเข็น (Wheelchair) สีหน้าโกรธเกรี้ยว อ้าปากตะโกน ยกมือแสดงอารมณ์รุนแรง บุคลากรหญิงชุดสครับน้ำเงินยืนจับด้ามรถเข็นด้านหลังในท่าทีสงบและเฝ้าสังเกตอาการ']}],
+key:['เปิดประเด็นการรับมือผู้ป่วยที่โกรธ ก้าวร้าว หรือกระสับกระส่ายในแผนกรังสีวิทยา']},
+{n:40,c:7,t:'ความเข้าใจเบื้องหลังอารมณ์ของผู้ป่วยที่กระสับกระส่าย',g:'Loss of control',b:[
+{k:'p',v:'เมื่อเข้ารับการรักษาในโรงพยาบาล ผู้ป่วยมักรู้สึกประหม่าและกลัวที่จะสูญเสียการควบคุมตนเอง (Loss of control) จึงเกิดความวิตกกังวล อารมณ์รุนแรง หรือปฏิกิริยาไม่เหมาะสม ซึ่งเป็นเรื่องปกติในสถานพยาบาล ความอดทน (Patience) จึงเป็นคุณสมบัติจำเป็นอย่างยิ่งก่อนเข้าไปแก้ปัญหาเฉพาะหน้า'},
+{k:'note',v:'ท้ายประโยคถูกตัดที่คำว่า “เจ้า”'}],
+key:['ความโกรธ/กระสับกระส่ายมักมีรากฐานจากความกลัวและการสูญเสียการควบคุม ไม่ใช่เรื่องส่วนตัว']},
+{n:41,c:7,t:'เทคนิค “การรับแรงกดดัน” (Venting) และการแสดงความเห็นอกเห็นใจ',g:'Venting',b:[
+{k:'p',v:'“การรับแรงกดดัน” (การปล่อยให้ระบายอารมณ์ / Venting) คือเปิดโอกาสให้ผู้ป่วยที่โกรธหรือไม่พอใจระบายความหงุดหงิดอย่างไม่ต้องยับยั้งตั้งแต่ช่วงแรกของการพูดคุย มักทำให้สงบลงมากพอจะสื่อสารต่อได้อย่างรวดเร็ว'},
+{k:'p',v:'นักรังสีเทคนิคกล่าวขอโทษเพื่อแสดงความเห็นอกเห็นใจได้ โดยไม่จำเป็นต้องยอมรับความผิดพลาดหรือรับผิดชอบในสิ่งที่ตนไม่ได้ทำ'},
+{k:'q',v:'ฉันขอโทษสำหรับความไม่สะดวกใด ๆ ที่เกิดขึ้นกับคุณ / ฉันแน่ใจว่าปัญหาดังกล่าวทำให้คุณรู้สึกไม่สบายใจหรือหงุดหงิด',by:'ตัวอย่างประโยคที่เหมาะสมบนสไลด์'}],
+key:['ให้ผู้ป่วยระบายอารมณ์ตั้งแต่ต้น (การรับแรงกดดัน) ช่วยคลี่คลายสถานการณ์ได้เร็วขึ้น','ขอโทษต่อ “ความไม่สะดวก” และสะท้อนความรู้สึกได้ โดยไม่เป็นการยอมรับผิดทางวิชาชีพ']},
+{n:42,c:7,t:'ความปลอดภัยของเจ้าหน้าที่และการตรวจจับความไม่พอใจแฝง',g:'กฎความปลอดภัย 3 ข้อ',b:[
+{k:'ul',v:['รับมือผู้ป่วยโกรธ/ก้าวร้าว|ระมัดระวังและป้องกันตนเองโดยสังเกตสิ่งแวดล้อมรอบข้าง ห้ามละสายตาจากผู้ป่วย จับตาดูใกล้ชิด และห้ามให้ผู้ป่วยยืนหรือนั่งขวางทางออกของห้องตรวจ','ผู้ป่วยไม่พอใจแต่ไม่กล้าพูดตรง|บางรายลังเลตำหนิเจ้าหน้าที่ต่อหน้าแต่นำไปร้องเรียนภายหลัง จึงต้องคอยตรวจสอบความพึงพอใจ หากเห็นท่าทีลังเลหรือเงียบผิดปกติ ให้สอบถามหาสาเหตุด้วยน้ำเสียงนุ่มนวลปลอบโยน']}],
+key:['กฎความปลอดภัย 3 ข้อกับผู้ป่วยก้าวร้าว: สังเกตสิ่งรอบข้าง · ไม่ละสายตา · ไม่ให้ผู้ป่วยขวางทางออก']},
+{n:43,c:7,t:'ผู้ป่วยที่มีความบกพร่องทางการมองเห็นและการได้ยิน',g:'กลุ่มที่ 2 · Visually Impaired',b:[
+{k:'p',v:'Visually Impaired Patients (ผู้บกพร่องทางการมองเห็น) อาจตาบอดสนิทหรือสายตาเลือนราง ทั้งก่อน ระหว่าง และหลังการตรวจ ต้องให้คำแนะนำทีละขั้นตอนอย่างชัดเจน และใช้คำบรรยายประกอบ (Verbal narration) ต่อเนื่อง เพื่อให้ผู้ป่วยรู้ว่ากำลังเกิดอะไรขึ้นรอบตัวตลอดเวลา'},
+{k:'note',v:'หัวข้อซ้ายบนถูกตัดเหลือ “ยที่มีความบกพร่องทางการมองเห็นและการได้ยิน” และมีข้อความเทมเพลต “Select this paragraph to edit” ติดอยู่'}],
+key:['กับผู้บกพร่องทางการมองเห็น ต้องอธิบายทีละขั้นและบรรยายทุกการกระทำต่อเนื่องตลอดการตรวจ']},
+{n:44,c:7,t:'แนวทางการสื่อสารกับผู้บกพร่องทางการมองเห็นและการได้ยิน (ต่อ)',g:'เปรียบเทียบ 2 กลุ่ม',b:[
+{k:'ul',v:['ผู้พิการทางสายตา (Visually Impaired)|รับรู้สีหน้า/ภาษากายไม่ได้ จึงพึ่งคำพูดเป็นหลัก ใช้จังหวะน้ำเสียงและท่าทางส่งบริบทและอารมณ์ ร่วมกับการสัมผัสอย่างอ่อนโยนเพื่อสร้างความมั่นใจ (หลังแจ้งให้ทราบ)','ผู้บกพร่องการได้ยินและการพูด (Hearing/Speech Impaired)|ห้ามใช้เสียงดังหรือตะโกน เน้นการสื่อสารไม่ใช้คำพูด เช่น สีหน้า ท่าทาง หรือการสาธิต (Demonstration) ห้ามคิดเอาเองว่าผู้ป่วยไม่เข้าใจ (บกพร่องการได้ยินไม่ใช่บกพร่องทางสติปัญญา) หากไม่รู้ภาษามือให้ใช้การเขียน หรือประสานผู้เชี่ยวชาญ/ล่ามภาษามือ']},
+{k:'note',v:'ข้อความบรรทัดล่างสุดขาดหายและไม่ชัดเจน'}],
+key:['ห้ามตะโกนใส่ผู้บกพร่องการได้ยิน และห้ามเหมารวมว่าไม่เข้าใจ ให้ใช้การสาธิต การเขียน หรือล่ามภาษามือแทน']},
+{n:45,c:7,t:'ผู้ป่วยทางจิต',g:'กลุ่มที่ 3 · Psychiatric',b:[
+{k:'p',v:'Psychiatric / Mentally Impaired Patients (ผู้ป่วยทางจิต) อาจไม่รู้ตัวเต็มที่ว่ากำลังทำอะไร อาจต้องควบคุมไม่ให้เดินออกจากห้องตรวจหรือเล่นกับอุปกรณ์ทางรังสี จึงควรสื่อสารด้วยน้ำเสียงหนักแน่นแต่ปลอบโยนต่อเนื่อง (Firm yet reassuring tone)'},
+{k:'note',v:'มีข้อความเทมเพลต “Select this paragraph to edit” ติดอยู่บนสไลด์'}],
+key:['น้ำเสียงกับผู้ป่วยทางจิตต้อง “หนักแน่นแต่ปลอบโยน” และเฝ้าระวังความปลอดภัยรอบเครื่องมือ']},
+{n:46,c:7,t:'แนวทางการดูแลผู้ป่วยทางจิต (ต่อ)',g:'พูดกับผู้ป่วยก่อนเสมอ',b:[
+{k:'ul',v:['ความรุนแรงของอาการทางจิตแต่ละคนแตกต่างกัน','สื่อสารกับตัวผู้ป่วยก่อนเสมอเพื่อเคารพศักดิ์ศรี แต่ตรวจสอบกับผู้ดูแล (Caregiver) ถึงวิธีสื่อสารที่ดีที่สุดสำหรับรายนั้น','เฝ้าระวังไม่ให้เดินออกจากห้องหรือจับเล่นอุปกรณ์รังสี ใช้น้ำเสียงหนักแน่นแต่ผ่อนคลาย','ให้อิสระในการตัดสินใจเมื่อใดก็ตามที่เป็นไปได้ โดยไม่คำนึงถึงระดับความบกพร่อง ให้คำแนะนำชัดเจนตรงไปตรงมา','การสนทนาทั้งหมดเน้นที่ตัวผู้ป่วยก่อน แล้วจึงคุยกับผู้ดูแลหากผู้ป่วยไม่…']},
+{k:'note',v:'ถูกตัดที่ “หากผู้ป่วยไม่” บริบทคือหากผู้ป่วยไม่สามารถสื่อสารหรือเข้าใจได้'}],
+key:['พูดกับผู้ป่วยโดยตรงก่อนเสมอ ไม่ใช่หันไปคุยกับผู้ดูแลข้ามหัวผู้ป่วย']},
+{n:47,c:7,t:'ผู้ป่วยสูงอายุ',g:'กลุ่มที่ 4 · Geriatric',b:[
+{k:'p',v:'Geriatric / Elderly Patients (ผู้ป่วยสูงอายุ) อาจต้องการความช่วยเหลือเพิ่มเติม ต้องตรวจสอบให้คำแนะนำทั้งหมดชัดเจน และใช้เครื่องมือ/อุปกรณ์ช่วยที่มีอยู่เพื่อให้การตรวจราบรื่นและปลอดภัย'},
+{k:'note',v:'ข้อความซ้ายถูกตัดขาด ปรากฏ “ารความช่วยเหลือเพิ่มเติม” และ “เพื่อหลีกเลี่ยงการตรวจที่…” พร้อมข้อความเทมเพลต “Select this paragraph to edit” และ “Posthueslide 12”'}],
+key:['ผู้ป่วยสูงอายุมักต้องการความช่วยเหลือเพิ่มเติมและการสื่อสารที่ชัดเจนเป็นพิเศษ']},
+{n:48,c:7,t:'แนวทางการดูแลและข้อควรระวังในผู้ป่วยสูงอายุ (ต่อ)',g:'อายุ 60 ปีขึ้นไป',b:[
+{k:'p',v:'ผู้ป่วยสูงอายุคือผู้ที่มีอายุ 60 ปีขึ้นไป มีข้อปฏิบัติและข้อควรระวังเฉพาะทาง'},
+{k:'ul',v:['เคารพศักดิ์ศรี|ห้ามใช้คำว่า “แก่” หรือเรียกเหมารวม เลี่ยงการปฏิบัติแบบลดทอนศักดิ์ศรี เช่น ภาษาที่ง่ายเกินไปหรือภาษาแบบพูดกับเด็ก (Elderspeak)','การเคลื่อนย้าย|อาจต้องการความช่วยเหลือขณะย้ายจากรถเข็น/เก้าอี้ขึ้นเตียงเอกซเรย์ หรือก้าวขึ้นเตียงจากท่ายืน ขั้นตอนปกติอาจใช้เวลานานกว่าวัยอื่น','คำแนะนำ|ตรวจสอบให้ชัดเจนและเข้าใจได้ทั้งหมด','ข้อควรระวังทางกายภาพ|ผิวหนังบอบบาง ไวต่อแรงกด ฟกช้ำ/ฉีกขาดง่าย จึงควรหลีกเลี่ยงการติดเทปหรือวัสด…']},
+{k:'note',v:'ท้ายบรรทัดถูกตัดที่ “ติดเทปหรือวัสด” บริบทคือเทปหรือวัสดุกาวบนผิวหนังโดยตรง'}],
+key:['ห้ามใช้ภาษาแบบพูดกับเด็กกับผู้สูงอายุ ให้เวลามากขึ้นในการเคลื่อนย้าย และห้ามติดเทปกาวบนผิวหนังโดยตรงเพราะบอบบางฉีกขาดง่าย']},
+{n:49,c:7,t:'ผู้ป่วยเด็ก',g:'กลุ่มที่ 5 · หน้าคั่นพร้อมการ์ตูน',b:[
+{k:'p',v:'หน้าคั่นเข้าสู่ผู้ป่วยกลุ่มเฉพาะกลุ่มที่ 5 Pediatric Patients (ผู้ป่วยเด็ก) มีเฉพาะชื่อหัวข้อและภาพการ์ตูนประกอบ'},
+{k:'fig',v:['การ์ตูนจากเพจ “กรรมกรหมวกขาว” หัวข้อ “เมื่อ X-ray มา…” นักรังสีเทคนิคสวมเสื้อตะกั่วเข็นเครื่องเอกซเรย์เคลื่อนที่ (Mobile X-ray) มาถ่ายภาพข้างเตียง ขณะที่พยาบาลและบุคลากรอื่นวิ่งหนีและมุดหลบใต้โต๊ะ สะท้อนมุกตลกเรื่องความตื่นตัวต่อการป้องกันรังสี (ระยะห่าง/Distance)']}],
+key:['หน้าคั่นเปิดหัวข้อการดูแลผู้ป่วยเด็ก']},
+{n:50,c:7,t:'หลักการพื้นฐานในการถ่ายภาพทางการแพทย์ในเด็ก',g:'เด็กไม่ใช่ผู้ใหญ่ตัวเล็ก ๆ',b:[
+{k:'hl',v:'“เด็กไม่ใช่ผู้ใหญ่ตัวเล็ก ๆ” (Children are not small adults) แม้ภาพรังสีที่ได้ดูคล้ายกัน แต่แนวทางดูแล การสื่อสาร และการรักษาต่างจากผู้ใหญ่อย่างสิ้นเชิง'},
+{k:'p',v:'อาจต้องใช้อุปกรณ์ตรึงร่างกาย (Immobilization devices) เป็นครั้งคราวเพื่อให้ภาพคมชัดและลดถ่ายซ้ำ จึงต้องคุ้นเคยกับวิธีใช้อย่างถูกต้องปลอดภัย เด็กแต่ละคนมีช่วงอายุและพัฒนาการต่างกัน จึงต้องปรับวิธีสื่อสารและความอดทนให้เหมาะกับเด็กแต่ละคน'},
+{k:'note',v:'บรรทัดล่างสุดถูกตัดที่ “เมื่อทำงานกับ”'}],
+key:['“เด็กไม่ใช่ผู้ใหญ่ตัวเล็ก ๆ” ต้องปรับทั้งเทคนิค การใช้อุปกรณ์ตรึงร่างกาย และการสื่อสารตามระดับพัฒนาการ']},
+{n:51,c:7,t:'การเตรียมความพร้อมและบทบาทของผู้ปกครองในผู้ป่วยเด็ก',g:'เตรียมห้องก่อนนำเด็กเข้า',b:[
+{k:'ul',v:['เตรียมห้องให้พร้อมก่อนนำเด็กเข้า|ดีที่สุดเพื่อลดเวลาที่เด็กต้องรอในสภาพแวดล้อมแปลกตาและน่ากลัว ช่วยให้การตรวจสำเร็จมากขึ้น','บทบาทผู้ปกครอง|เด็กอาจต้องการความช่วยเหลือ/กำลังใจ หากอนุญาตให้เข้าห้อง ผู้ปกครองต้องมีตำแหน่งยืน/จับที่ชัดเจน (และป้องกันรังสีอย่างเหมาะสม) บางกรณีการมีผู้ปกครองอาจไม่สะดวกหรือเป็นอันตราย นักรังสีเทคนิคต้องประเมินและตัดสินใจตามความเหมาะสม','พัฒนาการไม่เท่ากัน|จึงยึดการแบ่งกลุ่มอายุแบบตายตัวเพียงอย่างเดียวไม่ได้']},
+{k:'note',v:'ข้อความกลางหน้าซ้อนทับคลาดเคลื่อน เช่น “ปกครองร่วมมือขวางผู้เลือยหรือปัดขึ้ ถอยู่กัะบวนการถ่บอกบุของเด็ก” และท้ายสุดถูกตัดที่ “ในส”'}],
+key:['เตรียมห้องและเครื่องมือให้พร้อมก่อนพาเด็กเข้าเสมอ เพื่อลดความกลัวและความกระสับกระส่าย','หากให้ผู้ปกครองเข้าช่วย ต้องกำหนดตำแหน่งและบทบาทให้ชัดเจน']},
+{n:52,c:7,t:'เทคนิคการสื่อสารและการสร้างความร่วมมือกับผู้ป่วยเด็ก',g:'สร้างความร่วมมือ',b:[
+{k:'ul',v:['สื่อสารระดับภาษาที่เด็กเข้าใจ|แนะนำตัวเพื่อสร้างความคุ้นเคยและดึงดูดความสนใจ','ขอความช่วยเหลือจากเด็ก (Involvement)|ชวนมีส่วนร่วมทำหน้าที่เล็ก ๆ เปลี่ยนบรรยากาศการตรวจให้สนุกสนาน','ตอบตรงไปตรงมาและชมอย่างจริงใจ|ไม่โกหกเด็ก (ไม่หลอกว่าจะไม่เจ็บหากหัตถการนั้นเจ็บ) และชื่นชมอย่างจริงใจเฉพาะเมื่อสมควร','Comfort Object (สิ่งของที่ทำให้สบายใจ)|ให้ถือของเล่นหรือตุ๊กตาที่ช่วยให้อุ่นใจ (ตราบเท่าที่ไม่บดบังบริเวณที่จะถ่ายภาพ) เพื่อลดพฤติกรรมต่อต้าน','ให้รางวัลหลังตรวจเสร็จ|สติกเกอร์หรือของรางวัลเล็ก ๆ เพื่อเสริมแรงบวกและสร้างประสบการณ์ที่ดีต่อการมาโรงพยาบาล']}],
+key:['สร้างความร่วมมือในเด็กด้วย: การมีส่วนร่วม · ความซื่อสัตย์ · คำชมจริงใจ · Comfort object · รางวัลหลังตรวจ']},
+{n:53,c:7,t:'สรุปแนวทางการดูแลเด็กในการถ่ายภาพทางการแพทย์',g:'สรุปผู้ป่วยเด็ก',b:[
+{k:'p',v:'สรุปสไลด์ 50–52: การดูแลเด็กต้องใช้แนวทางพิเศษสอดคล้องแต่ละช่วงวัย ของเล่น สิ่งของที่ช่วยให้สบายใจ รางวัลเล็ก ๆ และการสื่อสารที่เหมาะสม ช่วยเปลี่ยนประสบการณ์น่ากลัวให้กลายเป็นความร่วมมือที่ดีได้'},
+{k:'note',v:'ท้ายประโยคถูกตัดที่คำว่า “เปลี่ยนแ”'},
+{k:'fig',v:['การ์ตูนห้องเอกซเรย์ เด็กหญิงกอดตุ๊กตาหมีด้วยรอยยิ้ม คุณแม่และนักรังสีเทคนิคยืนยิ้มชี้หน้าจอมอนิเตอร์ที่แสดงภาพเอกซเรย์ตุ๊กตาหมีคู่กับภาพโครงกระดูก สะท้อนการใช้ของเล่น/การสาธิตลดความกลัวและสร้างความไว้วางใจ']}],
+key:['การใช้ของเล่นและการจำลองขั้นตอนอย่างเป็นมิตร ช่วยลดความกลัวในผู้ป่วยเด็กอย่างเป็นรูปธรรม']},
+{n:54,c:7,t:'ผู้ป่วยวัยรุ่น',g:'กลุ่มสุดท้าย · หน้าคั่นหัวข้อ',b:[
+{k:'p',v:'หน้าคั่นเข้าสู่ผู้ป่วยกลุ่มเฉพาะกลุ่มสุดท้าย Adolescent Patients (ผู้ป่วยวัยรุ่น) มีเฉพาะชื่อหัวข้อ ไม่มีเนื้อหาหรือภาพอื่น'}],
+key:['หน้าคั่นเปิดหัวข้อการดูแลผู้ป่วยวัยรุ่น']},
+{n:55,c:7,t:'ความเป็นส่วนตัวและลักษณะทางอารมณ์ของผู้ป่วยวัยรุ่น',g:'Modesty & Privacy',b:[
+{k:'ul',v:['ความเป็นส่วนตัวและความสุภาพ (Modesty & Privacy)|ต้องระมัดระวังเป็นพิเศษขณะเปลี่ยนเสื้อผ้าเพื่อป้องกันความอับอาย พยายามทุกวิถีทางปกป้องความเป็นส่วนตัว','ลดความตึงเครียด|อาจได้ผลดีหากให้เจ้าหน้าที่เพศเดียวกันพูดคุยหรือดูแล','ประเมินเป็นรายบุคคล|เมื่อวิตกกังวล บางคนพูดมากผิดปกติ บางคนเงียบขรึม วัยรุ่นมักอารมณ์ขึ้น ๆ ลง ๆ และอาจหยาบคายถึงขั้นไม่เคาร…']},
+{k:'note',v:'ท้ายประโยคถูกตัดที่ “ไม่เคาร” บริบทคือไม่เคารพ'}],
+key:['สิ่งที่วัยรุ่นให้ความสำคัญสูงสุดคือ “ความเป็นส่วนตัวและความอับอาย” โดยเฉพาะตอนเปลี่ยนเสื้อผ้าและการเปิดเผยร่างกาย']},
+{n:56,c:7,t:'การซักประวัติที่ละเอียดอ่อนและสิทธิของวัยรุ่น',g:'ถามส่วนตัว ไม่มีผู้ปกครอง',b:[
+{k:'ul',v:['ความรู้รอบด้าน|วัยรุ่นอาจกังวลเรื่องผลกระทบของรังสีต่อระบบสืบพันธุ์ เพศสัมพันธ์ หรือการตั้งครรภ์ จึงต้องมีความรู้ทันสมัยเพื่อให้คำอธิบายถูกต้อง','ซักประวัติตั้งครรภ์/เพศสัมพันธ์|เป็นข้อควรระวังสำคัญก่อนได้รับรังสี คำถามละเอียดอ่อน เช่น “คุณมีเพศสัมพันธ์หรือไม่?” “คุณมีโอกาสตั้งครรภ์หรือไม่?” ต้องแยกคุยส่วนตัวไม่ให้มีผู้ปกครองอยู่ด้วย เพื่อให้ได้คำตอบจริง (ป้องกันอันตรายต่อทารกในครรภ์)','เคารพสิทธิการตัดสินใจ|อย่าเหมาว่าวัยรุ่นไม่มีสิทธิ เพราะบางคนอาจบรรลุนิติภาวะแล้ว ย้ายออกจากบ้าน พึ่งพาตนเองทางการเงิน หรือแต่งง…']},
+{k:'note',v:'บรรทัดบนมีคำขาด “อยดอ่อน เช่น” และท้ายประโยคถูกตัดที่ “แต่งง” บริบทคือแต่งงานแล้ว'}],
+key:['ต้องถามประวัติเพศสัมพันธ์/การตั้งครรภ์กับวัยรุ่นแบบส่วนตัวโดยไม่มีผู้ปกครองอยู่ด้วยเสมอ เพื่อให้ได้คำตอบที่แท้จริง']},
+{n:57,c:7,t:'การมีส่วนร่วมตัดสินใจและสรุปการดูแลผู้ป่วยวัยรุ่น',g:'สรุปผู้ป่วยวัยรุ่น',b:[
+{k:'p',v:'วัยรุ่นทุกช่วงวัยควรได้มีส่วนร่วมตัดสินใจเกี่ยวกับการดูแลรักษาตน อธิบายให้ชัดว่ากำลังทำอะไรและเพราะเหตุใด พร้อมให้ข้อมูลว่าในบางเขตอำนาจกฎหมาย (สไลด์ระบุ “ในบางรัฐ” ตามตำราอ้างอิงต่างประเทศ) ผู้เยาว์ให้ความยินยอม (Consent) ในการตรวจทางรังสีวิทยาบางประเภทได้เอง'},
+{k:'ol',h:'หลักการดูแลวัยรุ่น 3 ข้อ',v:['ปกป้องความเป็นส่วนตัวอย่างเต็มที่','ปรับวิธีสื่อสารให้ยืดหยุ่นตามอารมณ์และทัศนคติของแต่ละคน','เปิดโอกาสให้มีส่วนร่วมในการตัดสินใจเกี่ยวกับการรักษา']}],
+key:['ให้วัยรุ่นมีส่วนร่วมรับรู้และตัดสินใจ อธิบายเหตุผลตรงไปตรงมา และปรับท่าทียืดหยุ่นตามอารมณ์แต่ละบุคคล']},
+{n:58,c:8,t:'บทสรุป — หัวใจสำคัญของการปฏิสัมพันธ์กับผู้ป่วยทุกกลุ่ม',g:'Empathy & Kindness',b:[
+{k:'p',v:'แม้ผู้ป่วยจะหลากหลายทั้งอายุ ภูมิหลังวัฒนธรรม ระดับการศึกษา ความต้องการ และความคาดหวัง แต่สิ่งที่เหมือนกันทุกคนคือความต้องการ “ความเห็นอกเห็นใจและความเมตตา” (Empathy and Kindness) ดังนั้น “ความใจดี” จึงเป็นกุญแจสำคัญที่สุดสู่ความสำเร็จในการปฏิสัมพันธ์กับผู้ป่วย'},
+{k:'note',v:'ท้ายประโยคถูกตัดที่คำว่า “มีคว”'}],
+key:['ไม่ว่าผู้ป่วยกลุ่มอายุหรือวัฒนธรรมใด “ความเห็นอกเห็นใจและความเมตตา (Kindness)” คือหัวใจหลักที่ใช้ได้กับทุกคน']},
+{n:59,c:8,t:'ภาพปิดท้ายบทเรียน — ห้องปฏิบัติการและเวทีวิชาชีพรังสีเทคนิค',g:'หน้าปิด',b:[
+{k:'p',v:'สไลด์ปิดท้าย ไม่มีเนื้อหาบรรยาย (ปรากฏข้อความอ้างอิง “โรงพยาบาลศิริราช ปิยมหาราชการุณย์” ซึ่งสะกด มหาราช คลาดเคลื่อนเป็น “มหาธาช” และตัวเลขปี 2016)'},
+{k:'fig',v:['ภาพซ้าย|ห้องตรวจเอกซเรย์จริง หลอดเอกซเรย์แขวนเพดาน เตียงตรวจผู้ป่วย และเสื้อตะกั่วกันรังสีแขวนด้านหลัง','ภาพขวา|คณะผู้แทนและผู้นำวิชาชีพรังสีเทคนิคยืนเรียงหน้ากระดานบนเวทีประชุมวิชาการนานาชาติปี 2016 มีธงชาติไทยและธงชาติต่าง ๆ ประดับด้านหลัง สะท้อนความร่วมมือและเกียรติภูมิในเวทีสากล']}],
+key:['ปิดท้ายด้วยการเชื่อมภาพงานบริการคลินิกจริง เข้ากับเกียรติภูมิของวิชาชีพรังสีเทคนิคในระดับสากล']}];
+
+const OVERVIEW=[
+{n:'01',t:'ชั้นรากฐานอุดมการณ์และนิยาม',r:'Slide 1–10',h:38,v:'เริ่มจากพระราชดำรัสที่ให้ยึดประโยชน์ผู้ป่วยเป็นกิจที่หนึ่ง แยกแยะ จริยธรรม (Ethics) หลักความประพฤติระดับสังคม ออกจาก จรรยาบรรณ (Code of Ethics) ประมวลความประพฤติเฉพาะวิชาชีพ แล้วเชื่อมสู่บทบาทหลัก 4 ด้าน ซึ่งทุกขั้นตอนต้องควบคู่ความเคารพศักดิ์ศรี ความลับ ความซื่อสัตย์ และการพัฒนาตนเอง'},
+{n:'02',t:'ชั้นกรอบมาตรฐานสากล (ISRRT)',r:'Slide 11–18',h:222,v:'จริยธรรมวิชาชีพกำหนดหน้าที่ละเอียดและสูงกว่ากฎหมายขั้นต่ำ จำแนกภาระผูกพัน 5 มิติ: ต่อผู้ป่วย (Justification, Optimization, ALARA, Informed Consent) ต่อบุคลากรทางการแพทย์ ต่อสังคม ต่อสิ่งแวดล้อม (รังสี ขยะทางการแพทย์ สนามแม่เหล็ก การติดเชื้อ) และต่อตนเอง (CPD, Evidence-based, ปราศจากสารเสพติด, รับผิดชอบต่อความผิดพลาด)'},
+{n:'03',t:'ชั้นกฎหมายและข้อบังคับของไทย',r:'Slide 19–27',h:275,v:'เชื่อมกับระเบียบกระทรวงสาธารณสุขฯ พ.ศ. 2547 (ออกตาม พ.ร.บ. การประกอบโรคศิลปะ พ.ศ. 2542) แบ่ง 7 หมวด 32 ข้อ: หลักทั่วไป · การโฆษณาและติดป้าย · มาตรฐานบริการ ความลับ และการช่วยฉุกเฉิน · ผู้ร่วมวิชาชีพ · ผู้ร่วมงาน · การทดลองในมนุษย์ · กฎหมายสถานพยาบาล'},
+{n:'04',t:'ชั้นทักษะการสื่อสารและผู้ป่วยกลุ่มเฉพาะ',r:'Slide 28–59',h:330,v:'แปลงจริยธรรมให้เกิดจริงผ่านการสื่อสารที่เป็นทั้งศิลปะและวิทยาศาสตร์ (วาจา ภาษากาย Paralanguage สุขอนามัย และการสัมผัส 3 รูปแบบ) ลดความวิตกกังวล ป้องกันความผิดพลาด และได้ภาพถูกต้องครั้งแรก แล้วปรับใช้กับผู้ป่วยกระสับกระส่าย บกพร่องมองเห็น บกพร่องได้ยิน ทางจิต สูงอายุ เด็ก และวัยรุ่น โดยมี Empathy & Kindness เป็นจุดเชื่อมโยงสำคัญที่สุด'}];
+
+const EXAM={
+concepts:[
+{t:'จริยธรรม vs. จรรยาบรรณ',v:'จริยธรรม (จริย + ธรรม) คือหลักความประพฤติที่ดีงามในสังคมวงกว้าง ส่วนจรรยาบรรณ (จรรยา + บรรณ) คือประมวลความประพฤติเฉพาะกลุ่มวิชาชีพเพื่อรักษาเกียรติคุณและความไว้วางใจ',s:6},
+{t:'กฎหมาย vs. จริยธรรมวิชาชีพ (ISRRT)',v:'กฎหมายเป็นกรอบบังคับขั้นต่ำ แต่มิได้ระบุรายละเอียดหน้าที่ครบถ้วนเท่าจริยธรรมวิชาชีพ จึงต้องยึดถือทั้งสองอย่างควบคู่กัน',s:12},
+{t:'หลักป้องกันอันตรายจากรังสี 3 ประการ',v:'Justification (ความคุ้มค่า/มีข้อบ่งชี้) · Optimization (ปรับค่าให้เหมาะสมที่สุด) · ALARA (As Low As Reasonably Achievable) — ระวังคำพิมพ์เพี้ยนบนสไลด์ 13 และ 16',s:13},
+{t:'การสื่อสาร = ศิลปะ + วิทยาศาสตร์',v:'ประโยชน์โดยตรงคือผู้ป่วยผ่อนคลาย ลดกังวล ลดถ่ายซ้ำ ประโยชน์รองคือภาพลักษณ์ความเป็นมืออาชีพ',s:32},
+{t:'Empathy ไม่ใช่ Sympathy',v:'ต้องเข้าใจเข้าถึงสถานการณ์ของผู้ป่วย (Empathy) ไม่ใช่แค่สงสาร (Sympathy)',s:34}],
+mech:[
+{t:'กลไกการทำงานหน้างาน 3 ขั้น',v:[['ก่อนตรวจ','สื่อสารภาษาเข้าใจง่าย + ซักประวัติสำคัญ (แพ้สารทึบรังสี ตั้งครรภ์ ข้อจำกัดร่างกาย) + ยืนยันความเข้าใจ + ตรวจสอบ Informed Consent'],['ระหว่างตรวจ','จัดท่าและคลำหาตำแหน่งกระดูก (ขออนุญาตก่อนสัมผัส) + ปรับค่าเทคนิคและจำกัดลำแสง (Collimation) + พูดผ่านอินเตอร์คอมด้วยเสียงนุ่มนวล + เฝ้าระวังอาการผิดปกติ'],['หลังตรวจ','ประเมินความคมชัดและความถูกต้องของภาพเบื้องต้นก่อนส่งแพทย์วินิจฉัย']]},
+{t:'โครงสร้างระเบียบกระทรวงสาธารณสุขฯ พ.ศ. 2547 (7 หมวด)',v:[['หมวด 1','หลักทั่วไป (ข้อ 3–5)'],['หมวด 2','การโฆษณาการประกอบโรคศิลปะ (ข้อ 6–8)'],['หมวด 3','การประกอบโรคศิลปะสาขารังสีเทคนิค (ข้อ 10–20)'],['หมวด 4','การปฏิบัติต่อผู้ร่วมวิชาชีพ (ข้อ 22–25)'],['หมวด 5','การปฏิบัติต่อผู้ร่วมงาน (ข้อ 27–29)'],['หมวด 6','การทดลองในมนุษย์ (ข้อ 30–31)'],['หมวด 7','การปฏิบัติตนเกี่ยวกับสถานพยาบาล (ข้อ 32)']]},
+{t:'กลไกรับมือผู้ป่วยโกรธ/กระสับกระส่าย',v:[['ขั้น 1','ใช้ “การรับแรงกดดัน” (Venting) ให้ระบายอารมณ์ตั้งแต่ช่วงแรก'],['ขั้น 2','ขอโทษต่อความไม่สะดวก / สะท้อนความรู้สึก โดยไม่ต้องยอมรับผิด'],['ขั้น 3','คุมความปลอดภัย: ไม่ละสายตา สังเกตรอบตัว ห้ามผู้ป่วยขวางทางออก']]}],
+terms:['Radiological Technologist','ISRRT','ALARA','Informed Consent','CPD','Paralanguage','Body Language','Palpation'],
+tables:[
+{t:'1. เปรียบเทียบการสื่อสารและการดูแลผู้ป่วยกลุ่มเฉพาะ',note:'ออกสอบบ่อยมาก',
+head:['กลุ่มผู้ป่วย','ลักษณะ/ข้อควรระวัง','แนวทางที่ถูกต้อง','ข้อห้าม / สิ่งที่ต้องเลี่ยง'],
+rows:[
+['กระสับกระส่าย / โกรธ','กลัวสูญเสียการควบคุม อารมณ์รุนแรง','ให้ระบายก่อน (การรับแรงกดดัน) อดทน ขอโทษต่อความไม่สะดวก คุมความปลอดภัย','ห้ามละสายตา ห้ามให้ผู้ป่วยขวางทางออก'],
+['บกพร่องการมองเห็น','ไม่เห็นสีหน้าและภาษากาย','ใช้คำพูดเป็นหลัก อธิบายทีละขั้นและบรรยายต่อเนื่องก่อน-ระหว่าง-หลังตรวจ สัมผัสอ่อนโยน','ไม่พึ่งภาษากายหรือสีหน้าในการสื่อสาร'],
+['บกพร่องการได้ยิน / การพูด','ไม่ได้ยินเสียงพูด','ใช้สีหน้า ท่าทาง การสาธิต การเขียน หรือล่ามภาษามือ','ห้ามตะโกน/เสียงดัง ห้ามคิดเองว่าไม่เข้าใจ'],
+['ผู้ป่วยทางจิต','ความรุนแรงต่างกัน อาจไม่รู้ตัวเต็มที่','พูดกับผู้ป่วยก่อนแล้วเช็กผู้ดูแล น้ำเสียงหนักแน่นแต่ปลอบโยน ให้อิสระตัดสินใจเท่าที่ทำได้','อย่าให้เดินออกนอกห้อง/เล่นอุปกรณ์ อย่าข้ามหัวผู้ป่วยไปคุยกับผู้ดูแล'],
+['สูงอายุ (60 ปีขึ้นไป)','เคลื่อนไหวช้า ผิวหนังบอบบาง ฟกช้ำง่าย','เคารพศักดิ์ศรี ให้เวลามากขึ้น ช่วยเคลื่อนย้าย ตรวจการได้ยิน/มองเห็น','ห้ามเรียก “แก่” ห้ามใช้ภาษาแบบเด็ก ห้ามติดเทปกาวบนผิวหนัง'],
+['ผู้ป่วยเด็ก','“ไม่ใช่ผู้ใหญ่ตัวเล็ก ๆ” พัฒนาการต่างกัน','เตรียมห้องก่อนเด็กเข้า ชวนมีส่วนร่วม พูดตรงไปตรงมา ให้ถือ Comfort object ให้รางวัลหลังตรวจ กำหนดตำแหน่งผู้ปกครองชัดเจน','ห้ามโกหกเด็ก ไม่ยึดเกณฑ์อายุตายตัวโดยไม่ดูพัฒนาการ'],
+['ผู้ป่วยวัยรุ่น','อายง่าย อารมณ์แปรปรวน กังวลเรื่องเพศ/ตั้งครรภ์','ปกป้องความเป็นส่วนตัว (โดยเฉพาะตอนเปลี่ยนชุด) ใช้เจ้าหน้าที่เพศเดียวกันถ้าช่วยได้ ถามประวัติเพศสัมพันธ์/ตั้งครรภ์แยกส่วนตัว ให้มีส่วนร่วมตัดสินใจ','ห้ามถามเรื่องเพศสัมพันธ์/ตั้งครรภ์ต่อหน้าผู้ปกครอง อย่าคิดเองว่าไม่มีสิทธิตัดสินใจ']]},
+{t:'2. เปรียบเทียบวัตถุประสงค์ของการสัมผัสตัวผู้ป่วย (3 รูปแบบ)',note:'',
+head:['รูปแบบการสัมผัส','ตัวอย่างการปฏิบัติ','ข้อกำหนดบังคับ'],
+rows:[['เพื่อเน้นย้ำ (Emphasis)','ขยับส่วนของร่างกายให้อยู่ในท่าเฉพาะเพื่อเน้นคำแนะนำ','แจ้งและขออนุญาตก่อนสัมผัสทุกครั้ง'],
+['เพื่อให้กำลังใจ (Emotional Support)','ลูบศีรษะทารกเบา ๆ หรือจับมือให้กำลังใจ','สุภาพและเหมาะสมกับบริบท'],
+['เพื่อจัดท่าและคลำตรวจ (Positioning & Palpation)','ใช้ปลายนิ้ว 1–2 นิ้วคลำหาตำแหน่งกระดูก (Bony landmarks)','ใช้เพียงปลายนิ้ว 1–2 นิ้วอย่างนุ่มนวลและมืออาชีพ']]}],
+high:[
+'ข้อ 18: เปิดเผยความลับผู้ป่วยได้เฉพาะ 3 กรณี — ผู้ป่วยยินยอม · ปฏิบัติตามกฎหมาย · ปฏิบัติตามหน้าที่',
+'ข้อ 8: ออกสื่อให้ความรู้ทำได้เพื่อการศึกษาของมวลชน แต่ห้ามแจ้งสถานที่ทำการส่วนตัวเชิงโฆษณา และห้ามแจ้งข้อความตามข้อ 7 ในเวลา/สถานที่เดียวกัน',
+'ข้อ 30: ทดลองในมนุษย์ต้องมีครบ 2 อย่าง — ความยินยอมเป็นลายลักษณ์อักษร และความเห็นชอบจากคณะกรรมการจริยธรรมการวิจัยในมนุษย์',
+'ISRRT: พบการล่วงละเมิดหรือการปฏิบัติไม่ปลอดภัย/ผิดจรรยาบรรณ ต้องเข้าแทรกแซงและสนับสนุนผู้แจ้งเบาะแส',
+'ซักประวัติตั้งครรภ์ในวัยรุ่น ต้องแยกถามส่วนตัวโดยไม่มีผู้ปกครองอยู่ด้วย เพื่อให้ได้คำตอบตามความจริง'],
+must:[
+'วันมหิดล: ประโยชน์ส่วนตนเป็นที่สอง ประโยชน์ของเพื่อนมนุษย์เป็นกิจที่หนึ่ง',
+'พ.ร.บ. การประกอบโรคศิลปะ พ.ศ. 2542 และระเบียบกระทรวงสาธารณสุขฯ สาขารังสีเทคนิค พ.ศ. 2547',
+'ห้ามปฏิเสธช่วยเหลือผู้ในระยะอันตราย เมื่อถูกขอร้องและตนช่วยได้ (ข้อ 19)',
+'Paralanguage vs. Body Language และคำพูดต้องสอดคล้องกับภาษากาย',
+'ผู้ป่วยก้าวร้าว: ไม่ละสายตา + สังเกตสิ่งรอบข้าง + ห้ามให้ขวางทางออก',
+'ผู้สูงอายุ 60 ปีขึ้นไป: ห้ามติดเทปบนผิวหนังเพราะบอบบางมาก',
+'ผู้ป่วยเด็ก: เตรียมห้องให้พร้อมก่อนเด็กเข้า + เด็กไม่ใช่ผู้ใหญ่ตัวเล็ก ๆ',
+'ผู้บกพร่องการได้ยิน: ห้ามตะโกนเสียงดังเด็ดขาด']};
+
+const GLOSSARY=[
+{en:'ALARA (As Low As Reasonably Achievable)',key:'ALARA',th:'ปริมาณรังสีต่ำที่สุดเท่าที่ทำได้อย่างสมเหตุสมผล',df:'หลักป้องกันอันตรายจากรังสี ลดปริมาณรังสีที่ผู้ป่วยและผู้ปฏิบัติงานได้รับโดยไม่ลดคุณภาพการวินิจฉัย (สไลด์ต้นฉบับพิมพ์คำเต็มคลาดเคลื่อน)'},
+{en:'Body Language',key:'Body Language',th:'ภาษากาย',df:'การสื่อสารไม่ใช้คำพูดผ่านการสบตา สีหน้า และท่าทางการเคลื่อนไหวของร่างกาย'},
+{en:'Code of Ethics',key:'Code of Ethics',th:'จรรยาบรรณ',df:'ประมวลความประพฤติและข้อบังคับของกลุ่มวิชาชีพ เพื่อรักษามาตรฐานและเกียรติภูมิ'},
+{en:'Collimation',key:'Collimation',th:'การจำกัดขอบเขตลำแสงรังสี',df:'ปรับขนาดลำรังสีให้ครอบคลุมเฉพาะอวัยวะที่ตรวจ เพื่อลดปริมาณรังสีต่อผู้ป่วย'},
+{en:'Comfort Object',key:'Comfort Object',th:'สิ่งของที่ทำให้รู้สึกสบายใจ',df:'ของเล่นหรือตุ๊กตาที่อนุญาตให้เด็กถือขณะตรวจ เพื่อลดความกลัวและความต่อต้าน'},
+{en:'Conflict of Interest',key:'Conflict of Interest',th:'ผลประโยชน์ทับซ้อน',df:'สถานการณ์ที่ผลประโยชน์ส่วนตนขัดแย้งกับการตัดสินใจหรือหน้าที่ทางวิชาชีพ'},
+{en:'CPD (Continuing Professional Development)',key:'CPD',th:'การพัฒนาวิชาชีพอย่างต่อเนื่อง',df:'การศึกษา ฝึกอบรม และเพิ่มพูนความรู้ทักษะอย่างสม่ำเสมอตลอดชีวิตการทำงาน'},
+{en:'CT Scan (Computed Tomography Scan)',key:'CT Scan',th:'เครื่องเอกซเรย์คอมพิวเตอร์',df:'เครื่องมือสร้างภาพตัดขวางของร่างกายด้วยรังสีเอกซ์และระบบคอมพิวเตอร์'},
+{en:'Empathy',key:'Empathy',th:'ความเข้าใจเข้าถึงความรู้สึก',df:'รับรู้และเข้าใจสถานการณ์และความรู้สึกของผู้ป่วยอย่างลึกซึ้ง (ต่างจาก Sympathy ที่เป็นเพียงความสงสาร)'},
+{en:'Ethics',key:'Ethics',th:'จริยธรรม',df:'หลักเกณฑ์หรือข้อประพฤติปฏิบัติที่ดีงามที่สังคมกำหนดเพื่อการอยู่ร่วมกันอย่างสงบสุข'},
+{en:'Evidence-Based Practice',key:'Evidence-Based Practice',th:'การปฏิบัติงานบนพื้นฐานหลักฐานเชิงประจักษ์',df:'นำความรู้จากงานวิจัยและหลักฐานวิทยาศาสตร์ที่เชื่อถือได้มาใช้ตัดสินใจทางคลินิก'},
+{en:'Immobilization Device',key:'Immobilization',th:'อุปกรณ์ตรึงร่างกาย',df:'อุปกรณ์ช่วยยึดตำแหน่งผู้ป่วย (มักใช้ในเด็ก) เพื่อป้องกันการขยับและลดการถ่ายภาพซ้ำ'},
+{en:'Informed Consent',key:'Informed Consent',th:'การให้ความยินยอมโดยแจ้งให้ทราบ',df:'สิทธิของผู้ป่วยรับทราบข้อมูลครบถ้วนก่อนตัดสินใจยินยอมหรือปฏิเสธการตรวจรักษา'},
+{en:'ISRRT',key:'ISRRT',th:'สมาคมนักรังสีเทคนิคระหว่างประเทศ',df:'International Society of Radiographers and Radiological Technologists องค์กรกำหนดมาตรฐานจรรยาบรรณสากล'},
+{en:'Justification',key:'Justification',th:'การให้เหตุผลความคุ้มค่าทางรังสี',df:'การตรวจด้วยรังสีต้องให้ประโยชน์ทางการแพทย์มากกว่าความเสี่ยงจากรังสีที่ได้รับ'},
+{en:'MRI (Magnetic Resonance Imaging)',key:'MRI',th:'การตรวจด้วยคลื่นแม่เหล็กไฟฟ้า',df:'สร้างภาพด้วยสนามแม่เหล็กแรงสูงและคลื่นวิทยุ (ไม่ใช้รังสีเอกซ์ แต่ต้องระวังสนามแม่เหล็กและความกลัวที่แคบ)'},
+{en:'Nonverbal Communication',key:'Nonverbal Communication',th:'การสื่อสารที่ไม่ใช้คำพูด',df:'สื่อสารผ่านภาษากาย น้ำเสียง การสัมผัส การสบตา และบุคลิกภาพ'},
+{en:'Optimization',key:'Optimization',th:'การหาค่าที่เหมาะสมที่สุด',df:'ปรับพารามิเตอร์ทางเทคนิคให้ได้ภาพวินิจฉัยคุณภาพดีโดยใช้ปริมาณรังสีต่ำที่สุด'},
+{en:'Palpation',key:'Palpation',th:'การคลำตรวจ',df:'ใช้ปลายนิ้ว 1–2 นิ้วคลำหาตำแหน่งอ้างอิงทางกระดูก (Bony landmarks) เพื่อจัดท่าถ่ายภาพแม่นยำ'},
+{en:'Paralanguage',key:'Paralanguage',th:'ภาษาเสริม',df:'ลักษณะทางเสียงที่สื่ออารมณ์และความหมาย เช่น น้ำเสียง ระดับเสียง จังหวะ ความเร็ว และการหยุดชั่วคราว'},
+{en:'Radiological Technologist',key:'Radiological Technologist',th:'นักรังสีเทคนิค',df:'ผู้ประกอบวิชาชีพที่ใช้รังสีและเทคโนโลยีการสร้างภาพทางการแพทย์เพื่อวินิจฉัยและรักษาโรคอย่างปลอดภัย'},
+{en:'Verbal Communication',key:'Verbal Communication',th:'การสื่อสารด้วยวาจา',df:'สื่อสารด้วยคำพูด คำเขียน และการเลือกใช้ภาษาที่เข้าใจง่ายชัดเจน'}];
+
+const CURATED=[
+{c:2,q:'รากศัพท์ “จรรยาบรรณ” กับ “จริยธรรม” ต่างกันอย่างไร',a:'จรรยาบรรณ = จรรยา (ความประพฤติ) + บรรณ (หนังสือ) · จริยธรรม = จริย (ความประพฤติ) + ธรรม (หลักปฏิบัติ/ความดีงาม)'},
+{c:4,q:'ALARA ย่อมาจากอะไร (ระวังคำพิมพ์เพี้ยนบนสไลด์)',a:'As Low As Reasonably Achievable — สไลด์ 13 พิมพ์ “Always Are You Again” และสไลด์ 16 ก็พิมพ์เพี้ยนเช่นกัน'},
+{c:5,q:'ข้อ 18 เปิดเผยความลับผู้ป่วยได้กี่กรณี',a:'3 กรณี: ผู้ป่วยยินยอม · ต้องปฏิบัติตามกฎหมาย · ต้องปฏิบัติตามหน้าที่'},
+{c:5,q:'ข้อ 30 การทดลองในมนุษย์ต้องมีอะไรครบ 2 อย่าง',a:'ความยินยอมเป็นลายลักษณ์อักษรจากผู้ถูกทดลอง (Written Informed Consent) และความเห็นชอบจากคณะกรรมการจริยธรรมการวิจัยในมนุษย์ (IRB/EC)'},
+{c:6,q:'Empathy ต่างจาก Sympathy อย่างไร',a:'Empathy = เข้าใจเข้าถึงสถานการณ์และความรู้สึกผู้ป่วย · Sympathy = สงสาร/เห็นใจแบบผิวเผิน สไลด์ระบุ “เข้าใจ (ไม่ใช่เห็นใจ)”'},
+{c:7,q:'กฎความปลอดภัย 3 ข้อเมื่อเจอผู้ป่วยก้าวร้าว',a:'สังเกตสิ่งแวดล้อมรอบข้าง · ห้ามละสายตาจากผู้ป่วย · ห้ามให้ผู้ป่วยขวางทางออกของห้องตรวจ'},
+{c:7,q:'ข้อห้ามสำคัญกับผู้สูงอายุและผู้บกพร่องการได้ยิน',a:'สูงอายุ (60 ปีขึ้นไป): ห้ามติดเทปกาวบนผิวหนัง ห้ามเรียก “แก่”/ใช้ภาษาแบบเด็ก · บกพร่องการได้ยิน: ห้ามตะโกน และห้ามคิดเองว่าไม่เข้าใจ'},
+{c:7,q:'ถามประวัติตั้งครรภ์/เพศสัมพันธ์ในวัยรุ่นต้องทำอย่างไร',a:'แยกถามส่วนตัวโดยไม่มีผู้ปกครองอยู่ด้วยเสมอ เพื่อให้ได้คำตอบจริงและป้องกันอันตรายจากรังสีต่อทารกในครรภ์'}];
+
+const QUIZ=[
+{q:'ข้อใดคือความหมายของ “จรรยาบรรณ”',o:['หลักความประพฤติที่ดีงามของสังคมโดยรวม','ประมวลความประพฤติ ข้อบังคับ หรือมารยาทที่กลุ่มวิชาชีพกำหนดร่วมกัน','กฎหมายที่รัฐออกบังคับทุกวิชาชีพ','ศีลธรรมส่วนบุคคลที่ไม่มีลายลักษณ์อักษรเท่านั้น'],a:1,e:'จรรยาบรรณ (Code of Ethics) เป็นประมวลความประพฤติเฉพาะกลุ่มวิชาชีพ อาจเป็นลายลักษณ์อักษรหรือไม่ก็ได้',s:4},
+{q:'คำเต็มของ ALARA ที่ถูกต้องคือข้อใด',o:['Always Are You Again','As Late As Reasonably Allowed','As Low As Reasonably Achievable','All Limits Are Radiation Approved'],a:2,e:'สไลด์ 13 และ 16 พิมพ์คลาดเคลื่อน คำถูกคือ As Low As Reasonably Achievable',s:13},
+{q:'หลักป้องกันอันตรายจากรังสี 3 ประการตาม ISRRT คือ',o:['Justification, Optimization, ALARA','Consent, Collimation, CPD','Justification, Immobilization, ALARA','Optimization, Verification, Documentation'],a:0,e:'หน้าที่ต่อผู้ป่วยให้ยึด Justification (ความคุ้มค่า) Optimization (ค่าเหมาะสมที่สุด) และ ALARA',s:13},
+{q:'ข้อใด “ไม่ใช่” หน้าที่หลัก 4 ด้านของนักรังสีเทคนิค',o:['ถ่ายภาพทางการแพทย์','จัดท่าและดูแลผู้ป่วย','วินิจฉัยโรคและสั่งการรักษาแทนรังสีแพทย์','ป้องกันอันตรายจากรังสี'],a:2,e:'นักรังสีเทคนิคประเมินคุณภาพภาพเบื้องต้นก่อนส่งแพทย์วินิจฉัย ไม่ได้วินิจฉัยโรคเอง',s:8},
+{q:'พบเพื่อนร่วมงานปฏิบัติงานไม่ปลอดภัย/ผิดจรรยาบรรณ ISRRT ให้ทำอย่างไร',o:['เงียบไว้เพื่อรักษาความสามัคคี','เข้าแทรกแซงและสนับสนุนผู้แจ้งหน่วยงานที่เกี่ยวข้อง','บอกผู้ป่วยให้เปลี่ยนสถานพยาบาล','รอให้ผู้ป่วยร้องเรียนก่อน'],a:1,e:'ISRRT กำหนดหน้าที่เชิงรุกให้เข้าแทรกแซง (Intervene) และสนับสนุนผู้แจ้งเบาะแส',s:15},
+{q:'ข้อใดอธิบายกฎหมายกับจริยธรรมวิชาชีพได้ถูกต้อง',o:['จริยธรรมวิชาชีพกำหนดหน้าที่ละเอียดสูงกว่ากฎหมายขั้นต่ำ ต้องยึดทั้งสองอย่าง','กฎหมายละเอียดกว่าจริยธรรมเสมอ','ทำตามกฎหมายครบแล้วถือว่าครบตามจริยธรรม','จริยธรรมวิชาชีพใช้เฉพาะโรงพยาบาลรัฐ'],a:0,e:'กฎหมายไม่ได้กำหนดหน้าที่ชัดเจนทุกระดับเท่าจริยธรรมวิชาชีพ จึงมีภาระผูกพันต่อผู้ป่วยและสังคมเพิ่ม',s:12},
+{q:'ตามข้อ 18 เปิดเผยความลับผู้ป่วยได้ในกรณีใด',o:['เมื่อญาติร้องขอ','เมื่อเพื่อนร่วมงานอยากใช้ประกอบการสอน','เมื่อผู้ป่วยยินยอม หรือต้องปฏิบัติตามกฎหมายหรือตามหน้าที่','เมื่อเป็นเคสน่าสนใจเพื่อเผยแพร่ในสื่อ'],a:2,e:'ข้อยกเว้นมีเพียง 3 กรณี: ความยินยอมของผู้ป่วย / ปฏิบัติตามกฎหมาย / ปฏิบัติตามหน้าที่',s:24},
+{q:'ข้อ 19 กำหนดอย่างไรเมื่อผู้ในระยะอันตรายขอความช่วยเหลือและตนช่วยได้',o:['ปฏิเสธได้หากไม่ใช่เวลาราชการ','ปฏิเสธได้หากไม่ใช่ผู้ป่วยในความรับผิดชอบ','รอคำสั่งแพทย์เป็นลายลักษณ์อักษร','ต้องไม่ปฏิเสธการช่วยเหลือ'],a:3,e:'ข้อ 19 ห้ามปฏิเสธช่วยเหลือผู้ที่อยู่ในระยะอันตรายจากการเจ็บป่วย เมื่อถูกขอร้องและตนอยู่ในฐานะที่ช่วยได้',s:24},
+{q:'การทดลองในมนุษย์ตามข้อ 30 ต้องมีสิ่งใด',o:['ความยินยอมปากเปล่า + หัวหน้างานอนุมัติ','ความยินยอมเป็นลายลักษณ์อักษร + ความเห็นชอบจากคณะกรรมการจริยธรรมการวิจัยในมนุษย์','ใบรับรองแพทย์ + ค่าตอบแทนผู้ถูกทดลอง','ความยินยอมเป็นลายลักษณ์อักษรอย่างเดียวพอ'],a:1,e:'ข้อ 30 กำหนดเงื่อนไขบังคับ 2 ประการควบคู่กันเสมอ',s:26},
+{q:'ข้อ 8 การให้ความรู้ทางสื่อมวลชนมีข้อห้ามใด',o:['ห้ามแสดงตนเป็นผู้ประกอบโรคศิลปะ','ห้ามตอบปัญหาวิชาชีพทุกกรณี','ห้ามกล่าวถึงชื่อปริญญา','ห้ามแจ้งสถานที่ทำการส่วนตัวเชิงโฆษณาหวังผลตอบแทน และห้ามแจ้งข้อความตามข้อ 7 ที่เดียวกัน/ขณะเดียวกัน'],a:3,e:'ให้ความรู้เพื่อการศึกษาของมวลชนได้ แต่ต้องไม่แฝงโฆษณาเพื่อประโยชน์ส่วนตน',s:22},
+{q:'Empathy ต่างจาก Sympathy อย่างไร',o:['Empathy คือเข้าใจเข้าถึงสถานการณ์ผู้ป่วย ส่วน Sympathy เป็นเพียงความสงสาร','Empathy คือความสงสาร ส่วน Sympathy คือความเข้าใจ','เหมือนกัน ใช้แทนกันได้ทุกบริบท','Empathy ใช้กับเด็ก Sympathy ใช้กับผู้สูงอายุ'],a:0,e:'สไลด์ระบุชัดว่าต้อง “เข้าใจ (ไม่ใช่เห็นใจ) สถานการณ์ของผู้ป่วย”',s:34},
+{q:'ข้อใดจัดเป็น Paralanguage (ภาษาเสริม)',o:['การสบตา','การกอดอก','น้ำเสียง ระดับเสียง การหยุดชั่วคราว ความเร็ว สำเนียง','การแต่งกายสะอาด'],a:2,e:'Paralanguage คือคุณลักษณะของเสียง ส่วนสบตา สีหน้า ท่าทางแขนขาเป็น Body Language',s:35},
+{q:'ข้อใดควรหลีกเลี่ยงในผู้ป่วยสูงอายุ (60 ปีขึ้นไป)',o:['ให้เวลาเคลื่อนย้ายมากขึ้น','ตรวจสอบการได้ยินและการมองเห็น','ติดเทปกาวบนผิวหนังโดยตรงและใช้ภาษาแบบพูดกับเด็ก','อธิบายขั้นตอนให้ชัดเจน'],a:2,e:'ผิวหนังผู้สูงอายุบอบบาง ฟกช้ำ/ฉีกขาดง่าย และ Elderspeak เป็นการลดทอนศักดิ์ศรี',s:48},
+{q:'แนวทางที่ถูกต้องกับผู้บกพร่องทางการได้ยินคือ',o:['พูดเสียงดังฟังชัด','ตะโกนเรียกชื่อซ้ำ ๆ','ใช้สีหน้า ท่าทาง สาธิต การเขียน หรือล่ามภาษามือ และห้ามตะโกน','สมมติว่าไม่เข้าใจแล้วคุยกับผู้ดูแลแทน'],a:2,e:'ห้ามใช้เสียงดัง/ตะโกน และห้ามคิดเองว่าไม่เข้าใจ เพราะไม่ใช่ความบกพร่องทางสติปัญญา',s:44},
+{q:'ข้อใดถูกต้องเกี่ยวกับการถ่ายภาพทางการแพทย์ในเด็ก',o:['เตรียมห้องให้พร้อมก่อนนำเด็กเข้า และปรับวิธีตามพัฒนาการ ไม่ยึดอายุตายตัว','เด็กคือผู้ใหญ่ตัวเล็ก ๆ ใช้เทคนิคเดียวกันได้','ควรบอกเด็กเสมอว่าจะไม่เจ็บเพื่อให้ร่วมมือ','ห้ามผู้ปกครองเข้าห้องทุกกรณี'],a:0,e:'“เด็กไม่ใช่ผู้ใหญ่ตัวเล็ก ๆ” การเตรียมห้องก่อนลดความกลัว หากผู้ปกครองเข้าช่วยต้องกำหนดตำแหน่งชัดเจนและป้องกันรังสี',s:51},
+{q:'การซักประวัติตั้งครรภ์/เพศสัมพันธ์ในวัยรุ่นควรทำอย่างไร',o:['ถามต่อหน้าผู้ปกครอง','ไม่ต้องถามหากดูอายุน้อย','แยกถามส่วนตัวโดยไม่มีผู้ปกครองอยู่ด้วย','ให้ผู้ปกครองตอบแทน'],a:2,e:'ถามแยกส่วนตัวเพื่อให้ได้คำตอบจริง และป้องกันอันตรายจากรังสีต่อทารกในครรภ์',s:56}];
+
+/* ===== 2. UTIL + ICONS ===== */
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+const EM={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>EM[c]), pad=n=>n<10?'0'+n:''+n;
+const ICO={search:'<circle cx="11" cy="11" r="7"/><path d="M16.6 16.6 21 21"/>',cards:'<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 4h10a3 3 0 0 1 3 3v10"/>',quiz:'<path d="M9 4h6a2 2 0 0 1 2 2v1H7V6a2 2 0 0 1 2-2Z"/><path d="M7 6H5.5A1.5 1.5 0 0 0 4 7.5v12A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 18.5 6H17"/><path d="m9 13 2 2 4-4"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M8 7h7"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>',sound:'<path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>',mute:'<path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',menu:'<path d="M4 7h16M4 12h16M4 17h11"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',chev:'<path d="m9 5 7 7-7 7"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',up:'<path d="M12 20V5M5 12l7-7 7 7"/>',shuffle:'<path d="M3 7h4l10 10h4M3 17h4l3-3M14 7h3M17 4l3 3-3 3M17 14l3 3-3 3"/>',check:'<path d="m5 12.5 4.5 4.5L19 7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>',star:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8Z"/>',alert:'<path d="M12 4.5 21 20H3Z"/><path d="M12 10v4M12 17h.01"/>',image:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/>',layers:'<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',flip:'<path d="M4 9a8 8 0 0 1 13.5-3.5L20 8"/><path d="M20 4v4h-4"/><path d="M20 15a8 8 0 0 1-13.5 3.5L4 16"/><path d="M4 20v-4h4"/>',play:'<path d="M8 5.5 19 12 8 18.5Z"/>',refresh:'<path d="M20 11a8 8 0 1 0-.7 4.5"/><path d="M20 5v6h-6"/>',bolt:'<path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z"/>'};
+const ico=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||'')+'</svg>';
+function setIcon(el,n){const h=el.querySelector('[data-ico]');if(h){h.dataset.ico=n;h.innerHTML=ico(n);}}
+const CH={},SN={};CHAPTERS.forEach(c=>CH[c.id]=c);SLIDES.forEach(s=>SN[s.n]=s);
+/* ===== 3. RENDER เนื้อหา ===== */
+function liHTML(x){const p=String(x).split('|');return p.length>1?'<b>'+esc(p[0])+'</b><span>'+esc(p.slice(1).join('|'))+'</span>':'<span>'+esc(x)+'</span>';}
+function tblHTML(head,rows){return '<div class="tbl-wrap"><table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function blockHTML(b){switch(b.k){
+ case 'p':return '<p class="b-p">'+esc(b.v)+'</p>';
+ case 'sub':return '<h4 class="b-sub">'+esc(b.v)+'</h4>';
+ case 'hl':return '<div class="b-hl">'+esc(b.v)+'</div>';
+ case 'q':return '<blockquote class="b-q">“'+esc(b.v)+'”<cite>'+esc(b.by)+'</cite></blockquote>';
+ case 'note':return '<div class="b-note">'+ico('alert')+'<div><b>จุดที่ไม่ชัดบนสไลด์</b><p>'+esc(b.v)+'</p></div></div>';
+ case 'ul':return (b.h?'<h4 class="b-h">'+esc(b.h)+'</h4>':'')+'<ul class="b-ul">'+b.v.map(x=>'<li>'+liHTML(x)+'</li>').join('')+'</ul>';
+ case 'ol':return (b.h?'<h4 class="b-h">'+esc(b.h)+'</h4>':'')+'<ol class="b-ol">'+b.v.map(x=>'<li>'+liHTML(x)+'</li>').join('')+'</ol>';
+ case 'fig':{const it=Array.isArray(b.v)?b.v:[b.v];return '<div class="b-fig"><div class="fig-h">'+ico('image')+'คำอธิบายภาพ / กราฟ / ตาราง</div><ul>'+it.map(x=>'<li>'+liHTML(x)+'</li>').join('')+'</ul></div>';}
+ default:return '';}}
+function blockText(b){return Array.isArray(b.v)?(b.h||'')+' '+b.v.join(' '):(b.v||'')+' '+(b.by||'');}
+function slideText(s){return s.t+' '+s.g+' '+s.b.map(blockText).join(' ')+' '+s.key.join(' ');}
+function termsFor(s){const h=slideText(s).toLowerCase();return GLOSSARY.filter(g=>h.indexOf(g.key.toLowerCase())>=0);}
+function slideHTML(s){const t=termsFor(s);return '<article class="slide reveal" id="s-'+s.n+'"><div class="s-top"><span class="s-num">SLIDE '+pad(s.n)+'</span><span class="s-tag">'+esc(s.g)+'</span><button class="s-copy" data-act="copy" data-n="'+s.n+'" title="คัดลอกลิงก์สไลด์นี้" aria-label="คัดลอกลิงก์สไลด์ที่ '+s.n+'">'+ico('copy')+'</button></div><h3 class="s-title">'+esc(s.t)+'</h3>'+s.b.map(blockHTML).join('')+'<div class="s-key"><h4>'+ico('star')+'ประเด็นสำคัญ</h4><ul>'+s.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul></div>'+(t.length?'<div class="s-terms">'+t.map(g=>'<button class="term-chip" data-act="term" data-key="'+esc(g.key)+'">'+esc(g.key)+'</button>').join('')+'</div>':'')+'</article>';}
+function renderLessons(){
+ $('#lessons').innerHTML=CHAPTERS.map(ch=>'<section class="chapter" id="ch-'+ch.id+'" style="--h:'+ch.h+'"><header class="ch-head"><span class="ch-big">'+pad(ch.id)+'</span><div><h2>'+esc(ch.t)+'</h2><p>'+esc(ch.d)+'</p></div><span class="ch-range">'+esc(ch.r)+'</span></header>'+SLIDES.filter(s=>s.c===ch.id).map(slideHTML).join('')+'</section>').join('');
+ $('#heroChips').innerHTML=CHAPTERS.map(ch=>'<button class="chip" style="--h:'+ch.h+'" data-act="nav" data-target="ch-'+ch.id+'"><i>'+pad(ch.id)+'</i>'+esc(ch.st)+'</button>').join('');}
+function renderOverview(){$('#ovList').innerHTML=OVERVIEW.map(o=>'<article class="ov-card reveal" style="--h:'+o.h+'"><div class="ov-n">'+o.n+'</div><div><h3>'+esc(o.t)+'</h3><small>'+esc(o.r)+'</small><p>'+esc(o.v)+'</p></div></article>').join('');}
+let mustDone=new Set();
+function renderMust(){$('#mustList').innerHTML=EXAM.must.map((m,i)=>'<button class="must-i'+(mustDone.has(i)?' on':'')+'" data-act="must" data-i="'+i+'" aria-pressed="'+mustDone.has(i)+'"><span class="box">✓</span><span>'+esc(m)+'</span></button>').join('');$('#mustCount').textContent=mustDone.size+' / '+EXAM.must.length;}
+function renderExam(){
+ $('#cxList').innerHTML=EXAM.concepts.map((c,i)=>'<div class="cx-i reveal"><i>'+(i+1)+'</i><div><b>'+esc(c.t)+'</b><p>'+esc(c.v)+'</p></div><button class="mini" data-act="jump" data-target="s-'+c.s+'">Slide '+c.s+'</button></div>').join('');
+ $('#mechList').innerHTML=EXAM.mech.map(m=>'<div class="mech"><h4 class="b-h">'+esc(m.t)+'</h4><div class="steps">'+m.v.map(r=>'<div class="step"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>').join('')+'</div></div>').join('');
+ $('#termList').innerHTML=EXAM.terms.map(k=>{const g=GLOSSARY.filter(x=>x.key===k)[0];return g?'<div class="trow"><b>'+esc(g.en)+' ('+esc(g.th)+')</b><span>'+esc(g.df)+'</span></div>':'';}).join('');
+ $('#tableList').innerHTML=EXAM.tables.map(t=>'<div class="tbl-blk"><h4 class="b-h">'+esc(t.t)+(t.note?'<span class="tbl-note">'+esc(t.note)+'</span>':'')+'</h4>'+tblHTML(t.head,t.rows)+'</div>').join('');
+ $('#highList').innerHTML=EXAM.high.map(h=>'<div class="hy-i reveal">'+ico('bolt')+'<span>'+esc(h)+'</span></div>').join('');
+ renderMust();}
+function glossCard(g){return '<article class="g-card" id="gc-'+g.idx+'"><div class="g-en">'+esc(g.en)+'</div><div class="g-th">'+esc(g.th)+'</div><p class="g-df">'+esc(g.df)+'</p>'+(g.slides.length?'<div class="g-sl">'+g.slides.map(n=>'<button data-act="jump" data-target="s-'+n+'">Slide '+n+'</button>').join('')+'</div>':'')+'</article>';}
+function glossFilter(q){const t=q.trim().toLowerCase();return t?GLOSSARY.filter(g=>(g.en+' '+g.th+' '+g.df).toLowerCase().indexOf(t)>=0):GLOSSARY;}
+function renderGlossSec(){const l=glossFilter($('#glossSecInput').value);$('#glossSecCount').textContent=l.length+' คำ';$('#glossGrid').innerHTML=l.length?l.map(glossCard).join(''):'<div class="empty">ไม่พบศัพท์ที่ตรงกัน — ลองคำสั้นลง เช่น ALARA หรือ ภาษา</div>';}
+function renderGlossDr(){const l=glossFilter($('#glossInput').value);$('#glossCount').textContent=l.length+' คำ';$('#glossList').innerHTML=l.length?l.map(glossCard).join(''):'<div class="empty">ไม่พบศัพท์ที่ค้น</div>';}
+/* ===== 4. SIDEBAR + NAVIGATION ===== */
+function renderNav(){$('#navTree').innerHTML=CHAPTERS.map(ch=>'<div class="nav-ch'+(ch.id===1?' open':'')+'" data-ch="'+ch.id+'" style="--h:'+ch.h+'"><div class="ch-row"><button class="ch-no" data-act="nav" data-target="ch-'+ch.id+'" aria-label="ไปบทที่ '+ch.id+'">'+pad(ch.id)+'</button><button class="ch-tt" data-act="nav" data-target="ch-'+ch.id+'">'+esc(ch.st)+'<em>'+esc(ch.r)+'</em></button><button class="chev" data-act="toggle-ch" data-ch="'+ch.id+'" aria-expanded="'+(ch.id===1)+'" aria-label="ย่อ/ขยายบทที่ '+ch.id+'">'+ico('chev')+'</button></div><div class="nav-list">'+SLIDES.filter(s=>s.c===ch.id).map(s=>'<button class="nav-s" data-act="nav" data-target="s-'+s.n+'"><i>'+pad(s.n)+'</i><span>'+esc(s.t)+'</span></button>').join('')+'</div></div>').join('');}
+function filterNav(q){const t=q.trim().toLowerCase();$$('#navTree .nav-ch').forEach(g=>{const hit=t&&$('.ch-tt',g).textContent.toLowerCase().indexOf(t)>=0;let n=0;$$('.nav-s',g).forEach(b=>{const ok=!t||hit||b.textContent.toLowerCase().indexOf(t)>=0;b.style.display=ok?'':'none';if(ok)n++;});const vis=!t||n>0;g.style.display=vis?'':'none';if(t&&vis)g.classList.add('open');});}
+function openMenu(){$('#sidebar').classList.add('on');$('#scrim').classList.add('on');lockCheck();}
+function closeMenu(){$('#sidebar').classList.remove('on');if(!$('#glossDrawer').classList.contains('on'))$('#scrim').classList.remove('on');lockCheck();}
+function toggleCh(id,force){const g=$('#navTree .nav-ch[data-ch="'+id+'"]');if(!g)return;const o=force===undefined?!g.classList.contains('open'):force;g.classList.toggle('open',o);$('.chev',g).setAttribute('aria-expanded',String(o));}
+let spyList=[],curSpy='';
+function topOff(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||64;}
+function setActive(id){if(id===curSpy)return;curSpy=id;$$('#navTree .act').forEach(e=>e.classList.remove('act'));let label='ภาพรวมบทเรียน';
+ if(id.indexOf('s-')===0){const s=SN[parseInt(id.slice(2),10)];if(s){label='บทที่ '+s.c+' · Slide '+s.n;const g=$('#navTree .nav-ch[data-ch="'+s.c+'"]'),l=$('#navTree .nav-s[data-target="'+id+'"]');if(g){g.classList.add('act');toggleCh(s.c,true);}if(l){l.classList.add('act');const sb=$('#sidebar'),r=l.getBoundingClientRect(),sr=sb.getBoundingClientRect();if(r.top<sr.top+80||r.bottom>sr.bottom-24)sb.scrollTop+=(r.top-sr.top)-sb.clientHeight/2;}}}
+ else if(id==='overview')label='สรุปภาพรวมเชื่อมโยงทั้งบท';else if(id==='exam')label='สรุปอ่านสอบ (Exam Notes)';else if(id==='glossary')label='อภิธานศัพท์';
+ $('#sbNow').textContent=label;}
+function onScroll(){const y=window.pageYOffset||document.documentElement.scrollTop||0,h=document.documentElement.scrollHeight-window.innerHeight;
+ $('#readBar').style.width=(h>0?Math.min(100,y/h*100):0)+'%';$('#toTop').classList.toggle('on',y>700);
+ const a=$('#heroArt');if(a&&y<1100)a.style.transform='translate3d(0,'+(y*0.07).toFixed(1)+'px,0)';
+ const line=topOff()+160;let cur=null;for(let i=0;i<spyList.length;i++){if(spyList[i].getBoundingClientRect().top<=line)cur=spyList[i];else break;}
+ setActive(cur?cur.id:'top');}
+let marks=[],markTimer=null;
+function clearMarks(){marks.forEach(m=>{const p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}});marks=[];if(markTimer){clearTimeout(markTimer);markTimer=null;}}
+function rangesOf(low,terms){const r=[];terms.forEach(t=>{let i=low.indexOf(t);while(i>=0){r.push([i,i+t.length]);i=low.indexOf(t,i+t.length);}});r.sort((a,b)=>a[0]-b[0]);const m=[];r.forEach(x=>{const l=m[m.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else m.push([x[0],x[1]]);});return m;}
+function highlightIn(root,terms){const ls=(terms||[]).map(t=>t.toLowerCase()).filter(t=>t.length>1);if(!ls.length)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),nodes=[];let nd;
+ while((nd=w.nextNode())){if(nd.nodeValue&&nd.nodeValue.trim()&&nd.parentNode&&nd.parentNode.nodeName!=='MARK')nodes.push(nd);if(nodes.length>500)break;}
+ nodes.forEach(node=>{const tx=node.nodeValue,mg=rangesOf(tx.toLowerCase(),ls);if(!mg.length)return;const f=document.createDocumentFragment();let p=0;
+  mg.forEach(r=>{if(r[0]>p)f.appendChild(document.createTextNode(tx.slice(p,r[0])));const mk=document.createElement('mark');mk.className='hit';mk.textContent=tx.slice(r[0],r[1]);f.appendChild(mk);marks.push(mk);p=r[1];});
+  if(p<tx.length)f.appendChild(document.createTextNode(tx.slice(p)));if(node.parentNode)node.parentNode.replaceChild(f,node);});
+ if(marks.length)markTimer=setTimeout(clearMarks,9000);}
+function jumpTo(id,terms){const el=document.getElementById(id);if(!el)return;clearMarks();closeMenu();el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2100);if(terms&&terms.length)highlightIn(el,terms);}
+/* ===== 5. FLASHCARDS ===== */
+const CARDS=[];
+function buildCards(){CARDS.length=0;CURATED.forEach(c=>CARDS.push({c:c.c,q:c.q,a:c.a}));SLIDES.forEach(s=>s.key.forEach(k=>CARDS.push({c:s.c,q:'สไลด์ '+s.n+' · '+s.t+' — บอกประเด็นสำคัญ',a:k})));CARDS.forEach((c,i)=>c.id=i);}
+const fc={deck:[],i:0,flip:false,known:new Set(),topic:'all',hide:false};
+function fcBuild(){let d=CARDS.filter(f=>fc.topic==='all'||String(f.c)===fc.topic);if(fc.hide)d=d.filter(f=>!fc.known.has(f.id));fc.deck=d;fc.i=0;}
+function renderFC(){const n=fc.deck.length,c=n?fc.deck[fc.i]:null,ch=c?CH[c.c]:null;
+ $('#fcCard').classList.remove('flip');fc.flip=false;
+ $('#fcQ').textContent=c?c.q:'ไม่มีบัตรคำในตัวกรองนี้';$('#fcA').textContent=c?c.a:'ลองปิด “ซ่อนใบที่จำได้” หรือเลือกชุดอื่น';
+ $('#fcTagQ').textContent=ch?'บทที่ '+ch.id+' · '+ch.st:'—';$('#fcTagA').textContent=ch?'บทที่ '+ch.id:'—';
+ $('#fcPos').textContent=(n?fc.i+1:0)+' / '+n;$('#fcKnown').textContent='จำได้ '+fc.known.size+' / '+CARDS.length;
+ $('#fcBar').style.width=(n?(fc.i+1)/n*100:0)+'%';$('#flashPanel').style.setProperty('--h',ch?ch.h:190);
+ ['#btnFcPrev','#btnFcNext','#btnFcFlip','#btnFcKnown','#btnFcAgain'].forEach(s=>{$(s).disabled=!n;});}
+function fcFlip(){if(!fc.deck.length)return;fc.flip=!fc.flip;$('#fcCard').classList.toggle('flip',fc.flip);sfx('flip');}
+function fcMove(d){if(!fc.deck.length)return;fc.i=(fc.i+d+fc.deck.length)%fc.deck.length;renderFC();sfx('tick');}
+function fcMark(ok){if(!fc.deck.length)return;const c=fc.deck[fc.i];if(ok)fc.known.add(c.id);else fc.known.delete(c.id);sfx(ok?'ok':'tick');
+ try{localStorage.setItem('rt-known',JSON.stringify(Array.from(fc.known)));}catch(e){}
+ if(fc.hide&&ok){fcBuild();renderFC();return;} $('#fcKnown').textContent='จำได้ '+fc.known.size+' / '+CARDS.length;fcMove(1);}
+function fcShuffle(){for(let i=fc.deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=fc.deck[i];fc.deck[i]=fc.deck[j];fc.deck[j]=t;}fc.i=0;renderFC();sfx('tick');}
+function openFlash(sh){$('#flash').classList.add('on');lockCheck();fcBuild();if(sh)fcShuffle();else renderFC();$('#btnFcNext').focus();}
+function closeFlash(){$('#flash').classList.remove('on');lockCheck();}
+/* ===== 6. QUIZ ===== */
+const qz={list:[],i:0,ans:[],done:false},LT=['ก','ข','ค','ง'];
+function qzReset(l){qz.list=l.slice();qz.i=0;qz.done=false;qz.ans=qz.list.map(()=>null);renderQuiz();}
+function qzScore(){return qz.ans.filter((a,i)=>a===qz.list[i].a).length;}
+function renderQuiz(){const T=qz.list.length;if(!T){closeQuiz();return;}
+ $('#qzPos').textContent=qz.done?'ผลคะแนน':'ข้อ '+(qz.i+1)+' / '+T;
+ if(qz.done){renderResult();return;}
+ const q=qz.list[qz.i],p=qz.ans[qz.i],has=p!==null,s=SN[q.s],ch=s?CH[s.c]:null;
+ let h='<div class="q-head"><span class="q-n">ข้อ '+(qz.i+1)+' / '+T+'</span><span class="q-topic">'+(ch?'บทที่ '+ch.id+' · '+esc(ch.st):'')+'</span></div><div class="q-text">'+esc(q.q)+'</div><div class="opts">';
+ h+=q.o.map((o,i)=>{let c='opt';if(has){if(i===q.a)c+=' ok';else if(i===p)c+=' no';else c+=' dim';}return '<button class="'+c+'" data-act="q-opt" data-i="'+i+'"'+(has?' disabled':'')+'><i>'+LT[i]+'</i><span>'+esc(o)+'</span></button>';}).join('')+'</div>';
+ if(has){const g=p===q.a;h+='<div class="exp '+(g?'good':'bad')+'"><b>'+ico(g?'check':'alert')+(g?'ถูกต้อง!':'ยังไม่ถูก — เฉลยคือข้อ '+LT[q.a])+'</b><p>'+esc(q.e)+'</p><button class="mini" data-act="q-read" data-n="'+q.s+'">อ่านสไลด์ที่ '+q.s+'</button></div>';}
+ $('#qzBody').innerHTML=h;$('#qzBody').scrollTop=0;
+ const done=qz.ans.filter(a=>a!==null).length,last=qz.i===T-1;
+ $('#qzFoot').innerHTML='<span class="g-count">คะแนน '+qzScore()+' / '+T+'</span><div class="bar"><i style="width:'+(done/T*100)+'%"></i></div><span class="grow"></span><button class="mini-btn" data-act="q-restart">'+ico('refresh')+'เริ่มใหม่</button><button class="mini-btn acc" data-act="q-next"'+(has?'':' disabled')+'>'+(last?'ดูผลคะแนน':'ข้อถัดไป')+ico('right')+'</button>';}
+function renderResult(){const T=qz.list.length,g=qzScore(),pc=Math.round(g/T*100),C=2*Math.PI*62;
+ let band='ควรกลับไปอ่านเนื้อหาอีกครั้ง แล้วลองใหม่';if(pc>=90)band='ยอดเยี่ยมมาก — พร้อมเข้าห้องสอบ';else if(pc>=75)band='ดีมาก ทบทวนข้อที่พลาดอีกนิด';else if(pc>=50)band='พอใช้ — ทบทวนจุดที่ผิดให้แม่นขึ้น';
+ let h='<div class="res"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle class="bgc" cx="75" cy="75" r="62"/><circle class="fgc" id="ringFg" cx="75" cy="75" r="62" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'"/></svg><b>'+pc+'%</b></div><h3>'+band+'</h3><p>ตอบถูก '+g+' จาก '+T+' ข้อ</p><div class="res-stats"><div class="rs"><b style="color:var(--gr)">'+g+'</b>ถูก</div><div class="rs"><b style="color:var(--rd)">'+(T-g)+'</b>ผิด</div><div class="rs"><b>'+T+'</b>ทั้งหมด</div></div></div><div class="rev">';
+ h+=qz.list.map((q,i)=>{const ok=qz.ans[i]===q.a;return '<div class="rev-i '+(ok?'good':'bad')+'"><span class="ic">'+(ok?'✓':'✕')+'</span><div><b>'+(i+1)+'. '+esc(q.q)+'</b><span>เฉลย: <em>'+esc(q.o[q.a])+'</em>'+(ok?'':' · คุณตอบ: '+esc(qz.ans[i]===null?'—':q.o[qz.ans[i]]))+'</span><span>'+esc(q.e)+'</span><button class="mini" data-act="q-read" data-n="'+q.s+'">Slide '+q.s+'</button></div></div>';}).join('')+'</div>';
+ $('#qzBody').innerHTML=h;$('#qzBody').scrollTop=0;
+ const w=T-g;
+ $('#qzFoot').innerHTML='<button class="mini-btn no" data-act="q-wrong"'+(w?'':' disabled')+'>ทบทวนข้อที่ผิด ('+w+')</button><span class="grow"></span><button class="mini-btn" data-act="q-restart">'+ico('refresh')+'ทำใหม่</button><button class="mini-btn acc" data-act="quiz-close">ปิด</button>';
+ setTimeout(()=>{const r=$('#ringFg');if(r)r.setAttribute('stroke-dashoffset',String(C*(1-pc/100)));},60);}
+function qzPick(i){if(qz.done||qz.ans[qz.i]!==null||i>=qz.list[qz.i].o.length)return;qz.ans[qz.i]=i;sfx(i===qz.list[qz.i].a?'ok':'no');renderQuiz();}
+function qzNext(){if(qz.ans[qz.i]===null)return;if(qz.i===qz.list.length-1){qz.done=true;sfx('win');renderQuiz();}else{qz.i++;renderQuiz();sfx('tick');}}
+function openQuiz(){$('#quiz').classList.add('on');lockCheck();qzReset(QUIZ);}
+function closeQuiz(){$('#quiz').classList.remove('on');lockCheck();}
+/* ===== 7. SEARCH + GLOSSARY ===== */
+let IDX=[],spotItems=[],spotSel=0;
+const KIND={slide:'สไลด์',term:'ศัพท์',exam:'สรุปสอบ',link:'ทางลัด'};
+function buildIndex(){IDX=[];
+ SLIDES.forEach(s=>IDX.push({k:'slide',t:'Slide '+s.n+' · '+s.t,x:slideText(s),id:'s-'+s.n}));
+ GLOSSARY.forEach(g=>IDX.push({k:'term',t:g.en+' — '+g.th,x:g.df,key:g.key}));
+ EXAM.concepts.forEach(c=>IDX.push({k:'exam',t:c.t,x:c.v,id:'exam-concepts'}));
+ EXAM.mech.forEach(m=>IDX.push({k:'exam',t:m.t,x:m.v.map(r=>r.join(' ')).join(' '),id:'exam-mech'}));
+ EXAM.tables.forEach(t=>IDX.push({k:'exam',t:t.t,x:t.rows.map(r=>r.join(' ')).join(' '),id:'exam-tables'}));
+ EXAM.high.forEach((h,i)=>IDX.push({k:'exam',t:'High-Yield ข้อ '+(i+1),x:h,id:'exam-high'}));
+ EXAM.must.forEach((m,i)=>IDX.push({k:'exam',t:'Must Remember ข้อ '+(i+1),x:m,id:'exam-must'}));
+ OVERVIEW.forEach(o=>IDX.push({k:'exam',t:o.t,x:o.v,id:'overview'}));}
+function snip(text,terms){const low=text.toLowerCase();let f=-1;terms.forEach(t=>{const i=low.indexOf(t);if(i>=0&&(f<0||i<f))f=i;});
+ const st=Math.max(0,f-45),raw=(st>0?'…':'')+text.slice(st,st+165),mg=rangesOf(raw.toLowerCase(),terms);
+ if(!mg.length)return esc(raw);let out='',p=0;mg.forEach(r=>{out+=esc(raw.slice(p,r[0]))+'<mark>'+esc(raw.slice(r[0],r[1]))+'</mark>';p=r[1];});return out+esc(raw.slice(p));}
+function renderSpot(){const q=$('#spotInput').value.trim(),terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+ if(!terms.length){spotItems=CHAPTERS.map(ch=>({k:'link',t:'บทที่ '+ch.id+' · '+ch.st,x:ch.d+' ('+ch.r+')',id:'ch-'+ch.id})).concat([{k:'link',t:'สรุปภาพรวมเชื่อมโยงทั้งบท',x:'PART 2 · โครงสร้างความรู้ 4 ชั้น',id:'overview'},{k:'link',t:'สรุปอ่านสอบ (Exam Notes)',x:'PART 3 · แนวคิดหลัก ตารางเปรียบเทียบ Must Remember',id:'exam'},{k:'link',t:'อภิธานศัพท์ 22 คำ',x:'PART 4 · ศัพท์อังกฤษ–ไทย',id:'glossary'}]);}
+ else{const sc=[];IDX.forEach(e=>{const ti=e.t.toLowerCase(),hay=(e.t+' '+e.x).toLowerCase();let ok=true,s=0;terms.forEach(t=>{if(hay.indexOf(t)<0)ok=false;if(ti.indexOf(t)>=0)s+=12;});if(!ok)return;s+=Math.min(8,hay.split(terms[0]).length-1);sc.push({e:e,s:s});});sc.sort((a,b)=>b.s-a.s);spotItems=sc.slice(0,40).map(o=>o.e);}
+ spotSel=0;$('#spotCount').textContent=terms.length?spotItems.length+' ผลลัพธ์':'ทางลัด';
+ $('#spotList').innerHTML=spotItems.length?spotItems.map((e,i)=>{let hue=190;if(e.k==='slide'){const s=SN[parseInt(e.id.slice(2),10)];if(s)hue=CH[s.c].h;}
+  return '<button class="sr '+e.k+(i===0?' sel':'')+'" style="--h:'+hue+'" data-act="spot-go" data-idx="'+i+'"><span class="kind">'+KIND[e.k]+'</span><div><b>'+(terms.length?snip(e.t,terms):esc(e.t))+'</b><p>'+(terms.length?snip(e.x,terms):esc(e.x))+'</p></div></button>';}).join(''):'<div class="empty">ไม่พบ “'+esc(q)+'” — ลองคำสั้นลง เช่น ALARA, ข้อ 18, วัยรุ่น</div>';}
+function spotMove(d){if(!spotItems.length)return;spotSel=(spotSel+d+spotItems.length)%spotItems.length;const all=$$('#spotList .sr');all.forEach((b,i)=>b.classList.toggle('sel',i===spotSel));if(all[spotSel])all[spotSel].scrollIntoView({block:'nearest'});}
+function spotGo(i){const e=spotItems[i];if(!e)return;const terms=$('#spotInput').value.trim().toLowerCase().split(/\s+/).filter(Boolean);closeSpot();if(e.k==='term'){openGloss(e.key);return;}jumpTo(e.id,terms);sfx('tick');}
+function openSpot(){$('#spot').classList.add('on');lockCheck();$('#spotInput').value='';renderSpot();setTimeout(()=>$('#spotInput').focus(),30);}
+function closeSpot(){$('#spot').classList.remove('on');lockCheck();}
+function openGloss(key){$('#glossDrawer').classList.add('on');$('#scrim').classList.add('on');lockCheck();$('#glossInput').value=key||'';renderGlossDr();
+ if(key){const g=GLOSSARY.filter(x=>x.key===key)[0];if(g){const c=$('#glossList #gc-'+g.idx);if(c){c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),2100);}}}else setTimeout(()=>$('#glossInput').focus(),60);}
+function closeGloss(){$('#glossDrawer').classList.remove('on');if(!$('#sidebar').classList.contains('on'))$('#scrim').classList.remove('on');lockCheck();}
+/* ===== 8. THEME / SOUND / EVENTS / INIT ===== */
+function lockCheck(){const any=['spot','flash','quiz','glossDrawer'].some(id=>document.getElementById(id).classList.contains('on'))||$('#sidebar').classList.contains('on');document.body.classList.toggle('locked',any);}
+let soundOn=true,ac=null;
+function tone(f,d,t,v,dl){const t0=ac.currentTime+(dl||0),o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d+0.03);}
+function sfx(k){if(!soundOn)return;try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();}if(ac.state==='suspended')ac.resume();
+ if(k==='flip'){tone(520,.13,'sine',.05);tone(780,.12,'sine',.035,.06);}else if(k==='ok'){tone(660,.14,'triangle',.06);tone(990,.2,'triangle',.05,.09);}else if(k==='no'){tone(200,.2,'sawtooth',.035);tone(150,.22,'sawtooth',.03,.08);}else if(k==='win'){[523,659,784,1046].forEach((f,i)=>tone(f,.26,'triangle',.05,i*.11));}else tone(440,.07,'sine',.03);}catch(e){}}
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#060a11':'#eaeff5');setIcon($('#btnTheme'),t==='dark'?'sun':'moon');$('#btnTheme').setAttribute('aria-label',t==='dark'?'สลับเป็นธีมสว่าง':'สลับเป็นธีมมืด');try{localStorage.setItem('rt-theme',t);}catch(e){}}
+let tT=null;
+function toast(m){$('#toastMsg').textContent=m;$('#toast').classList.add('on');if(tT)clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),2400);}
+function copyLink(n){const url=location.href.split('#')[0]+'#s-'+n,ok=()=>toast('คัดลอกลิงก์ Slide '+n+' แล้ว');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,()=>toast('ลิงก์สไลด์นี้: #s-'+n));
+ else{try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();}catch(e){toast('ลิงก์สไลด์นี้: #s-'+n);}}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const d=b.dataset;
+ switch(d.act){
+ case 'menu':openMenu();break;
+ case 'close-menu':closeMenu();closeGloss();break;
+ case 'nav':case 'jump':jumpTo(d.target);sfx('tick');break;
+ case 'toggle-ch':toggleCh(parseInt(d.ch,10));break;
+ case 'theme':applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');sfx('tick');break;
+ case 'sound':soundOn=!soundOn;setIcon($('#btnSound'),soundOn?'sound':'mute');$('#btnSound').setAttribute('aria-pressed',String(soundOn));try{localStorage.setItem('rt-sound',soundOn?'1':'0');}catch(e){}if(soundOn)sfx('ok');toast(soundOn?'เปิดเสียงตอบโต้แล้ว':'ปิดเสียงแล้ว');break;
+ case 'spot':openSpot();break;
+ case 'spot-close':closeSpot();break;
+ case 'spot-go':spotGo(parseInt(d.idx,10));break;
+ case 'flash':openFlash(false);break;
+ case 'flash-shuffle':openFlash(true);break;
+ case 'flash-close':closeFlash();break;
+ case 'fc-flip':fcFlip();break;
+ case 'fc-prev':fcMove(-1);break;
+ case 'fc-next':fcMove(1);break;
+ case 'fc-shuffle':fcShuffle();toast('สลับลำดับบัตรคำแล้ว');break;
+ case 'fc-known':fcMark(true);break;
+ case 'fc-again':fcMark(false);break;
+ case 'quiz':openQuiz();break;
+ case 'quiz-close':closeQuiz();break;
+ case 'q-opt':qzPick(parseInt(d.i,10));break;
+ case 'q-next':qzNext();break;
+ case 'q-restart':qzReset(QUIZ);sfx('tick');break;
+ case 'q-wrong':qzReset(qz.list.filter((q,i)=>qz.ans[i]!==q.a));sfx('tick');break;
+ case 'q-read':closeQuiz();jumpTo('s-'+parseInt(d.n,10));break;
+ case 'gloss':openGloss('');break;
+ case 'gloss-close':closeGloss();break;
+ case 'term':openGloss(d.key);break;
+ case 'copy':copyLink(parseInt(d.n,10));break;
+ case 'must':{const i=parseInt(d.i,10);if(mustDone.has(i))mustDone.delete(i);else mustDone.add(i);try{localStorage.setItem('rt-must',JSON.stringify(Array.from(mustDone)));}catch(e){}renderMust();sfx('tick');break;}
+ case 'must-reset':mustDone.clear();try{localStorage.removeItem('rt-must');}catch(e){}renderMust();toast('ล้างเช็กลิสต์แล้ว');break;
+ case 'top':window.scrollTo({top:0,behavior:'smooth'});break;
+ default:break;}});
+document.addEventListener('keydown',ev=>{const k=ev.key,ae=document.activeElement,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(ae?ae.tagName:'');
+ if((ev.ctrlKey||ev.metaKey)&&(k==='k'||k==='K')){ev.preventDefault();openSpot();return;}
+ if(k==='Escape'){if($('#spot').classList.contains('on'))closeSpot();else if($('#flash').classList.contains('on'))closeFlash();else if($('#quiz').classList.contains('on'))closeQuiz();else if($('#glossDrawer').classList.contains('on'))closeGloss();else closeMenu();return;}
+ if($('#spot').classList.contains('on')){if(k==='ArrowDown'){ev.preventDefault();spotMove(1);}else if(k==='ArrowUp'){ev.preventDefault();spotMove(-1);}else if(k==='Enter'){ev.preventDefault();spotGo(spotSel);}return;}
+ if($('#flash').classList.contains('on')&&!typing){if(k==='ArrowRight'){ev.preventDefault();fcMove(1);}else if(k==='ArrowLeft'){ev.preventDefault();fcMove(-1);}else if(k===' '||k==='Enter'){ev.preventDefault();fcFlip();}return;}
+ if($('#quiz').classList.contains('on')&&!typing&&!qz.done){if(k>='1'&&k<='4'){ev.preventDefault();qzPick(parseInt(k,10)-1);}else if(k==='Enter'){ev.preventDefault();qzNext();}return;}
+ if(k==='/'&&!typing){ev.preventDefault();openSpot();}});
+function init(){
+ $$('[data-ico]').forEach(el=>{el.innerHTML=ico(el.dataset.ico);});
+ GLOSSARY.forEach((g,i)=>{g.idx=i;g.slides=SLIDES.filter(s=>slideText(s).toLowerCase().indexOf(g.key.toLowerCase())>=0).map(s=>s.n);});
+ buildCards();renderLessons();renderNav();renderOverview();renderExam();renderGlossSec();renderGlossDr();buildIndex();
+ spyList=$$('.slide, #overview, #exam, #glossary');
+ $('#fcTopic').innerHTML='<option value="all">ทุกบท ('+CARDS.length+' ใบ)</option>'+CHAPTERS.map(ch=>'<option value="'+ch.id+'">บทที่ '+ch.id+' · '+esc(ch.st)+' ('+CARDS.filter(f=>f.c===ch.id).length+')</option>').join('');
+ $('#statCards').textContent=CARDS.length;
+ let th='dark';try{th=localStorage.getItem('rt-theme')||'dark';soundOn=localStorage.getItem('rt-sound')!=='0';mustDone=new Set(JSON.parse(localStorage.getItem('rt-must')||'[]'));fc.known=new Set(JSON.parse(localStorage.getItem('rt-known')||'[]'));}catch(e){}
+ applyTheme(th);setIcon($('#btnSound'),soundOn?'sound':'mute');$('#btnSound').setAttribute('aria-pressed',String(soundOn));renderMust();
+ $('#navFilter').addEventListener('input',e=>filterNav(e.target.value));
+ $('#spotInput').addEventListener('input',renderSpot);
+ $('#glossSecInput').addEventListener('input',renderGlossSec);
+ $('#glossInput').addEventListener('input',renderGlossDr);
+ $('#fcTopic').addEventListener('change',e=>{fc.topic=e.target.value;fcBuild();renderFC();});
+ $('#fcHide').addEventListener('change',e=>{fc.hide=e.target.checked;fcBuild();renderFC();});
+ const io=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -40px 0px',threshold:0.04});
+ $$('.reveal').forEach(el=>io.observe(el));
+ let tick=false;window.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false;});},{passive:true});
+ window.addEventListener('resize',()=>{if(window.innerWidth>1180)closeMenu();onScroll();});
+ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&document.getElementById(id))jumpTo(id);});
+ onScroll();const hs=location.hash.slice(1);if(hs&&document.getElementById(hs))setTimeout(()=>jumpTo(hs),120);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+</script>
+</body>
+</html>
