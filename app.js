@@ -50,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const LS_SPLIT_PCT = "studyvault_split_pct";
   const LS_SWAP_SIDES = "studyvault_swap_sides";
   const LS_LOCKED_SUBJECT = "studyvault_locked_subject";
+  const LS_READ_PROGRESS = "studyvault_reading_progress_v1"; // { [slideId]: { page, fracY, fracX, zoom, total, ts } }
+  const LS_LAST_READ = "studyvault_last_read_v1"; // { subId, topicId, slideId, ts }
 
   const KNOWN_FRAME_RESTRICTED = [
     "chat.qwen.ai",
@@ -1582,6 +1584,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ? catSubjects.find(s => s.id === selectedHomeSubjectId) || null
       : null;
     renderSelectedSubjectBanner(selectedSub);
+    renderContinueReadingCard(selectedSub);
 
     const q = searchQuery.toLowerCase().trim();
     const scopeSubjects = selectedSub ? [selectedSub] : catSubjects;
@@ -1883,6 +1886,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   window.navigateHome = function(updateHash = true, forceSubjectId = undefined) {
+    saveReadingProgressNow();
     if (forceSubjectId !== undefined) selectedHomeSubjectId = forceSubjectId || "__ALL__";
     activeSubjectId = null;
     activeTopicId = null;
@@ -3012,6 +3016,144 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     pdfCurrPage = current;
     pdfCurrPageEl.textContent = String(current).padStart(2, "0");
+    scheduleSaveReadingProgress();
+  }
+
+  // ===== Resume Reading (remember last page + zoom per slide, per device) =====
+  let readProgressTimer = null;
+  let pdfRestoringProgress = false;
+
+  function loadReadingProgressMap() {
+    const map = loadJSON(LS_READ_PROGRESS, {});
+    return map && typeof map === "object" ? map : {};
+  }
+
+  function saveReadingProgressNow() {
+    if (!activePdfDoc || !activePdfSlideId || pdfRestoringProgress) return;
+    const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${pdfCurrPage}"]`);
+    let fracY = 0;
+    if (slot) {
+      fracY = Math.max(0, Math.min(1, (pdfPagesContainer.scrollTop - slot.offsetTop + 12) / Math.max(1, slot.offsetHeight)));
+    }
+    const maxX = pdfPagesContainer.scrollWidth - pdfPagesContainer.clientWidth;
+    const fracX = maxX > 4 ? Math.max(0, Math.min(1, pdfPagesContainer.scrollLeft / maxX)) : 0;
+    const map = loadReadingProgressMap();
+    map[activePdfSlideId] = {
+      page: pdfCurrPage,
+      fracY: Math.round(fracY * 1000) / 1000,
+      fracX: Math.round(fracX * 1000) / 1000,
+      zoom: Math.round(pdfZoom * 100) / 100,
+      total: activePdfDoc.numPages,
+      ts: Date.now()
+    };
+    // Keep storage small: only the 60 most recent slides
+    const keys = Object.keys(map);
+    if (keys.length > 60) {
+      keys.sort((a, b) => (map[a].ts || 0) - (map[b].ts || 0)).slice(0, keys.length - 60).forEach(k => delete map[k]);
+    }
+    try { localStorage.setItem(LS_READ_PROGRESS, JSON.stringify(map)); } catch {}
+    if (activeSubjectId) {
+      try {
+        localStorage.setItem(LS_LAST_READ, JSON.stringify({
+          subId: activeSubjectId,
+          topicId: activeTopicId,
+          slideId: activePdfSlideId,
+          ts: Date.now()
+        }));
+      } catch {}
+    }
+  }
+
+  function scheduleSaveReadingProgress() {
+    if (pdfRestoringProgress) return;
+    clearTimeout(readProgressTimer);
+    readProgressTimer = setTimeout(saveReadingProgressNow, 350);
+  }
+
+  window.addEventListener("pagehide", saveReadingProgressNow);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveReadingProgressNow();
+  });
+
+  function restorePdfScrollFromProgress(saved) {
+    const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${saved.page}"]`);
+    if (!slot) return;
+    pdfPagesContainer.scrollTop = Math.max(0, slot.offsetTop - 12 + slot.offsetHeight * (saved.fracY || 0));
+    const maxX = pdfPagesContainer.scrollWidth - pdfPagesContainer.clientWidth;
+    pdfPagesContainer.scrollLeft = maxX > 4 ? maxX * (saved.fracX || 0) : 0;
+    pdfCurrPage = saved.page;
+    pdfCurrPageEl.textContent = String(saved.page).padStart(2, "0");
+  }
+
+  window.restartPdfFromFirstPage = function() {
+    if (!activePdfDoc) return;
+    pdfPagesContainer.scrollTo({ top: 0, left: 0 });
+    pdfCurrPage = 1;
+    pdfCurrPageEl.textContent = "01";
+    scheduleSaveReadingProgress();
+  };
+
+  window.resumeLastRead = function() {
+    const last = loadJSON(LS_LAST_READ, null);
+    if (!last || !last.subId) return;
+    const sub = allSubjects.find(s => s.id === last.subId);
+    if (!sub) return;
+    openTopicStudio(last.subId, last.topicId, { slideId: last.slideId, openSlides: true });
+  };
+
+  window.dismissContinueReading = function() {
+    localStorage.removeItem(LS_LAST_READ);
+    renderContinueReadingCard();
+  };
+
+  function renderContinueReadingCard(selectedSub = null) {
+    const host = document.getElementById("continue-reading-card");
+    if (!host) return;
+    const last = loadJSON(LS_LAST_READ, null);
+    const sub = last ? allSubjects.find(s => s.id === last.subId) : null;
+    const slide = sub ? (sub.slides || []).find(sl => sl.id === last.slideId) : null;
+    const topic = sub
+      ? ((sub.topics || []).find(t => t.id === last.topicId) || (sub.topics || []).find(t => (t.slides || []).some(sl => sl.id === last.slideId)))
+      : null;
+    const prog = slide ? loadReadingProgressMap()[slide.id] : null;
+    const hide = !sub || !slide || !prog || searchQuery.trim() || (selectedSub && selectedSub.id !== sub.id);
+    if (hide) {
+      host.className = "hidden";
+      host.innerHTML = "";
+      return;
+    }
+    const total = Math.max(1, prog.total || 1);
+    const page = Math.max(1, Math.min(total, prog.page || 1));
+    const pct = Math.round((page / total) * 100);
+    host.className = "sv-surface rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-[var(--accent-32)]";
+    host.innerHTML = `
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${sub.accent || 'from-indigo-500 to-purple-500'} flex items-center justify-center text-white text-lg shadow-sm flex-shrink-0">${sub.icon || "📘"}</div>
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex items-center gap-1.5 text-[11px] flex-wrap">
+            <span class="font-semibold text-[var(--accent)] flex items-center gap-1"><i class="ph ph-book-open-text"></i>อ่านต่อจากครั้งก่อน</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-[var(--accent-08)] text-[var(--accent)] border border-[var(--accent-32)] font-bold tnum">${sub.code}</span>
+            <span class="text-[var(--tx3)] truncate max-w-[220px]">${topic ? topic.title : sub.title}</span>
+          </div>
+          <p class="text-sm font-bold text-[var(--tx)] truncate">${slide.title}</p>
+          <div class="flex items-center gap-2">
+            <div class="h-1.5 flex-1 max-w-[260px] rounded-full bg-[var(--s3)] overflow-hidden">
+              <div class="h-full rounded-full bg-[var(--accent)]" style="width:${pct}%"></div>
+            </div>
+            <span class="text-[11px] text-[var(--tx2)] tnum whitespace-nowrap">หน้า ${page}/${total} • ${pct}%</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button onclick="dismissContinueReading()" class="h-9 w-9 rounded-xl text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] flex items-center justify-center transition" title="ซ่อนการ์ดนี้">
+          <i class="ph ph-x text-sm"></i>
+        </button>
+        <button id="continue-reading-btn" onclick="resumeLastRead()" class="sv-btn-primary h-9 px-4 rounded-xl text-xs flex items-center gap-1.5">
+          <span>อ่านต่อหน้า ${page}</span>
+          <i class="ph ph-arrow-right"></i>
+        </button>
+      </div>
+    `;
   }
 
   pdfPagesContainer.addEventListener("scroll", () => {
@@ -3229,7 +3371,27 @@ document.addEventListener("DOMContentLoaded", () => {
       pdfCurrPage = 1;
       pdfZoom = 1;
       lastPdfContainerW = 0;
+
+      const saved = slideId ? loadReadingProgressMap()[slideId] : null;
+      const canResume = saved && Number(saved.page) >= 1 && Number(saved.page) <= loadedDoc.numPages &&
+        (Number(saved.page) > 1 || (saved.fracY || 0) > 0.02 || Math.abs((saved.zoom || 1) - 1) > 0.01);
+      if (canResume) {
+        pdfRestoringProgress = true;
+        pdfZoom = Math.max(0.6, Math.min(3.0, Number(saved.zoom) || 1));
+      }
       await buildPdfPageSlots(false);
+      if (canResume && activePdfDoc === loadedDoc) {
+        restorePdfScrollFromProgress(saved);
+        requestAnimationFrame(() => {
+          pdfRestoringProgress = false;
+          if (Number(saved.page) > 1) {
+            showToast(`📖 อ่านต่อจากหน้า ${saved.page}/${loadedDoc.numPages} (กด "เลิกทำ" เพื่อเริ่มหน้า 1)`, () => restartPdfFromFirstPage());
+          }
+        });
+      } else {
+        pdfRestoringProgress = false;
+        saveReadingProgressNow();
+      }
     } catch (err) {
       console.error("PDF.js render error:", err);
       slidePdfViewer.classList.add("hidden");
@@ -4231,7 +4393,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.resetToDefaultData = async function() {
     if (confirm("ต้องการล้างข้อมูลและโน้ตที่เก็บเฉพาะในเครื่องนี้ เพื่อกลับไปรับข้อมูลล่าสุดจากเว็บกลางหรือไม่?")) {
-      [LS_CUSTOM_SUBJECTS, LS_DELETED_SUBJECTS, LS_CUSTOM_TOPICS, LS_DELETED_TOPICS, LS_TOPIC_OVERRIDES, LS_CUSTOM_LINKS, LS_DELETED_LINKS, LS_LINK_OVERRIDES, LS_CUSTOM_SLIDES, LS_DELETED_SLIDES, LS_SLIDE_OVERRIDES, LS_FAVORITES, LS_LOCKED_SUBJECT].forEach(k => localStorage.removeItem(k));
+      [LS_CUSTOM_SUBJECTS, LS_DELETED_SUBJECTS, LS_CUSTOM_TOPICS, LS_DELETED_TOPICS, LS_TOPIC_OVERRIDES, LS_CUSTOM_LINKS, LS_DELETED_LINKS, LS_LINK_OVERRIDES, LS_CUSTOM_SLIDES, LS_DELETED_SLIDES, LS_SLIDE_OVERRIDES, LS_FAVORITES, LS_LOCKED_SUBJECT, LS_READ_PROGRESS, LS_LAST_READ].forEach(k => localStorage.removeItem(k));
       await StudyVaultDB.clearAll().catch(() => {});
       blobUrlCache.clear();
       customSubjects = []; deletedSubjectIds.clear();
