@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T14:20:20.117Z",
+  "updatedAt": "2026-11-30T14:20:51.356Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -248,8 +248,8 @@
           "id": "top-1795963076167",
           "title": "จารสละ",
           "subtitle": "",
-          "updatedAt": "2026-11-29",
-          "createdAt": 1795963296745,
+          "updatedAt": "2026-11-30",
+          "createdAt": 1796048445604,
           "link": {
             "id": "lnk-1795963296745",
             "title": "จารสละ",
@@ -258,11 +258,20 @@
             "url": "shared-assets/links/lnk-1795963296745.html",
             "badge": "HTML ในตัว",
             "frameRestricted": false,
-            "updatedAt": "2026-11-29",
+            "updatedAt": "2026-11-30",
             "externalUrl": "https://chat.qwen.ai/s/deploy/t_fa37639c-fe04-4206-9fbf-009ca33adfcb",
             "repoPath": "shared-assets/links/lnk-1795963296745.html"
           },
-          "slides": []
+          "slides": [
+            {
+              "id": "sl-1796048445588",
+              "title": "บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการ.pptx22",
+              "type": "pdf",
+              "updatedAt": "2026-11-30",
+              "repoPath": "shared-assets/slides/sl-1796048445588.pdf",
+              "url": "shared-assets/slides/sl-1796048445588.pdf"
+            }
+          ]
         },
         {
           "id": "top-1795963100060",
