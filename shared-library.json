@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T15:42:18.249Z",
+  "updatedAt": "2026-11-30T14:20:20.117Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -216,8 +216,8 @@
               "title": "Lect 1 film",
               "type": "pdf",
               "updatedAt": "2026-11-29",
-              "repoPath": "shared-assets/slides/sl-1795966920876.pdf",
-              "url": "shared-assets/slides/sl-1795966920876.pdf"
+              "url": "shared-assets/slides/sl-1795966920876.pdf",
+              "repoPath": "shared-assets/slides/sl-1795966920876.pdf"
             }
           ]
         }
@@ -262,16 +262,7 @@
             "externalUrl": "https://chat.qwen.ai/s/deploy/t_fa37639c-fe04-4206-9fbf-009ca33adfcb",
             "repoPath": "shared-assets/links/lnk-1795963296745.html"
           },
-          "slides": [
-            {
-              "id": "sl-1795963076126",
-              "title": "บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการ",
-              "type": "pdf",
-              "updatedAt": "2026-11-29",
-              "url": "shared-assets/slides/sl-1795963076126.pdf",
-              "repoPath": "shared-assets/slides/sl-1795963076126.pdf"
-            }
-          ]
+          "slides": []
         },
         {
           "id": "top-1795963100060",
@@ -408,8 +399,8 @@
               "title": "Introduction of Radiopathology (2026)",
               "type": "pdf",
               "updatedAt": "2026-11-29",
-              "repoPath": "shared-assets/slides/sl-1795966823270.pdf",
-              "url": "shared-assets/slides/sl-1795966823270.pdf"
+              "url": "shared-assets/slides/sl-1795966823270.pdf",
+              "repoPath": "shared-assets/slides/sl-1795966823270.pdf"
             }
           ]
         }
