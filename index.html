@@ -821,6 +821,11 @@
                     <i class="ph ph-broom text-xs"></i>
                   </button>
 
+                  <button onclick="togglePdfAudioDock()" id="pdf-audio-btn" class="h-7 px-2 rounded-md bg-[var(--s1)] hover:bg-[var(--s3)] border border-[var(--line)] text-[var(--tx2)] text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap" title="อัดเสียงเลกเชอร์ซิงก์กับสไลด์และลายมือ (แบบ GoodNotes)">
+                    <i id="pdf-audio-btn-icon" class="ph ph-microphone text-xs text-rose-400"></i>
+                    <span id="pdf-audio-btn-label">อัดเสียง</span>
+                  </button>
+
                   <div class="h-4 w-[1px] bg-[var(--line-2)] mx-0.5"></div>
 
                   <button onclick="downloadOriginalPdf()" class="h-7 px-2 rounded-md bg-[var(--s1)] hover:bg-[var(--s3)] border border-[var(--line)] text-[var(--tx2)] text-[11px] flex items-center gap-1 transition" title="ดาวน์โหลดไฟล์ PDF ต้นฉบับ">
@@ -833,6 +838,54 @@
                   </button>
                 </div>
 
+              </div>
+
+              <!-- GoodNotes-style Audio Recording & Sync Playback Dock -->
+              <div id="pdf-audio-dock" class="hidden px-3 py-2 bg-[var(--s1)] border-b border-[var(--line)] space-y-2 flex-shrink-0 text-[11px]">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" onclick="toggleAudioRecording()" id="pdf-rec-toggle-btn" class="h-7 px-2.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+                      <span id="pdf-rec-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+                      <span id="pdf-rec-label">เริ่มอัดเสียง</span>
+                    </button>
+                    <span id="pdf-rec-timer" class="hidden px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 font-bold tnum">00:00</span>
+                    <button type="button" onclick="addAudioBookmark()" id="pdf-rec-bookmark-btn" class="hidden h-7 px-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-medium flex items-center gap-1 transition whitespace-nowrap" title="ปักหมุดจุดเน้นที่เวลานี้">
+                      <i class="ph-fill ph-star text-xs"></i><span>ปักหมุดหน้านี้</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <select id="pdf-audio-select" onchange="selectAudioRecording(this.value)" class="hidden sv-input h-7 px-2 rounded-lg text-[11px] max-w-[180px] truncate"></select>
+                    <button type="button" onclick="exportSelectedAudio()" id="pdf-audio-export-btn" class="hidden h-7 px-2 rounded-lg bg-[var(--s2)] hover:bg-[var(--s3)] border border-[var(--line-2)] text-[var(--tx)] font-medium flex items-center gap-1 transition whitespace-nowrap" title="ส่งออกไฟล์เสียง (.m4a / .webm)">
+                      <i class="ph ph-download-simple text-xs text-emerald-400"></i><span>ส่งออกเสียง</span>
+                    </button>
+                    <button type="button" onclick="deleteSelectedAudio()" id="pdf-audio-delete-btn" class="hidden w-7 h-7 rounded-lg bg-[var(--danger-bg)] text-[var(--danger)] hover:opacity-80 flex items-center justify-center transition" title="ลบคลิปเสียงนี้">
+                      <i class="ph ph-trash text-xs"></i>
+                    </button>
+                    <button type="button" onclick="closePdfAudioDock()" class="w-7 h-7 rounded-lg text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] flex items-center justify-center transition" title="ซ่อนแถบเสียง">
+                      <i class="ph ph-x text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Playback Row -->
+                <div id="pdf-audio-player-row" class="hidden flex items-center gap-2 flex-wrap">
+                  <button type="button" onclick="toggleAudioPlayback()" id="pdf-audio-play-btn" class="sv-btn-primary w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" title="เล่น / หยุดชั่วคราว">
+                    <i id="pdf-audio-play-icon" class="ph-fill ph-play text-xs"></i>
+                  </button>
+                  <button type="button" onclick="seekAudioRelative(-10)" class="h-7 px-1.5 rounded-md bg-[var(--s2)] hover:bg-[var(--s3)] border border-[var(--line)] text-[var(--tx2)] tnum transition" title="ย้อนกลับ 10 วิ">-10s</button>
+                  <button type="button" onclick="seekAudioRelative(10)" class="h-7 px-1.5 rounded-md bg-[var(--s2)] hover:bg-[var(--s3)] border border-[var(--line)] text-[var(--tx2)] tnum transition" title="ข้ามไป 10 วิ">+10s</button>
+                  <input type="range" id="pdf-audio-seek" min="0" max="100" step="0.1" value="0" class="flex-1 min-w-[90px] cursor-pointer">
+                  <span id="pdf-audio-time" class="text-[10px] text-[var(--tx2)] tnum whitespace-nowrap">00:00 / 00:00</span>
+                  <button type="button" onclick="cycleAudioSpeed()" id="pdf-audio-speed-btn" class="h-7 px-2 rounded-md bg-[var(--s2)] hover:bg-[var(--s3)] border border-[var(--line)] text-[var(--tx)] font-semibold tnum transition" title="เปลี่ยนความเร็ว">1x</button>
+                  <button type="button" onclick="toggleAudioFollowPage()" id="pdf-audio-follow-btn" class="h-7 px-2 rounded-md bg-[var(--accent-08)] border border-[var(--accent-32)] text-[var(--accent)] font-medium flex items-center gap-1 transition whitespace-nowrap" title="เลื่อนตามหน้าสไลด์อัตโนมัติระหว่างฟัง">
+                    <i class="ph ph-arrows-clockwise text-xs"></i><span>ตามหน้า</span>
+                  </button>
+                </div>
+
+                <!-- Synced Page & Bookmark Markers -->
+                <div id="pdf-audio-markers" class="hidden flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5"></div>
+                <audio id="pdf-audio-el" class="hidden" playsinline></audio>
               </div>
 
               <div id="pdf-pages-container" class="relative flex-1 overflow-auto p-3 sm:p-4 bg-[var(--bg)] custom-scrollbar select-none" style="overscroll-behavior: contain;"></div>
@@ -1240,9 +1293,9 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="db.js?v=202611300900"></script>
-  <script src="data.js?v=202611300900"></script>
-  <script src="sync.js?v=202611300900"></script>
-  <script src="app.js?v=202611300900"></script>
+  <script src="db.js?v=202611301330"></script>
+  <script src="data.js?v=202611301330"></script>
+  <script src="sync.js?v=202611301330"></script>
+  <script src="app.js?v=202611301330"></script>
 </body>
 </html>

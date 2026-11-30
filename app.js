@@ -1887,6 +1887,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.navigateHome = function(updateHash = true, forceSubjectId = undefined) {
     saveReadingProgressNow();
+    if (typeof stopAudioSessionOnSlideLeave === "function") stopAudioSessionOnSlideLeave();
     if (forceSubjectId !== undefined) selectedHomeSubjectId = forceSubjectId || "__ALL__";
     activeSubjectId = null;
     activeTopicId = null;
@@ -2660,17 +2661,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function drawStrokeOnCtx(ctx, stroke, width, height) {
+  function drawStrokeOnCtx(ctx, stroke, width, height, allowAudioReplay = false) {
     if (!stroke || !stroke.points || stroke.points.length === 0) return;
     ctx.save();
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.strokeStyle = stroke.color;
     ctx.fillStyle = stroke.color;
-    ctx.globalAlpha = stroke.tool === "highlighter" ? 0.34 : 1;
+    let alpha = stroke.tool === "highlighter" ? 0.34 : 1;
 
     const lineW = Math.max(0.25, stroke.widthRatio * width);
     ctx.lineWidth = lineW;
+
+    if (allowAudioReplay && isAudioPlaying && activeAudioRecId && stroke.audioId === activeAudioRecId && typeof stroke.audioTime === "number") {
+      if (stroke.audioTime > audioCurrentTime + 0.15) {
+        alpha *= 0.18;
+      } else if (audioCurrentTime - stroke.audioTime <= 1.2) {
+        ctx.shadowColor = stroke.color;
+        ctx.shadowBlur = Math.max(4, lineW * 2.2);
+      }
+    }
+    ctx.globalAlpha = alpha;
 
     const pts = stroke.points;
     if (pts.length === 1) {
@@ -2700,7 +2711,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const h = inkCanvas.height;
     ctx.clearRect(0, 0, w, h);
     const list = pdfAnnotations[pageKey] || [];
-    for (const stroke of list) drawStrokeOnCtx(ctx, stroke, w, h);
+    for (const stroke of list) drawStrokeOnCtx(ctx, stroke, w, h, true);
   }
 
   function redrawVisiblePageInk(pageNum) {
@@ -2838,6 +2849,10 @@ document.addEventListener("DOMContentLoaded", () => {
         widthRatio: getActiveToolSize() / 600,
         points: [pt]
       };
+      if (isAudioRecording && activeRecordingDraft) {
+        drawingStroke.audioId = activeRecordingDraft.id;
+        drawingStroke.audioTime = Math.round(((Date.now() - activeRecordingDraft.startedAt) / 1000) * 100) / 100;
+      }
       pdfAnnotations[pageKey].push(drawingStroke);
 
       if (e.pointerType === "touch") {
@@ -3016,6 +3031,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     pdfCurrPage = current;
     pdfCurrPageEl.textContent = String(current).padStart(2, "0");
+    if (isAudioRecording && activeRecordingDraft) {
+      recordAudioPageEvent(current);
+    }
     scheduleSaveReadingProgress();
   }
 
@@ -3154,6 +3172,565 @@ document.addEventListener("DOMContentLoaded", () => {
         </button>
       </div>
     `;
+  }
+
+  // ===== GoodNotes-style Audio Recording, Slide/Stroke Sync & Export (Private in IndexedDB) =====
+  let slideAudioList = [];
+  let isAudioRecording = false;
+  let isAudioPlaying = false;
+  let activeAudioRecId = null;
+  let activeRecordingDraft = null;
+  let activeMediaRecorder = null;
+  let activeMediaStream = null;
+  let activeRecChunks = [];
+  let activeRecTimerHandle = null;
+  let activeAudioObjectUrl = null;
+  let audioCurrentTime = 0;
+  let audioPlaybackRate = 1;
+  let audioFollowPage = true;
+  let lastAutoFollowedPage = null;
+  let audioReplayRedrawRaf = null;
+
+  const pdfAudioEl = document.getElementById("pdf-audio-el");
+  const pdfAudioSeek = document.getElementById("pdf-audio-seek");
+
+  function formatAudioTime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function pickSupportedAudioMime() {
+    if (typeof MediaRecorder === "undefined") return { mimeType: "", ext: "webm" };
+    const candidates = [
+      { mimeType: "audio/mp4;codecs=mp4a.40.2", ext: "m4a" },
+      { mimeType: "audio/mp4", ext: "m4a" },
+      { mimeType: "audio/webm;codecs=opus", ext: "webm" },
+      { mimeType: "audio/webm", ext: "webm" },
+      { mimeType: "audio/ogg;codecs=opus", ext: "ogg" }
+    ];
+    for (const c of candidates) {
+      try {
+        if (typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported(c.mimeType)) {
+          return c;
+        }
+      } catch {}
+    }
+    return { mimeType: "", ext: "webm" };
+  }
+
+  function recordAudioPageEvent(pageNum) {
+    if (!isAudioRecording || !activeRecordingDraft) return;
+    const evs = activeRecordingDraft.pageEvents;
+    const last = evs[evs.length - 1];
+    if (last && last.page === pageNum) return;
+    const elapsed = Math.round(((Date.now() - activeRecordingDraft.startedAt) / 1000) * 10) / 10;
+    evs.push({ timeSec: elapsed, page: pageNum });
+    renderAudioMarkers(activeRecordingDraft);
+  }
+
+  function redrawAllVisibleInkForAudio() {
+    if (audioReplayRedrawRaf) return;
+    audioReplayRedrawRaf = requestAnimationFrame(() => {
+      audioReplayRedrawRaf = null;
+      pdfPagesContainer.querySelectorAll(".pdf-page-slot[data-rendered='true']").forEach(slot => {
+        const ink = slot.querySelector(".pdf-ink-canvas");
+        if (ink) redrawInkCanvas(ink, String(slot.dataset.pageNum));
+      });
+    });
+  }
+
+  function syncAudioToolbarUI() {
+    const btn = document.getElementById("pdf-audio-btn");
+    const icon = document.getElementById("pdf-audio-btn-icon");
+    const label = document.getElementById("pdf-audio-btn-label");
+    const recBtn = document.getElementById("pdf-rec-toggle-btn");
+    const recDot = document.getElementById("pdf-rec-dot");
+    const recLabel = document.getElementById("pdf-rec-label");
+    const recTimer = document.getElementById("pdf-rec-timer");
+    const recBmBtn = document.getElementById("pdf-rec-bookmark-btn");
+    const sel = document.getElementById("pdf-audio-select");
+    const expBtn = document.getElementById("pdf-audio-export-btn");
+    const delBtn = document.getElementById("pdf-audio-delete-btn");
+    const playerRow = document.getElementById("pdf-audio-player-row");
+    const playIcon = document.getElementById("pdf-audio-play-icon");
+    const speedBtn = document.getElementById("pdf-audio-speed-btn");
+    const followBtn = document.getElementById("pdf-audio-follow-btn");
+
+    if (btn && icon && label) {
+      if (isAudioRecording) {
+        btn.className = "h-7 px-2 rounded-md bg-rose-500/20 border border-rose-500/50 text-rose-300 text-[11px] font-semibold flex items-center gap-1 transition whitespace-nowrap";
+        icon.className = "ph-fill ph-record text-xs text-rose-400 animate-pulse";
+        const elapsed = activeRecordingDraft ? (Date.now() - activeRecordingDraft.startedAt) / 1000 : 0;
+        label.textContent = formatAudioTime(elapsed);
+      } else if (slideAudioList.length > 0) {
+        btn.className = "h-7 px-2 rounded-md bg-[var(--accent-08)] border border-[var(--accent-32)] text-[var(--accent)] text-[11px] font-semibold flex items-center gap-1 transition whitespace-nowrap";
+        icon.className = "ph-fill ph-microphone text-xs";
+        label.textContent = `เสียง (${slideAudioList.length})`;
+      } else {
+        btn.className = "h-7 px-2 rounded-md bg-[var(--s1)] hover:bg-[var(--s3)] border border-[var(--line)] text-[var(--tx2)] text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap";
+        icon.className = "ph ph-microphone text-xs text-rose-400";
+        label.textContent = "อัดเสียง";
+      }
+    }
+
+    if (recBtn && recDot && recLabel) {
+      if (isAudioRecording) {
+        recBtn.className = "h-7 px-2.5 rounded-lg bg-rose-500 text-white font-semibold flex items-center gap-1.5 transition whitespace-nowrap";
+        recDot.className = "w-2 h-2 rounded-sm bg-white animate-pulse";
+        recLabel.textContent = "หยุดบันทึก";
+      } else {
+        recBtn.className = "h-7 px-2.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold flex items-center gap-1.5 transition whitespace-nowrap";
+        recDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        recLabel.textContent = "เริ่มอัดเสียง";
+      }
+    }
+    recTimer?.classList.toggle("hidden", !isAudioRecording);
+    recBmBtn?.classList.toggle("hidden", !isAudioRecording);
+
+    const hasClips = slideAudioList.length > 0 && !isAudioRecording;
+    if (sel) {
+      sel.classList.toggle("hidden", !hasClips);
+      if (hasClips) {
+        sel.innerHTML = slideAudioList.map(r => `<option value="${r.id}" ${r.id === activeAudioRecId ? "selected" : ""}>🎙️ ${r.title} (${formatAudioTime(r.durationSec)})</option>`).join("");
+      }
+    }
+    expBtn?.classList.toggle("hidden", !hasClips || !activeAudioRecId);
+    delBtn?.classList.toggle("hidden", !hasClips || !activeAudioRecId);
+    playerRow?.classList.toggle("hidden", !hasClips || !activeAudioRecId);
+
+    if (playIcon) playIcon.className = isAudioPlaying ? "ph-fill ph-pause text-xs" : "ph-fill ph-play text-xs";
+    if (speedBtn) speedBtn.textContent = `${audioPlaybackRate}x`;
+    if (followBtn) {
+      followBtn.className = audioFollowPage
+        ? "h-7 px-2 rounded-md bg-[var(--accent-08)] border border-[var(--accent-32)] text-[var(--accent)] font-medium flex items-center gap-1 transition whitespace-nowrap"
+        : "h-7 px-2 rounded-md bg-[var(--s2)] border border-[var(--line)] text-[var(--tx3)] font-medium flex items-center gap-1 transition whitespace-nowrap";
+    }
+  }
+
+  function renderAudioMarkers(rec) {
+    const host = document.getElementById("pdf-audio-markers");
+    if (!host) return;
+    if (!rec) {
+      host.classList.add("hidden");
+      host.innerHTML = "";
+      return;
+    }
+    const items = [];
+    (rec.pageEvents || []).forEach(ev => items.push({ kind: "page", timeSec: ev.timeSec, page: ev.page, label: `หน้า ${ev.page}` }));
+    (rec.bookmarks || []).forEach(bm => items.push({ kind: "bm", timeSec: bm.timeSec, page: bm.page, label: bm.label || `จุดเน้นหน้า ${bm.page}` }));
+    items.sort((a, b) => a.timeSec - b.timeSec);
+
+    if (items.length === 0) {
+      host.classList.add("hidden");
+      host.innerHTML = "";
+      return;
+    }
+    host.classList.remove("hidden");
+    host.innerHTML = items.map(it => {
+      const cls = it.kind === "bm"
+        ? "px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 hover:bg-amber-500/25"
+        : "px-2 py-0.5 rounded-md bg-[var(--s2)] border border-[var(--line)] text-[var(--tx2)] hover:text-[var(--tx)] hover:border-[var(--accent-32)]";
+      const prefix = it.kind === "bm" ? "⭐ " : "";
+      return `<button type="button" onclick="jumpAudioTo(${it.timeSec}, ${it.page})" class="${cls} text-[10px] font-medium whitespace-nowrap tnum transition">${prefix}${it.label} · ${formatAudioTime(it.timeSec)}</button>`;
+    }).join("");
+  }
+
+  async function saveSlideAudioMeta() {
+    if (!activePdfSlideId) return;
+    await StudyVaultDB.setBlob("audio-meta-" + activePdfSlideId, slideAudioList).catch(() => {});
+  }
+
+  async function loadSlideAudioRecordings(slideId) {
+    slideAudioList = [];
+    activeAudioRecId = null;
+    if (!slideId) {
+      syncAudioToolbarUI();
+      return;
+    }
+    try {
+      const saved = await StudyVaultDB.getBlob("audio-meta-" + slideId);
+      if (Array.isArray(saved)) slideAudioList = saved;
+    } catch {}
+    if (slideAudioList.length > 0) {
+      await selectAudioRecording(slideAudioList[0].id, false);
+    } else {
+      renderAudioMarkers(null);
+      syncAudioToolbarUI();
+    }
+  }
+
+  function stopAudioSessionOnSlideLeave() {
+    clearInterval(activeRecTimerHandle);
+    activeRecTimerHandle = null;
+    if (isAudioRecording && activeMediaRecorder && activeMediaRecorder.state !== "inactive") {
+      try { activeMediaRecorder.stop(); } catch {}
+    }
+    if (activeMediaStream) {
+      activeMediaStream.getTracks().forEach(t => t.stop());
+      activeMediaStream = null;
+    }
+    isAudioRecording = false;
+    activeRecordingDraft = null;
+    if (pdfAudioEl) {
+      pdfAudioEl.pause();
+      pdfAudioEl.removeAttribute("src");
+      pdfAudioEl.load();
+    }
+    if (activeAudioObjectUrl) {
+      URL.revokeObjectURL(activeAudioObjectUrl);
+      activeAudioObjectUrl = null;
+    }
+    isAudioPlaying = false;
+    audioCurrentTime = 0;
+    lastAutoFollowedPage = null;
+    document.getElementById("pdf-audio-dock")?.classList.add("hidden");
+    syncAudioToolbarUI();
+  }
+
+  window.togglePdfAudioDock = function() {
+    const dock = document.getElementById("pdf-audio-dock");
+    if (!dock) return;
+    const willOpen = dock.classList.contains("hidden");
+    dock.classList.toggle("hidden", !willOpen);
+    if (willOpen) {
+      syncAudioToolbarUI();
+      if (activeAudioRecId) {
+        const rec = slideAudioList.find(r => r.id === activeAudioRecId);
+        renderAudioMarkers(rec || null);
+      }
+    }
+  };
+
+  window.closePdfAudioDock = function() {
+    if (isAudioRecording) {
+      showToast("กำลังอัดเสียงอยู่ (กด 'หยุดบันทึก' ก่อนซ่อนแถบเสียง)");
+      return;
+    }
+    document.getElementById("pdf-audio-dock")?.classList.add("hidden");
+  };
+
+  window.toggleAudioRecording = async function() {
+    if (!activePdfSlideId || !activePdfDoc) {
+      showToast("กรุณาเปิดสไลด์ PDF ก่อนเริ่มอัดเสียง");
+      return;
+    }
+    if (isAudioRecording) {
+      if (activeMediaRecorder && activeMediaRecorder.state !== "inactive") {
+        activeMediaRecorder.stop();
+      }
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      showToast("เบราว์เซอร์นี้ไม่รองรับการอัดเสียง (ต้องเปิดผ่าน HTTPS หรือ localhost)");
+      return;
+    }
+
+    // Pause any active playback before recording
+    if (pdfAudioEl && !pdfAudioEl.paused) {
+      pdfAudioEl.pause();
+      isAudioPlaying = false;
+      redrawAllVisibleInkForAudio();
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const { mimeType, ext } = pickSupportedAudioMime();
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+      const recId = "aud-" + Date.now();
+      const nowTime = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+      activeMediaStream = stream;
+      activeMediaRecorder = recorder;
+      activeRecChunks = [];
+      activeRecordingDraft = {
+        id: recId,
+        slideId: activePdfSlideId,
+        title: `บันทึกเสียง #${slideAudioList.length + 1} (${nowTime})`,
+        createdAt: Date.now(),
+        startedAt: Date.now(),
+        durationSec: 0,
+        mimeType: recorder.mimeType || mimeType || "audio/webm",
+        ext,
+        blobKey: "audio-blob-" + recId,
+        pageEvents: [{ timeSec: 0, page: pdfCurrPage || 1 }],
+        bookmarks: []
+      };
+
+      recorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) activeRecChunks.push(e.data);
+      };
+
+      recorder.onstop = async () => {
+        clearInterval(activeRecTimerHandle);
+        activeRecTimerHandle = null;
+        if (activeMediaStream) {
+          activeMediaStream.getTracks().forEach(t => t.stop());
+          activeMediaStream = null;
+        }
+        const draft = activeRecordingDraft;
+        const chunks = activeRecChunks;
+        activeRecordingDraft = null;
+        activeMediaRecorder = null;
+        activeRecChunks = [];
+        isAudioRecording = false;
+
+        if (!draft || chunks.length === 0) {
+          syncAudioToolbarUI();
+          return;
+        }
+
+        const blobType = draft.mimeType || "audio/webm";
+        const audioBlob = new Blob(chunks, { type: blobType });
+        const finalDuration = Math.max(0.5, Math.round(((Date.now() - draft.startedAt) / 1000) * 10) / 10);
+        const record = {
+          id: draft.id,
+          title: draft.title,
+          createdAt: draft.createdAt,
+          durationSec: finalDuration,
+          mimeType: blobType,
+          ext: blobType.includes("mp4") ? "m4a" : draft.ext,
+          blobKey: draft.blobKey,
+          pageEvents: draft.pageEvents,
+          bookmarks: draft.bookmarks
+        };
+
+        await StudyVaultDB.setBlob(record.blobKey, audioBlob);
+        if (draft.slideId === activePdfSlideId) {
+          slideAudioList.unshift(record);
+          await saveSlideAudioMeta();
+          await selectAudioRecording(record.id, false);
+          showToast(`🎙️ บันทึกเสียงเรียบร้อย (${formatAudioTime(finalDuration)}) — กดเล่นหรือส่งออกได้เลย!`);
+        } else {
+          const prev = (await StudyVaultDB.getBlob("audio-meta-" + draft.slideId).catch(() => [])) || [];
+          prev.unshift(record);
+          await StudyVaultDB.setBlob("audio-meta-" + draft.slideId, prev);
+        }
+        syncAudioToolbarUI();
+      };
+
+      isAudioRecording = true;
+      document.getElementById("pdf-audio-dock")?.classList.remove("hidden");
+      recorder.start(1000);
+      renderAudioMarkers(activeRecordingDraft);
+      syncAudioToolbarUI();
+
+      const timerEl = document.getElementById("pdf-rec-timer");
+      if (timerEl) timerEl.textContent = "00:00";
+      activeRecTimerHandle = setInterval(() => {
+        if (!isAudioRecording || !activeRecordingDraft) return;
+        const elapsed = (Date.now() - activeRecordingDraft.startedAt) / 1000;
+        const fmt = formatAudioTime(elapsed);
+        if (timerEl) timerEl.textContent = fmt;
+        const navLbl = document.getElementById("pdf-audio-btn-label");
+        if (navLbl) navLbl.textContent = fmt;
+      }, 500);
+
+      showToast("🎙️ เริ่มอัดเสียงแล้ว — เลื่อนสไลด์และจดโน้ตตามปกติได้เลย (ซิงก์เวลาให้อัตโนมัติ)");
+    } catch (err) {
+      console.error("Audio record error:", err);
+      isAudioRecording = false;
+      activeRecordingDraft = null;
+      syncAudioToolbarUI();
+      showToast("ไม่สามารถเปิดไมโครโฟนได้ — กรุณากดอนุญาตสิทธิ์ไมโครโฟนใน Safari/เบราว์เซอร์");
+    }
+  };
+
+  window.addAudioBookmark = function() {
+    if (!isAudioRecording || !activeRecordingDraft) return;
+    const elapsed = Math.round(((Date.now() - activeRecordingDraft.startedAt) / 1000) * 10) / 10;
+    activeRecordingDraft.bookmarks.push({
+      timeSec: elapsed,
+      page: pdfCurrPage || 1,
+      label: `จุดเน้นหน้า ${pdfCurrPage || 1}`
+    });
+    renderAudioMarkers(activeRecordingDraft);
+    showToast(`⭐ ปักหมุดหน้า ${pdfCurrPage || 1} ที่ ${formatAudioTime(elapsed)} แล้ว`);
+  };
+
+  window.selectAudioRecording = async function(recId, autoPlay = false) {
+    const rec = slideAudioList.find(r => r.id === recId);
+    if (!rec || !pdfAudioEl) return;
+
+    pdfAudioEl.pause();
+    isAudioPlaying = false;
+    activeAudioRecId = rec.id;
+    audioCurrentTime = 0;
+    lastAutoFollowedPage = null;
+
+    if (activeAudioObjectUrl) {
+      URL.revokeObjectURL(activeAudioObjectUrl);
+      activeAudioObjectUrl = null;
+    }
+
+    const blob = await StudyVaultDB.getBlob(rec.blobKey).catch(() => null);
+    if (blob instanceof Blob) {
+      activeAudioObjectUrl = URL.createObjectURL(blob);
+      pdfAudioEl.src = activeAudioObjectUrl;
+      pdfAudioEl.playbackRate = audioPlaybackRate;
+    }
+
+    if (pdfAudioSeek) {
+      pdfAudioSeek.max = String(Math.max(1, rec.durationSec || 1));
+      pdfAudioSeek.value = "0";
+    }
+    const timeEl = document.getElementById("pdf-audio-time");
+    if (timeEl) timeEl.textContent = `00:00 / ${formatAudioTime(rec.durationSec)}`;
+
+    renderAudioMarkers(rec);
+    syncAudioToolbarUI();
+    redrawAllVisibleInkForAudio();
+
+    if (autoPlay && activeAudioObjectUrl) {
+      pdfAudioEl.play().catch(() => {});
+    }
+  };
+
+  window.toggleAudioPlayback = function() {
+    if (!pdfAudioEl || !activeAudioRecId || !activeAudioObjectUrl) return;
+    if (pdfAudioEl.paused) {
+      pdfAudioEl.playbackRate = audioPlaybackRate;
+      pdfAudioEl.play().catch(err => showToast("เล่นเสียงไม่สำเร็จ: " + (err?.message || "")));
+    } else {
+      pdfAudioEl.pause();
+    }
+  };
+
+  window.seekAudioRelative = function(deltaSec) {
+    if (!pdfAudioEl || !activeAudioRecId) return;
+    const dur = Number.isFinite(pdfAudioEl.duration) && pdfAudioEl.duration > 0
+      ? pdfAudioEl.duration
+      : (slideAudioList.find(r => r.id === activeAudioRecId)?.durationSec || 0);
+    pdfAudioEl.currentTime = Math.max(0, Math.min(dur, (pdfAudioEl.currentTime || 0) + deltaSec));
+  };
+
+  window.cycleAudioSpeed = function() {
+    const speeds = [1, 1.25, 1.5, 2];
+    const idx = speeds.indexOf(audioPlaybackRate);
+    audioPlaybackRate = speeds[(idx + 1) % speeds.length];
+    if (pdfAudioEl) pdfAudioEl.playbackRate = audioPlaybackRate;
+    syncAudioToolbarUI();
+  };
+
+  window.toggleAudioFollowPage = function() {
+    audioFollowPage = !audioFollowPage;
+    syncAudioToolbarUI();
+  };
+
+  window.jumpAudioTo = function(timeSec, pageNum) {
+    if (pageNum && activePdfDoc) {
+      const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${pageNum}"]`);
+      if (slot) {
+        pdfPagesContainer.scrollTo({ top: Math.max(0, slot.offsetTop - 12), behavior: "smooth" });
+        pdfCurrPage = pageNum;
+        pdfCurrPageEl.textContent = String(pageNum).padStart(2, "0");
+        lastAutoFollowedPage = pageNum;
+      }
+    }
+    if (!isAudioRecording && pdfAudioEl && activeAudioRecId && activeAudioObjectUrl) {
+      pdfAudioEl.currentTime = Math.max(0, Number(timeSec) || 0);
+      audioCurrentTime = pdfAudioEl.currentTime;
+      if (pdfAudioEl.paused) pdfAudioEl.play().catch(() => {});
+      redrawAllVisibleInkForAudio();
+    }
+  };
+
+  window.exportSelectedAudio = async function() {
+    const rec = slideAudioList.find(r => r.id === activeAudioRecId);
+    if (!rec) return;
+    const blob = await StudyVaultDB.getBlob(rec.blobKey).catch(() => null);
+    if (!(blob instanceof Blob)) {
+      showToast("ไม่พบไฟล์เสียงในเครื่อง");
+      return;
+    }
+    const safeSlide = String(activePdfTitle || "lecture").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 40);
+    const ext = rec.ext || (String(blob.type || "").includes("mp4") ? "m4a" : "webm");
+    const a = document.createElement("a");
+    const dlUrl = URL.createObjectURL(blob);
+    a.href = dlUrl;
+    a.download = `${safeSlide}-${rec.id}.${ext}`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
+    showToast(`กำลังส่งออกไฟล์เสียง (.${ext}) เรียบร้อย!`);
+  };
+
+  window.deleteSelectedAudio = async function() {
+    const rec = slideAudioList.find(r => r.id === activeAudioRecId);
+    if (!rec) return;
+    if (!confirm(`ต้องการลบ "${rec.title}" ออกจากเครื่องนี้หรือไม่?`)) return;
+    if (pdfAudioEl) pdfAudioEl.pause();
+    isAudioPlaying = false;
+    await StudyVaultDB.deleteBlob(rec.blobKey).catch(() => {});
+    slideAudioList = slideAudioList.filter(r => r.id !== rec.id);
+    await saveSlideAudioMeta();
+    activeAudioRecId = null;
+    if (slideAudioList.length > 0) {
+      await selectAudioRecording(slideAudioList[0].id, false);
+    } else {
+      renderAudioMarkers(null);
+      syncAudioToolbarUI();
+    }
+    redrawAllVisibleInkForAudio();
+    showToast("ลบคลิปเสียงเรียบร้อยแล้ว");
+  };
+
+  if (pdfAudioEl) {
+    pdfAudioEl.addEventListener("play", () => {
+      isAudioPlaying = true;
+      syncAudioToolbarUI();
+      redrawAllVisibleInkForAudio();
+    });
+    pdfAudioEl.addEventListener("pause", () => {
+      isAudioPlaying = false;
+      syncAudioToolbarUI();
+      redrawAllVisibleInkForAudio();
+    });
+    pdfAudioEl.addEventListener("ended", () => {
+      isAudioPlaying = false;
+      syncAudioToolbarUI();
+      redrawAllVisibleInkForAudio();
+    });
+    pdfAudioEl.addEventListener("timeupdate", () => {
+      const rec = slideAudioList.find(r => r.id === activeAudioRecId);
+      const t = pdfAudioEl.currentTime || 0;
+      const dur = Number.isFinite(pdfAudioEl.duration) && pdfAudioEl.duration > 0
+        ? pdfAudioEl.duration
+        : (rec?.durationSec || 0);
+      audioCurrentTime = t;
+      if (pdfAudioSeek) {
+        if (dur > 0) pdfAudioSeek.max = String(dur);
+        pdfAudioSeek.value = String(t);
+      }
+      const timeEl = document.getElementById("pdf-audio-time");
+      if (timeEl) timeEl.textContent = `${formatAudioTime(t)} / ${formatAudioTime(dur)}`;
+
+      if (audioFollowPage && isAudioPlaying && rec && Array.isArray(rec.pageEvents) && rec.pageEvents.length > 0) {
+        let targetPage = rec.pageEvents[0].page;
+        for (const ev of rec.pageEvents) {
+          if (ev.timeSec <= t + 0.2) targetPage = ev.page;
+          else break;
+        }
+        if (targetPage && targetPage !== lastAutoFollowedPage && targetPage !== pdfCurrPage) {
+          lastAutoFollowedPage = targetPage;
+          const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${targetPage}"]`);
+          if (slot) {
+            pdfPagesContainer.scrollTo({ top: Math.max(0, slot.offsetTop - 12), behavior: "smooth" });
+          }
+        }
+      }
+      if (isAudioPlaying) redrawAllVisibleInkForAudio();
+    });
+  }
+
+  if (pdfAudioSeek) {
+    pdfAudioSeek.addEventListener("input", e => {
+      if (!pdfAudioEl || !activeAudioRecId) return;
+      pdfAudioEl.currentTime = Number(e.target.value) || 0;
+      audioCurrentTime = pdfAudioEl.currentTime;
+      redrawAllVisibleInkForAudio();
+    });
   }
 
   pdfPagesContainer.addEventListener("scroll", () => {
@@ -3339,6 +3916,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     pdfBuildToken++;
+    stopAudioSessionOnSlideLeave();
     activePdfBlob = blob;
     activePdfSlideId = slideId;
     activePdfTitle = slideTitle || "slides";
@@ -3351,6 +3929,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch {
       pdfAnnotations = {};
     }
+    loadSlideAudioRecordings(slideId);
 
     if (!window.pdfjsLib) {
       slidePdfViewer.classList.add("hidden");
