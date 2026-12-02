@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T14:20:51.356Z",
+  "updatedAt": "2026-12-02T02:10:41.830Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -193,6 +193,24 @@
       "lastUpdated": "2026-11-26",
       "topics": [
         {
+          "id": "top-1796177434937",
+          "title": "Lecture 2",
+          "subtitle": "",
+          "updatedAt": "2026-12-02",
+          "createdAt": 1796177434937,
+          "link": null,
+          "slides": [
+            {
+              "id": "sl-1796177434928",
+              "title": "Lecture 2",
+              "type": "pdf",
+              "updatedAt": "2026-12-02",
+              "repoPath": "shared-assets/slides/sl-1796177434928.pdf",
+              "url": "shared-assets/slides/sl-1796177434928.pdf"
+            }
+          ]
+        },
+        {
           "id": "top-1795966920891",
           "title": "Lect 1 film",
           "subtitle": "",
@@ -268,8 +286,8 @@
               "title": "บทบาทหน้าที่และจริยธรรมของนักรังสีเทคนิคในการ.pptx22",
               "type": "pdf",
               "updatedAt": "2026-11-30",
-              "repoPath": "shared-assets/slides/sl-1796048445588.pdf",
-              "url": "shared-assets/slides/sl-1796048445588.pdf"
+              "url": "shared-assets/slides/sl-1796048445588.pdf",
+              "repoPath": "shared-assets/slides/sl-1796048445588.pdf"
             }
           ]
         },
