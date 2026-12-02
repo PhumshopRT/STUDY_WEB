@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T02:10:41.830Z",
+  "updatedAt": "2026-12-02T02:35:06.192Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -199,16 +199,7 @@
           "updatedAt": "2026-12-02",
           "createdAt": 1796177434937,
           "link": null,
-          "slides": [
-            {
-              "id": "sl-1796177434928",
-              "title": "Lecture 2",
-              "type": "pdf",
-              "updatedAt": "2026-12-02",
-              "repoPath": "shared-assets/slides/sl-1796177434928.pdf",
-              "url": "shared-assets/slides/sl-1796177434928.pdf"
-            }
-          ]
+          "slides": []
         },
         {
           "id": "top-1795966920891",
