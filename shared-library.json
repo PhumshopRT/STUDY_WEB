@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T18:03:12.788Z",
+  "updatedAt": "2026-12-03T18:03:48.856Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -44,10 +44,10 @@
       "topics": [
         {
           "id": "top-1796320987235",
-          "title": "การจัดท่า upper limb",
+          "title": "รังสีกายวิภาค upper limb",
           "subtitle": "",
           "updatedAt": "2026-12-03",
-          "createdAt": 1796320987235,
+          "createdAt": 1796321026776,
           "link": null,
           "slides": [
             {
@@ -55,8 +55,8 @@
               "title": "การจัดท่า upper limb",
               "type": "pdf",
               "updatedAt": "2026-12-03",
-              "repoPath": "shared-assets/slides/sl-1796320987208.pdf",
-              "url": "shared-assets/slides/sl-1796320987208.pdf"
+              "url": "shared-assets/slides/sl-1796320987208.pdf",
+              "repoPath": "shared-assets/slides/sl-1796320987208.pdf"
             }
           ]
         },
