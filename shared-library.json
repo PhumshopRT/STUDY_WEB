@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T18:03:48.856Z",
+  "updatedAt": "2026-12-03T18:23:00.974Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -17,8 +17,19 @@
           "title": "การจัดท่า upper limb",
           "subtitle": "",
           "updatedAt": "2026-12-03",
-          "createdAt": 1796320965593,
-          "link": null,
+          "createdAt": 1796322175192,
+          "link": {
+            "id": "lnk-1796322175192",
+            "title": "การจัดท่า upper limb",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1796322175192.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-12-03",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_43fd1d67-d302-42c7-9b6e-204664b765f8",
+            "repoPath": "shared-assets/links/lnk-1796322175192.html"
+          },
           "slides": [
             {
               "id": "sl-1796320965562",
