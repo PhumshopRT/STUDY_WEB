@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T02:35:12.941Z",
+  "updatedAt": "2026-12-03T18:02:23.896Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -196,9 +196,20 @@
           "id": "top-1796177434937",
           "title": "Lecture 2",
           "subtitle": "",
-          "updatedAt": "2026-12-02",
-          "createdAt": 1796177434937,
-          "link": null,
+          "updatedAt": "2026-12-03",
+          "createdAt": 1796320939350,
+          "link": {
+            "id": "lnk-1796320939350",
+            "title": "Lecture 2",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1796320939350.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-12-03",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_5adf1a05-8fcc-45d6-b7bb-b27ff8752647",
+            "repoPath": "shared-assets/links/lnk-1796320939350.html"
+          },
           "slides": [
             {
               "id": "sl-1796177434928",
