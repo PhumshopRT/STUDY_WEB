@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T18:23:00.974Z",
+  "updatedAt": "2026-12-04T02:23:48.272Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -57,9 +57,20 @@
           "id": "top-1796320987235",
           "title": "รังสีกายวิภาค upper limb",
           "subtitle": "",
-          "updatedAt": "2026-12-03",
-          "createdAt": 1796321026776,
-          "link": null,
+          "updatedAt": "2026-12-04",
+          "createdAt": 1796351022977,
+          "link": {
+            "id": "lnk-1796351022977",
+            "title": "รังสีกายวิภาค upper limb",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1796351022977.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-12-04",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_d6d7228a-46a4-4654-af72-85150573bf27",
+            "repoPath": "shared-assets/links/lnk-1796351022977.html"
+          },
           "slides": [
             {
               "id": "sl-1796320987208",
