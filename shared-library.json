@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T02:23:48.272Z",
+  "updatedAt": "2026-12-07T16:23:32.522Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -320,7 +320,26 @@
       "icon": "📘",
       "accent": "from-emerald-500 to-teal-500",
       "lastUpdated": "2026-11-26",
-      "topics": []
+      "topics": [
+        {
+          "id": "top-1796660608607",
+          "title": "Opinion_Persuasive paragraph_KMPHT",
+          "subtitle": "",
+          "updatedAt": "2026-12-07",
+          "createdAt": 1796660608607,
+          "link": null,
+          "slides": [
+            {
+              "id": "sl-1796660608597",
+              "title": "Opinion_Persuasive paragraph_KMPHT",
+              "type": "pdf",
+              "updatedAt": "2026-12-07",
+              "repoPath": "shared-assets/slides/sl-1796660608597.pdf",
+              "url": "shared-assets/slides/sl-1796660608597.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "sub-1795656750447",
