@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T16:23:32.522Z",
+  "updatedAt": "2026-12-07T16:40:06.530Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -326,16 +326,27 @@
           "title": "Opinion_Persuasive paragraph_KMPHT",
           "subtitle": "",
           "updatedAt": "2026-12-07",
-          "createdAt": 1796660608607,
-          "link": null,
+          "createdAt": 1796661602430,
+          "link": {
+            "id": "lnk-1796661602429",
+            "title": "Opinion_Persuasive paragraph_KMPHT",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1796661602429.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-12-07",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_5e1a6871-1058-4d4d-8be1-6d2313e7d313",
+            "repoPath": "shared-assets/links/lnk-1796661602429.html"
+          },
           "slides": [
             {
               "id": "sl-1796660608597",
               "title": "Opinion_Persuasive paragraph_KMPHT",
               "type": "pdf",
               "updatedAt": "2026-12-07",
-              "repoPath": "shared-assets/slides/sl-1796660608597.pdf",
-              "url": "shared-assets/slides/sl-1796660608597.pdf"
+              "url": "shared-assets/slides/sl-1796660608597.pdf",
+              "repoPath": "shared-assets/slides/sl-1796660608597.pdf"
             }
           ]
         }
