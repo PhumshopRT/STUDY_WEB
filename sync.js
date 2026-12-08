@@ -247,9 +247,12 @@ const StudyVaultSync = (() => {
         referencedAssets.add(link.repoPath);
       }
 
-      if (link.idbKey && (!link.repoPath || !existingSharedAssets.has(link.repoPath))) {
-        const blob = await StudyVaultDB.getBlob(link.idbKey);
-        if (blob instanceof Blob) {
+      if (!link.repoPath || !existingSharedAssets.has(link.repoPath)) {
+        let blob = link.idbKey ? await StudyVaultDB.getBlob(link.idbKey).catch(() => null) : null;
+        if (!(blob instanceof Blob) && link.id) {
+          blob = await StudyVaultDB.getBlob("cached-link-" + link.id).catch(() => null);
+        }
+        if (blob instanceof Blob && blob.size > 0) {
           if (blob.size > MAX_GITHUB_FILE_BYTES) {
             throw new Error(`ไฟล์ HTML "${link.title}" ขนาด ${(blob.size / (1024 * 1024)).toFixed(1)}MB ใหญ่เกินขีดจำกัด 35MB`);
           }
@@ -290,9 +293,12 @@ const StudyVaultSync = (() => {
         sl.repoPaths.forEach(p => referencedAssets.add(p));
       }
 
-      if (sl.type === "pdf" && sl.idbKey && (!sl.repoPath || !existingSharedAssets.has(sl.repoPath))) {
-        const blob = await StudyVaultDB.getBlob(sl.idbKey);
-        if (blob instanceof Blob) {
+      if (sl.type === "pdf" && (!sl.repoPath || !existingSharedAssets.has(sl.repoPath))) {
+        let blob = sl.idbKey ? await StudyVaultDB.getBlob(sl.idbKey).catch(() => null) : null;
+        if (!(blob instanceof Blob) && sl.id) {
+          blob = await StudyVaultDB.getBlob("cached-slide-" + sl.id).catch(() => null);
+        }
+        if (blob instanceof Blob && blob.size > 0) {
           if (blob.size > MAX_GITHUB_FILE_BYTES) {
             throw new Error(`ไฟล์ PDF "${sl.title}" ขนาด ${(blob.size / (1024 * 1024)).toFixed(1)}MB ใหญ่เกินขีดจำกัด 35MB ของ GitHub API`);
           }
@@ -306,8 +312,11 @@ const StudyVaultSync = (() => {
           referencedAssets.add(path);
           assetLinksApplied.push({ kind: "slide", subId: sub.id, id: sl.id, patch: { repoPath: path, url: path } });
         }
-      } else if (sl.type === "images" && sl.idbKey) {
-        const blobs = await StudyVaultDB.getBlob(sl.idbKey);
+      } else if (sl.type === "images" && (sl.idbKey || (Array.isArray(sl.repoPaths) && sl.repoPaths.some(p => !existingSharedAssets.has(p))))) {
+        let blobs = sl.idbKey ? await StudyVaultDB.getBlob(sl.idbKey).catch(() => null) : null;
+        if (!Array.isArray(blobs) && sl.id) {
+          blobs = await StudyVaultDB.getBlob("cached-slide-" + sl.id).catch(() => null);
+        }
         if (Array.isArray(blobs) && blobs.length > 0) {
           const uploadedPaths = [];
           for (let idx = 0; idx < blobs.length; idx++) {

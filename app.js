@@ -359,6 +359,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const pdfCurrPageEl = document.getElementById("pdf-curr-page");
   const pdfTotalPagesEl = document.getElementById("pdf-total-pages");
   const slideImageViewer = document.getElementById("slide-image-viewer");
+  const slideImgLoading = document.getElementById("slide-img-loading");
+  const slideImgError = document.getElementById("slide-img-error");
   const slideActiveImg = document.getElementById("slide-active-img");
   const slideImgCounter = document.getElementById("slide-img-counter");
   const slideZoomLabel = document.getElementById("slide-zoom-label");
@@ -653,7 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (blobUrlCache.has(item.idbKey)) return blobUrlCache.get(item.idbKey);
       try {
         const data = await StudyVaultDB.getBlob(item.idbKey);
-        if (data instanceof Blob) {
+        if (data instanceof Blob && data.size > 0) {
           const url = toHtmlSafeBlobUrl(data, item);
           blobUrlCache.set(item.idbKey, url);
           return url;
@@ -667,7 +669,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (blobUrlCache.has(cacheKey)) return blobUrlCache.get(cacheKey);
       try {
         const cached = await StudyVaultDB.getBlob(cacheKey);
-        if (cached instanceof Blob) {
+        if (cached instanceof Blob && cached.size > 0) {
           const url = toHtmlSafeBlobUrl(cached, item);
           blobUrlCache.set(cacheKey, url);
           return url;
@@ -685,8 +687,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (idbKey) {
       if (blobUrlCache.has(idbKey)) return blobUrlCache.get(idbKey);
       const blobs = await StudyVaultDB.getBlob(idbKey).catch(() => null);
-      if (Array.isArray(blobs) && blobs.length > 0) {
-        const urls = blobs.map(b => URL.createObjectURL(b));
+      const validBlobs = Array.isArray(blobs) ? blobs.filter(b => b instanceof Blob && b.size > 0) : [];
+      if (validBlobs.length > 0) {
+        const urls = validBlobs.map(b => URL.createObjectURL(b));
         blobUrlCache.set(idbKey, urls);
         return urls;
       }
@@ -695,14 +698,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const cKey = "cached-slide-" + slideId;
       if (blobUrlCache.has(cKey)) return blobUrlCache.get(cKey);
       const cached = await StudyVaultDB.getBlob(cKey).catch(() => null);
-      if (Array.isArray(cached) && cached.length > 0) {
-        const urls = cached.map(b => URL.createObjectURL(b));
+      const validCached = Array.isArray(cached) ? cached.filter(b => b instanceof Blob && b.size > 0) : [];
+      if (validCached.length > 0) {
+        const urls = validCached.map(b => URL.createObjectURL(b));
         blobUrlCache.set(cKey, urls);
         return urls;
       }
     }
     if (typeof slOrKey === "object" && Array.isArray(slOrKey.urls) && slOrKey.urls.length > 0) {
-      return slOrKey.urls;
+      return slOrKey.urls.filter(Boolean);
     }
     return [];
   }
@@ -717,6 +721,75 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   });
+
+  // Staggered viewport-aware lazy loader for Home card preview iframes (prevents multi-iframe CPU/iPad OOM white screens)
+  let gridRenderToken = 0;
+  let pdfThumbToken = 0;
+  let previewLoadSeq = 0;
+  let previewActiveLoads = 0;
+  const PREVIEW_MAX_CONCURRENT = 2;
+  const previewLoadQueue = [];
+
+  function pumpPreviewIframeQueue(seq = previewLoadSeq) {
+    if (seq !== previewLoadSeq) return;
+    if (!viewHome || viewHome.classList.contains("hidden")) return;
+    while (previewActiveLoads < PREVIEW_MAX_CONCURRENT && previewLoadQueue.length > 0) {
+      const iframe = previewLoadQueue.shift();
+      if (!iframe || !iframe.isConnected || iframe.dataset.previewState) continue;
+      const targetSrc = iframe.dataset.previewSrc;
+      if (!targetSrc) continue;
+
+      iframe.dataset.previewState = "loading";
+      previewActiveLoads++;
+      let finished = false;
+      let activeFrame = iframe;
+      const complete = () => {
+        if (finished) return;
+        finished = true;
+        previewActiveLoads = Math.max(0, previewActiveLoads - 1);
+        if (seq === previewLoadSeq && activeFrame && activeFrame.isConnected && activeFrame.dataset.previewState === "loading") {
+          activeFrame.dataset.previewState = "done";
+          activeFrame.classList.remove("opacity-0");
+        }
+        setTimeout(() => pumpPreviewIframeQueue(seq), 50);
+      };
+      // Use replaceIframeNode so setting src never pushes card preview entries into window.history
+      activeFrame = replaceIframeNode(iframe, { src: targetSrc, onLoad: complete, onError: complete }) || iframe;
+      setTimeout(complete, 1600);
+    }
+  }
+
+  const previewIframeObserver = new IntersectionObserver(entries => {
+    if (!viewHome || viewHome.classList.contains("hidden")) return;
+    let added = false;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const iframe = entry.target;
+      previewIframeObserver.unobserve(iframe);
+      if (!iframe.dataset.previewState && iframe.dataset.previewSrc) {
+        previewLoadQueue.push(iframe);
+        added = true;
+      }
+    }
+    if (added) pumpPreviewIframeQueue(previewLoadSeq);
+  }, { rootMargin: "180px 0px", threshold: 0.01 });
+
+  function pauseHomePreviewIframes() {
+    previewLoadSeq++;
+    pdfThumbToken++;
+    previewLoadQueue.length = 0;
+    previewActiveLoads = 0;
+    previewIframeObserver.disconnect();
+    document.querySelectorAll("#subjects-grid .preview-lazy-iframe").forEach(iframe => {
+      iframe.dataset.previewState = "";
+      iframe.classList.add("opacity-0");
+      try {
+        if (iframe.getAttribute("src") && iframe.getAttribute("src") !== "about:blank") {
+          replaceIframeNode(iframe, {});
+        }
+      } catch {}
+    });
+  }
 
   // Toast + 6s Undo
   function showToast(message, undoHandler = null) {
@@ -1036,53 +1109,109 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  let pdfThumbToken = 0;
+  function applyThumbToSlot(slot, thumbUrl, title) {
+    if (!slot || !slot.isConnected || !thumbUrl) return;
+    slot.innerHTML = `<img src="${thumbUrl}" alt="${title}" class="w-full h-full object-contain bg-[var(--bg)]">`;
+  }
+
+  function markThumbSlotUnavailable(slot, reason = "ยังไม่มีภาพปก PDF") {
+    if (!slot || !slot.isConnected) return;
+    const statusEl = slot.querySelector(".pdf-thumb-status");
+    if (statusEl) {
+      statusEl.textContent = reason;
+      statusEl.className = "pdf-thumb-status text-[10px] text-rose-400/90 mt-0.5 font-medium";
+    }
+  }
 
   async function hydratePdfCardThumbnails(pdfEntries) {
     if (!window.pdfjsLib || pdfEntries.length === 0) return;
+    if (!viewHome || viewHome.classList.contains("hidden")) return;
     const token = ++pdfThumbToken;
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
+    const pending = [];
     for (const { item } of pdfEntries) {
-      if (token !== pdfThumbToken) return;
+      if (token !== pdfThumbToken || viewHome.classList.contains("hidden")) return;
       const slot = document.querySelector(`.pdf-thumb-slot[data-slide-id="${item.id}"]`);
       if (!slot || !slot.isConnected) continue;
 
       let thumbUrl = pdfThumbCache.get(item.id);
       if (!thumbUrl) {
-        try {
-          let blob = item.idbKey ? await StudyVaultDB.getBlob(item.idbKey).catch(() => null) : null;
-          if (!blob) blob = await StudyVaultDB.getBlob("cached-slide-" + item.id).catch(() => null);
-          if (!blob && item.url) {
-            const resp = await fetch(item.url);
-            if (resp.ok) {
-              blob = await resp.blob();
-              await StudyVaultDB.setBlob("cached-slide-" + item.id, blob).catch(() => {});
-            }
-          }
-          if (!blob || token !== pdfThumbToken) continue;
-
-          const buf = await blob.arrayBuffer();
-          const doc = await pdfjsLib.getDocument({ data: buf }).promise;
-          const page = await doc.getPage(1);
-          const vp1 = page.getViewport({ scale: 1 });
-          const scale = Math.min(1.4, 420 / Math.max(1, vp1.width));
-          const vp = page.getViewport({ scale });
-
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.floor(vp.width));
-          canvas.height = Math.max(1, Math.floor(vp.height));
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
-          thumbUrl = canvas.toDataURL("image/jpeg", 0.84);
+        const storedThumb = await StudyVaultDB.getBlob("thumb-" + item.id).catch(() => null);
+        if (typeof storedThumb === "string" && storedThumb.startsWith("data:image/")) {
+          thumbUrl = storedThumb;
           pdfThumbCache.set(item.id, thumbUrl);
-          try { await doc.destroy(); } catch {}
-        } catch {
-          continue;
         }
       }
+      if (token !== pdfThumbToken || viewHome.classList.contains("hidden")) return;
+      if (thumbUrl) {
+        applyThumbToSlot(slot, thumbUrl, item.title);
+      } else {
+        pending.push({ item, top: slot.getBoundingClientRect().top });
+      }
+    }
 
-      if (token !== pdfThumbToken || !slot.isConnected || !thumbUrl) continue;
-      slot.innerHTML = `<img src="${thumbUrl}" alt="${item.title}" class="w-full h-full object-contain bg-[var(--bg)]">`;
+    // Prioritize visible / near-viewport cards first so above-the-fold PDF covers appear immediately
+    pending.sort((a, b) => Math.abs(a.top) - Math.abs(b.top));
+
+    for (const { item } of pending) {
+      if (token !== pdfThumbToken || viewHome.classList.contains("hidden")) return;
+      const slot = document.querySelector(`.pdf-thumb-slot[data-slide-id="${item.id}"]`);
+      if (!slot || !slot.isConnected) continue;
+
+      let doc = null;
+      let canvas = null;
+      try {
+        let blob = item.idbKey ? await StudyVaultDB.getBlob(item.idbKey).catch(() => null) : null;
+        if (!(blob instanceof Blob && blob.size > 0)) {
+          const cached = await StudyVaultDB.getBlob("cached-slide-" + item.id).catch(() => null);
+          blob = (cached instanceof Blob && cached.size > 0) ? cached : null;
+        }
+        if (!blob && item.url) {
+          const resp = await fetch(item.url);
+          if (!resp.ok) {
+            markThumbSlotUnavailable(slot, resp.status === 404 ? "ไม่พบไฟล์สไลด์ PDF" : "โหลดไฟล์ PDF ไม่สำเร็จ");
+            continue;
+          }
+          blob = await resp.blob();
+        }
+        if (!(blob instanceof Blob && blob.size > 0)) {
+          markThumbSlotUnavailable(slot, "ไม่พบไฟล์สไลด์ PDF");
+          continue;
+        }
+        if (token !== pdfThumbToken || viewHome.classList.contains("hidden")) return;
+
+        const buf = await blob.arrayBuffer();
+        if (token !== pdfThumbToken || viewHome.classList.contains("hidden")) return;
+        doc = await pdfjsLib.getDocument({ data: buf }).promise;
+        if (token !== pdfThumbToken || viewHome.classList.contains("hidden")) return;
+        const page = await doc.getPage(1);
+        const vp1 = page.getViewport({ scale: 1 });
+        const scale = Math.min(1.1, 360 / Math.max(1, vp1.width));
+        const vp = page.getViewport({ scale });
+
+        canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.floor(vp.width));
+        canvas.height = Math.max(1, Math.floor(vp.height));
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+        if (token !== pdfThumbToken || viewHome.classList.contains("hidden")) return;
+
+        const thumbUrl = canvas.toDataURL("image/jpeg", 0.82);
+        pdfThumbCache.set(item.id, thumbUrl);
+        StudyVaultDB.setBlob("thumb-" + item.id, thumbUrl).catch(() => {});
+        applyThumbToSlot(slot, thumbUrl, item.title);
+      } catch {
+        markThumbSlotUnavailable(slot, "เปิดอ่านสไลด์ได้ในเรื่องนี้");
+      } finally {
+        if (canvas) {
+          canvas.width = 0;
+          canvas.height = 0;
+        }
+        if (doc) {
+          try { await doc.destroy(); } catch {}
+        }
+      }
+      await new Promise(r => setTimeout(r, 20));
     }
   }
 
@@ -1305,11 +1434,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderPreviewPaneHtml(sub, paneKind, item, previewSrc, isHalf) {
     if (paneKind === "link") {
-      if (previewSrc) {
-        const cls = isHalf ? "preview-iframe-half" : "preview-iframe-scale";
-        return `<iframe src="${previewSrc}" class="${cls}" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>`;
-      }
-      return `
+      const placeholder = `
         <div class="w-full h-full p-3 flex flex-col items-center justify-center text-center bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-pink-500/10">
           <div class="${isHalf ? 'w-9 h-9 text-base mb-1.5' : 'w-12 h-12 text-xl mb-2.5'} rounded-2xl bg-gradient-to-br ${sub.accent || 'from-indigo-500 to-purple-500'} flex items-center justify-center text-white shadow-lg">
             ${sub.icon || '📘'}
@@ -1318,6 +1443,14 @@ document.addEventListener("DOMContentLoaded", () => {
           <p class="text-[11px] font-semibold text-[var(--tx)] line-clamp-2 max-w-[200px]">${item.title}</p>
         </div>
       `;
+      if (previewSrc) {
+        const cls = isHalf ? "preview-iframe-half" : "preview-iframe-scale";
+        return `
+          <div class="absolute inset-0 pointer-events-none">${placeholder}</div>
+          <iframe data-preview-src="${previewSrc}" src="about:blank" class="${cls} preview-lazy-iframe relative z-[1] opacity-0 transition-opacity duration-300" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+        `;
+      }
+      return placeholder;
     }
 
     if (item.type === "pdf") {
@@ -1331,16 +1464,12 @@ document.addEventListener("DOMContentLoaded", () => {
             <i class="ph ph-file-pdf"></i>
           </div>
           <span class="text-[11px] font-bold text-[var(--tx)] line-clamp-2 max-w-[200px]">${item.title}</span>
-          <span class="text-[10px] text-[var(--tx3)] mt-0.5">กำลังโหลดปกสไลด์...</span>
+          <span class="pdf-thumb-status text-[10px] text-[var(--tx3)] mt-0.5">กำลังโหลดปกสไลด์...</span>
         </div>
       `;
     }
 
-    if (item.type === "images" && previewSrc) {
-      return `<img src="${previewSrc}" alt="${item.title}" class="w-full h-full object-cover">`;
-    }
-
-    return `
+    const fallbackSlideCard = `
       <div class="w-full h-full p-3 flex flex-col items-center justify-center text-center bg-gradient-to-br from-rose-500/10 via-purple-500/5 to-indigo-500/10">
         <div class="${isHalf ? 'w-9 h-9 text-base mb-1.5' : 'w-12 h-12 text-xl mb-2.5'} rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white shadow-lg">
           <i class="ph ph-presentation-chart"></i>
@@ -1348,6 +1477,15 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="text-[11px] font-semibold text-[var(--tx)] line-clamp-2 max-w-[200px]">${item.title}</p>
       </div>
     `;
+
+    if (item.type === "images" && previewSrc) {
+      return `
+        <img src="${previewSrc}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
+        <div class="hidden w-full h-full">${fallbackSlideCard}</div>
+      `;
+    }
+
+    return fallbackSlideCard;
   }
 
   function buildFeedItemCardHtml(entry, idx) {
@@ -1541,18 +1679,17 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="card-preview-box preview-scale-host relative w-full aspect-[16/10] overflow-hidden bg-[var(--bg)]">
-          ${previewSrc ? `
-            <iframe src="${previewSrc}" class="preview-iframe-scale" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-          ` : `
-            <div class="w-full h-full p-5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-pink-500/10">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${sub.accent || 'from-indigo-500 to-purple-500'} flex items-center justify-center text-white text-2xl shadow-lg mb-3">
-                ${sub.icon || '📘'}
-              </div>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--s1)] border border-[var(--line)] text-[var(--accent)] mb-1.5 tnum">${sub.code}</span>
-              <p class="text-xs font-semibold text-[var(--tx)] line-clamp-1 max-w-[240px]">${topics[0]?.title || sub.title}</p>
-              <p class="text-[11px] text-[var(--tx3)] mt-1">คลิกเพื่อดูเรื่องต่างๆ ในวิชานี้</p>
+          <div class="w-full h-full p-5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-pink-500/10">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${sub.accent || 'from-indigo-500 to-purple-500'} flex items-center justify-center text-white text-2xl shadow-lg mb-3">
+              ${sub.icon || '📘'}
             </div>
-          `}
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--s1)] border border-[var(--line)] text-[var(--accent)] mb-1.5 tnum">${sub.code}</span>
+            <p class="text-xs font-semibold text-[var(--tx)] line-clamp-1 max-w-[240px]">${topics[0]?.title || sub.title}</p>
+            <p class="text-[11px] text-[var(--tx3)] mt-1">คลิกเพื่อดูเรื่องต่างๆ ในวิชานี้</p>
+          </div>
+          ${previewSrc ? `
+            <iframe data-preview-src="${previewSrc}" src="about:blank" class="preview-iframe-scale preview-lazy-iframe absolute inset-0 z-[1] opacity-0 transition-opacity duration-300" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+          ` : ""}
 
           <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
             <span class="sv-btn-primary h-9 px-4 rounded-xl text-xs flex items-center gap-1.5 shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-200">
@@ -1611,8 +1748,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 3. Level 1: Subject Tabs + Topic/Slide Preview Cards Gallery
   async function renderSubjectsGrid() {
+    const gridToken = ++gridRenderToken;
     previewResizeObserver.disconnect();
-    pdfThumbToken++;
+    pauseHomePreviewIframes();
 
     const catSubjects = allSubjects.filter(sub => {
       if (currentCategory === "⭐ ติดดาว") return favorites.has(sub.id);
@@ -1666,8 +1804,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (firstEmbeddable) previewSrc = await resolveResourceUrl(firstEmbeddable);
         return { sub, previewSrc };
       }));
+      if (gridToken !== gridRenderToken) return;
       subjectsGrid.innerHTML = resolvedCards.map(({ sub, previewSrc }) => buildSubjectCardHtml(sub, previewSrc)).join("");
       document.querySelectorAll(".preview-scale-host").forEach(box => previewResizeObserver.observe(box));
+      document.querySelectorAll("#subjects-grid .preview-lazy-iframe").forEach(frame => previewIframeObserver.observe(frame));
       return;
     }
 
@@ -1700,10 +1840,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (entry.slide && entry.slide.type === "images") {
         const urls = await resolveImageDeckUrls(entry.slide);
         if (urls.length > 0) slidePreviewSrc = urls[0];
+      } else if (entry.slide && entry.slide.type === "pdf" && !pdfThumbCache.has(entry.slide.id)) {
+        const storedThumb = await StudyVaultDB.getBlob("thumb-" + entry.slide.id).catch(() => null);
+        if (typeof storedThumb === "string" && storedThumb.startsWith("data:image/")) {
+          pdfThumbCache.set(entry.slide.id, storedThumb);
+        }
       }
       const isNewest = Date.now() - entry.sortTs < 48 * 3600 * 1000;
       return { ...entry, linkPreviewSrc, slidePreviewSrc, isNewest };
     }));
+    if (gridToken !== gridRenderToken) return;
 
     const parts = resolvedEntries.map((entry, idx) => buildFeedItemCardHtml(entry, idx));
 
@@ -1742,6 +1888,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     subjectsGrid.innerHTML = parts.join("");
     document.querySelectorAll(".preview-scale-host").forEach(box => previewResizeObserver.observe(box));
+    document.querySelectorAll("#subjects-grid .preview-lazy-iframe").forEach(frame => previewIframeObserver.observe(frame));
 
     const pdfThumbsToRender = resolvedEntries
       .filter(e => e.slide && e.slide.type === "pdf" && !pdfThumbCache.has(e.slide.id))
@@ -1857,12 +2004,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const sub = allSubjects.find(s => s.id === subjectId);
     if (!sub) return;
 
-    // Flush current PDF reading progress synchronously before transitioning away
+    // Flush current PDF reading progress synchronously and free Home background previews before transitioning
     clearTimeout(readProgressTimer);
     saveReadingProgressNow();
     if (!viewHome.classList.contains("hidden")) {
       savedHomeScrollY = window.scrollY || 0;
     }
+    pauseHomePreviewIframes();
+    pendingPdfBuild = false;
 
     const topics = sub.topics || [];
     let topic = null;
@@ -1948,7 +2097,9 @@ document.addEventListener("DOMContentLoaded", () => {
     isSlideExpanded = false;
     pdfRestoringProgress = false;
     pendingPdfResume = null;
-    activePdfDoc = null;
+    pendingPdfBuild = false;
+    slideSelectSeq++;
+    destroyActivePdfDoc();
     activePdfSlideId = null;
     pdfBuildToken++;
     if (pdfObserver) {
@@ -1968,6 +2119,11 @@ document.addEventListener("DOMContentLoaded", () => {
         lastHandledRouteHash = targetWithPrefix;
         routeTrail.pop();
         history.back();
+        setTimeout(() => {
+          if (!viewHome.classList.contains("hidden") && (window.location.hash || "") !== targetWithPrefix) {
+            setAppHashSilently(targetHash, "replace");
+          }
+        }, 120);
       } else {
         setAppHashSilently(targetHash);
       }
@@ -2280,7 +2436,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let hasRenderedDom = false;
         try {
           const doc = stageIframe.contentDocument;
-          hasRenderedDom = Boolean(doc && doc.location?.href !== "about:blank" && doc.body && doc.body.children.length > 0 && !/page not found/i.test(doc.title || ""));
+          const bodyTextLen = doc?.body?.innerText?.trim()?.length || 0;
+          const hasVisualNode = Boolean(doc?.querySelector("svg,canvas,img,iframe,video"));
+          hasRenderedDom = Boolean(doc && doc.location?.href !== "about:blank" && doc.body && doc.body.children.length > 0 && (bodyTextLen > 0 || hasVisualNode) && !/page not found/i.test(doc.title || ""));
         } catch {}
         if (!hasRenderedDom) {
           await tryFallbackHtmlSrcdoc(url, link, token);
@@ -2399,6 +2557,11 @@ document.addEventListener("DOMContentLoaded", () => {
       splitLinkSelect.classList.remove("hidden");
       wsSlidePane.classList.remove("hidden");
       wsSlidePane.classList.add("flex");
+      if (activePdfDoc && (pendingPdfBuild || !document.getElementById("pdf-zoom-stage")?.querySelector(".pdf-page-slot"))) {
+        requestAnimationFrame(() => {
+          if (isSplitMode && activePdfDoc) buildPdfPageSlots(true);
+        });
+      }
 
       if (isSlideExpanded) {
         wsWebPane.classList.add("hidden");
@@ -2406,7 +2569,7 @@ document.addEventListener("DOMContentLoaded", () => {
         wsSwapSidesBtn.classList.add("hidden");
         wsSwapSidesBtn.classList.remove("flex");
         wsSlidePane.style.order = "1";
-        wsSlidePane.style.flex = "1 1 100%";
+        wsSlidePane.style.flex = window.innerWidth >= 1024 ? "1 1 100%" : "";
         if (expandBtn) {
           expandBtn.innerHTML = `<i class="ph ph-arrows-in-simple text-sm"></i><span class="hidden sm:inline">เทียบข้าง</span>`;
           expandBtn.className = "h-7 px-2 rounded-lg flex items-center gap-1 bg-[var(--accent)] text-white text-[11px] font-medium transition-colors";
@@ -2421,13 +2584,20 @@ document.addEventListener("DOMContentLoaded", () => {
         splitResizer.style.order = "2";
         wsSlidePane.style.order = isSwappedSides ? "1" : "3";
 
-        const leftVal = Math.max(25, Math.min(75, splitLeftPct));
-        if (isSwappedSides) {
-          wsSlidePane.style.flex = `0 0 ${leftVal}%`;
-          wsWebPane.style.flex = `1 1 ${100 - leftVal}%`;
+        const isDesktopRow = window.innerWidth >= 1024;
+        if (isDesktopRow) {
+          const leftVal = Math.max(25, Math.min(75, splitLeftPct));
+          if (isSwappedSides) {
+            wsSlidePane.style.flex = `0 0 ${leftVal}%`;
+            wsWebPane.style.flex = `1 1 ${100 - leftVal}%`;
+          } else {
+            wsWebPane.style.flex = `0 0 ${leftVal}%`;
+            wsSlidePane.style.flex = `1 1 ${100 - leftVal}%`;
+          }
         } else {
-          wsWebPane.style.flex = `0 0 ${leftVal}%`;
-          wsSlidePane.style.flex = `1 1 ${100 - leftVal}%`;
+          // On stacked mobile/iPad-portrait flex-col, keep inline flex clear so Tailwind heights (h-[68vh]/h-[72vh]) hold
+          wsWebPane.style.flex = "";
+          wsSlidePane.style.flex = "";
         }
         if (expandBtn) {
           expandBtn.innerHTML = `<i class="ph ph-arrows-out-simple text-sm"></i><span class="hidden sm:inline">เต็มจอ</span>`;
@@ -2447,7 +2617,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wsSlidePane.classList.remove("flex");
 
       wsWebPane.style.order = "1";
-      wsWebPane.style.flex = "1 1 100%";
+      wsWebPane.style.flex = window.innerWidth >= 1024 ? "1 1 100%" : "";
       if (expandBtn) {
         expandBtn.innerHTML = `<i class="ph ph-arrows-out-simple text-sm"></i><span class="hidden sm:inline">เต็มจอ</span>`;
         expandBtn.className = "h-7 px-2 rounded-lg flex items-center gap-1 text-[var(--tx2)] hover:text-[var(--accent)] hover:bg-[var(--s3)] text-[11px] font-medium transition-colors";
@@ -2553,6 +2723,15 @@ document.addEventListener("DOMContentLoaded", () => {
   let pdfScrollRaf = null;
   let pdfBuildToken = 0;
   let pdfIsPinching = false;
+  let pendingPdfBuild = false;
+  let slideSelectSeq = 0;
+
+  function destroyActivePdfDoc() {
+    if (!activePdfDoc) return;
+    const doc = activePdfDoc;
+    activePdfDoc = null;
+    try { doc.destroy(); } catch {}
+  }
 
   const LS_TOUCH_DRAW = "studyvault_pdf_touch_draw";
   const LS_SHAPE_MODE = "studyvault_pdf_shape_mode";
@@ -3786,7 +3965,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pdfResizeObserver = new ResizeObserver(() => {
     if (!activePdfDoc || slidePdfViewer.classList.contains("hidden") || pdfIsPinching) return;
     const w = pdfPagesContainer.clientWidth;
-    if (w > 50 && Math.abs(w - lastPdfContainerW) > 16) {
+    if (w > 50 && (pendingPdfBuild || !document.getElementById("pdf-zoom-stage") || Math.abs(w - lastPdfContainerW) > 16)) {
       clearTimeout(pdfResizeTimer);
       pdfResizeTimer = setTimeout(() => {
         if (!pdfIsPinching && activePdfDoc) buildPdfPageSlots(true);
@@ -4540,6 +4719,10 @@ document.addEventListener("DOMContentLoaded", () => {
     pdfScrollRaf = requestAnimationFrame(() => {
       pdfScrollRaf = null;
       updatePdfPageCounterFromScroll();
+      if (activePdfDoc) {
+        const cW = Math.max(260, pdfPagesContainer.clientWidth - 32);
+        refreshVisiblePdfCanvases(cW, pdfBuildToken);
+      }
     });
   }, { passive: true });
 
@@ -4699,25 +4882,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const reqSeq = ++pdfRenderSeq;
     pdfRestoringProgress = true;
     pendingPdfResume = null;
-    activePdfDoc = null;
+    pendingPdfBuild = false;
+    destroyActivePdfDoc();
+    if (pdfObserver) {
+      pdfObserver.disconnect();
+      pdfObserver = null;
+    }
     slideIframe.classList.add("hidden");
     slideImageViewer.classList.add("hidden");
+    slidePdfViewer.classList.remove("hidden");
+    setPdfTool(activePdfTool);
+    pdfPagesContainer.innerHTML = `<div class="py-10 text-xs text-[var(--tx3)] text-center">กำลังโหลดสไลด์ PDF...</div>`;
 
     let blob = idbKey ? await StudyVaultDB.getBlob(idbKey).catch(() => null) : null;
+    if (!(blob instanceof Blob && blob.size > 0)) blob = null;
     if (reqSeq !== pdfRenderSeq) return;
     if (!blob && slideId) {
-      blob = await StudyVaultDB.getBlob("cached-slide-" + slideId).catch(() => null);
+      const cached = await StudyVaultDB.getBlob("cached-slide-" + slideId).catch(() => null);
+      if (cached instanceof Blob && cached.size > 0) blob = cached;
       if (reqSeq !== pdfRenderSeq) return;
     }
+    let fetchStatus = 0;
     if (!blob && fallbackUrl) {
-      slidePdfViewer.classList.remove("hidden");
-      setPdfTool(activePdfTool);
       pdfPagesContainer.innerHTML = `<div class="py-10 text-xs text-[var(--tx3)] text-center">กำลังดาวน์โหลดสไลด์ PDF...</div>`;
       try {
         const resp = await fetch(fallbackUrl);
+        fetchStatus = resp.status;
         if (resp.ok) {
-          blob = await resp.blob();
-          if (slideId) await StudyVaultDB.setBlob("cached-slide-" + slideId, blob).catch(() => {});
+          const fetchedBlob = await resp.blob();
+          if (fetchedBlob instanceof Blob && fetchedBlob.size > 0) {
+            blob = fetchedBlob;
+            if (slideId) StudyVaultDB.setBlob("cached-slide-" + slideId, blob).catch(() => {});
+          }
         }
       } catch (e) {
         console.error("Shared PDF fetch failed:", e);
@@ -4726,7 +4922,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (!blob) {
       pdfRestoringProgress = false;
-      renderSlideEmpty();
+      if (fallbackUrl || idbKey) {
+        const msg = fetchStatus === 404
+          ? "ไม่พบไฟล์สไลด์ PDF ในคลังกลาง (404)"
+          : "ดาวน์โหลดสไลด์ PDF ไม่สำเร็จ";
+        pdfPagesContainer.innerHTML = `
+          <div class="py-12 px-4 text-center space-y-3 max-w-xs mx-auto">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-[var(--danger-bg)] text-[var(--danger)] flex items-center justify-center text-xl">
+              <i class="ph ph-file-x"></i>
+            </div>
+            <p class="text-xs font-semibold text-[var(--tx)]">${msg}</p>
+            <p class="text-[11px] text-[var(--tx3)]">ไฟล์อาจยังไม่ได้ซิงก์ขึ้นคลังกลาง หรือเน็ตสะดุดชั่วคราว</p>
+            <button type="button" onclick="selectSlide('${slideId}', false)" class="sv-btn-primary h-8 px-4 rounded-xl text-xs">ลองโหลดใหม่</button>
+          </div>
+        `;
+      } else {
+        renderSlideEmpty();
+      }
       return;
     }
 
@@ -4852,9 +5064,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!activePdfDoc) return;
     const rawW = pdfPagesContainer.clientWidth;
     if (rawW < 50) {
+      pendingPdfBuild = true;
       if (resumeTarget) pendingPdfResume = resumeTarget;
       return;
     }
+    pendingPdfBuild = false;
     if (!resumeTarget && pendingPdfResume) {
       resumeTarget = pendingPdfResume;
       pendingPdfResume = null;
@@ -4919,13 +5133,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const frag = document.createDocumentFragment();
     for (let i = 1; i <= numPages; i++) {
       const wrap = document.createElement("div");
-      wrap.className = "pdf-page-slot relative rounded-xl overflow-hidden bg-white shadow-md border border-[var(--line)] flex-shrink-0";
+      wrap.className = "pdf-page-slot relative rounded-xl overflow-hidden bg-[var(--s2)] shadow-md border border-[var(--line)] flex-shrink-0";
       wrap.style.width = `${Math.floor(defaultVp.width)}px`;
       wrap.style.height = `${Math.floor(defaultVp.height)}px`;
       wrap.dataset.baseW = String(firstVp.width);
       wrap.dataset.baseH = String(firstVp.height);
       wrap.dataset.pageNum = String(i);
       wrap.dataset.rendered = "false";
+
+      const ph = document.createElement("div");
+      ph.className = "pdf-slot-placeholder absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-[11px] text-[var(--tx3)] pointer-events-none select-none";
+      ph.innerHTML = `<span class="w-2 h-2 rounded-full bg-[var(--accent)]/60 animate-pulse"></span><span>กำลังโหลดหน้า ${i}/${numPages}</span>`;
+      wrap.appendChild(ph);
 
       const badge = document.createElement("span");
       badge.className = "pdf-page-badge absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] tnum pointer-events-none z-20";
@@ -4967,6 +5186,38 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { root: pdfPagesContainer, rootMargin: "240px 0px", threshold: 0.05 });
 
     stage.querySelectorAll(".pdf-page-slot").forEach(el => pdfObserver.observe(el));
+    refreshVisiblePdfCanvases(containerW, buildToken);
+  }
+
+  function evictDistantPdfCanvases(centerPage) {
+    const MAX_RENDERED_PDF_SLOTS = 16;
+    const KEEP_RADIUS = 8;
+    const renderedSlots = Array.from(pdfPagesContainer.querySelectorAll('.pdf-page-slot[data-rendered="true"]'));
+    if (renderedSlots.length <= MAX_RENDERED_PDF_SLOTS) return;
+
+    const candidates = renderedSlots
+      .map(slot => ({ slot, dist: Math.abs((Number(slot.dataset.pageNum) || 0) - centerPage) }))
+      .filter(x => x.dist > KEEP_RADIUS)
+      .sort((a, b) => b.dist - a.dist);
+
+    let remaining = renderedSlots.length;
+    for (const { slot } of candidates) {
+      if (remaining <= MAX_RENDERED_PDF_SLOTS) break;
+      const ink = slot.querySelector(".pdf-ink-canvas");
+      if (ink && ink.dataset.drawing === "true") continue;
+      slot.querySelectorAll("canvas").forEach(c => {
+        c.width = 0;
+        c.height = 0;
+        c.remove();
+      });
+      slot.dataset.rendered = "false";
+      delete slot.dataset.renderedKey;
+      delete slot.dataset.renderingKey;
+      slot.classList.remove("bg-white");
+      slot.classList.add("bg-[var(--s2)]");
+      slot.querySelector(".pdf-slot-placeholder")?.classList.remove("hidden");
+      remaining--;
+    }
   }
 
   async function renderSinglePdfCanvas(slot, pageNum, containerW, buildToken, softRefresh = false) {
@@ -5003,8 +5254,9 @@ document.addEventListener("DOMContentLoaded", () => {
       slot.dataset.baseH = String(baseVp.height);
 
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const maxCanvasPixels = dpr > 1.5 ? 3_200_000 : 4_800_000;
       let vp = page.getViewport({ scale: exactScale * dpr });
-      while (vp.width * vp.height > 5_500_000 && dpr > 1) {
+      while (vp.width * vp.height > maxCanvasPixels && dpr > 1) {
         dpr = Math.max(1, dpr * 0.8);
         vp = page.getViewport({ scale: exactScale * dpr });
       }
@@ -5047,6 +5299,10 @@ document.addEventListener("DOMContentLoaded", () => {
       slot.dataset.rendered = "true";
       slot.dataset.renderedKey = expectedKey;
       delete slot.dataset.renderingKey;
+      slot.classList.remove("bg-[var(--s2)]");
+      slot.classList.add("bg-white");
+      slot.querySelector(".pdf-slot-placeholder")?.classList.add("hidden");
+      evictDistantPdfCanvases(pageNum);
     } catch (err) {
       if (slot.isConnected && buildToken === pdfBuildToken) {
         delete slot.dataset.renderingKey;
@@ -5084,6 +5340,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.selectSlide = async function(slideId, openSplit = true) {
     clearTimeout(readProgressTimer);
     saveReadingProgressNow();
+    const mySlideSeq = ++slideSelectSeq;
     const sub = allSubjects.find(s => s.id === activeSubjectId);
     if (!sub) return;
     const sl = sub.slides.find(x => x.id === slideId);
@@ -5099,10 +5356,14 @@ document.addEventListener("DOMContentLoaded", () => {
     slideDeleteBtn.classList.remove("hidden");
 
     if (sl.type === "images" && (sl.idbKey || (Array.isArray(sl.urls) && sl.urls.length > 0))) {
+      pdfRenderSeq++;
+      pdfBuildToken++;
+      destroyActivePdfDoc();
       slideIframe.classList.add("hidden");
       slidePdfViewer.classList.add("hidden");
       slideImageViewer.classList.remove("hidden");
       const urls = await resolveImageDeckUrls(sl);
+      if (mySlideSeq !== slideSelectSeq || activeSlideId !== slideId || viewSubject.classList.contains("hidden")) return;
       if (urls.length > 0) {
         currentImageSlideUrls = urls;
         const savedImg = loadReadingProgressMap()[sl.id];
@@ -5114,8 +5375,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else if (sl.type === "pdf" && (sl.idbKey || sl.url)) {
       const fallbackUrl = await resolveResourceUrl(sl);
+      if (mySlideSeq !== slideSelectSeq || activeSlideId !== slideId || viewSubject.classList.contains("hidden")) return;
       await renderPdfSlide(sl.idbKey, fallbackUrl, sl.id, sl.title);
     } else {
+      pdfRenderSeq++;
+      pdfBuildToken++;
+      destroyActivePdfDoc();
       slidePdfViewer.classList.add("hidden");
       slideImageViewer.classList.add("hidden");
       slideIframe.classList.remove("hidden");
@@ -5123,9 +5388,42 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  function updateImageSlideView() {
+  window.retryActiveImageSlide = () => {
+    if (activeSlideId) updateImageSlideView(true);
+  };
+
+  function updateImageSlideView(forceCacheBust = false) {
     if (currentImageSlideUrls.length === 0) return;
-    slideActiveImg.src = currentImageSlideUrls[currentImageSlideIdx];
+    const rawUrl = currentImageSlideUrls[currentImageSlideIdx];
+    const targetUrl = (forceCacheBust && rawUrl && !rawUrl.startsWith("blob:") && !rawUrl.startsWith("data:"))
+      ? `${rawUrl}${rawUrl.includes("?") ? "&" : "?"}_r=${Date.now()}`
+      : rawUrl;
+
+    if (slideImgError) slideImgError.classList.add("hidden");
+    slideActiveImg.classList.remove("hidden");
+    if (slideImgLoading) slideImgLoading.classList.remove("hidden");
+
+    slideActiveImg.onload = () => {
+      if (slideImgLoading) slideImgLoading.classList.add("hidden");
+      if (slideImgError) slideImgError.classList.add("hidden");
+    };
+    slideActiveImg.onerror = () => {
+      if (slideImgLoading) slideImgLoading.classList.add("hidden");
+      slideActiveImg.classList.add("hidden");
+      if (slideImgError) slideImgError.classList.remove("hidden");
+    };
+    slideActiveImg.src = targetUrl;
+    if (slideActiveImg.complete && slideActiveImg.naturalWidth > 0 && slideImgLoading) {
+      slideImgLoading.classList.add("hidden");
+    }
+    // Preload next slide image for smooth instant navigation
+    if (currentImageSlideUrls.length > 1) {
+      const nextUrl = currentImageSlideUrls[(currentImageSlideIdx + 1) % currentImageSlideUrls.length];
+      if (nextUrl) {
+        const pre = new Image();
+        pre.src = nextUrl;
+      }
+    }
     slideActiveImg.style.transform = `scale(${imageZoom})`;
     slideZoomLabel.textContent = `${Math.round(imageZoom * 100)}%`;
     slideImgCounter.textContent = `${String(currentImageSlideIdx + 1).padStart(2, "0")} / ${String(currentImageSlideUrls.length).padStart(2, "0")}`;
@@ -5882,7 +6180,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("popstate", onLocationRouteEvent);
   window.addEventListener("hashchange", onLocationRouteEvent);
-  window.addEventListener("resize", () => requestAnimationFrame(updateScopeThumb));
+  window.addEventListener("resize", () => {
+    requestAnimationFrame(updateScopeThumb);
+    if (viewSubject && !viewSubject.classList.contains("hidden")) applySplitModeLayout();
+  });
 
   // Initialize (Sync UI first, then load shared library from GitHub / shared-library.json)
   initTheme();
