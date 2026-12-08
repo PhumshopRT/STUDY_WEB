@@ -2487,9 +2487,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let pdfIsPinching = false;
 
   const LS_TOUCH_DRAW = "studyvault_pdf_touch_draw";
+  const LS_SHAPE_MODE = "studyvault_pdf_shape_mode";
   const LS_PEN_SIZE = "studyvault_pdf_pen_size_v3";
   const LS_HL_SIZE = "studyvault_pdf_hl_size";
   let pdfTouchDrawEnabled = loadJSON(LS_TOUCH_DRAW, false); // false = 1-finger scroll + Apple Pencil draw (GoodNotes style)
+  let pdfShapeModeEnabled = Boolean(loadJSON(LS_SHAPE_MODE, false));
   let activeStrokeSession = null;
 
   let activePdfTool = "pan";
@@ -2511,6 +2513,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const pdfTouchModeBtn = document.getElementById("pdf-touch-mode-btn");
   const pdfTouchModeIcon = document.getElementById("pdf-touch-mode-icon");
   const pdfTouchModeLabel = document.getElementById("pdf-touch-mode-label");
+  const pdfShapeModeBtn = document.getElementById("pdf-shape-mode-btn");
+  const pdfShapeModeIcon = document.getElementById("pdf-shape-mode-icon");
+  const pdfShapeModeLabel = document.getElementById("pdf-shape-mode-label");
 
   function getActiveToolColor() {
     return activePdfTool === "highlighter" ? pdfHighlightColor : pdfPenColor;
@@ -2604,6 +2609,28 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   syncTouchDrawModeUI();
 
+  function syncShapeModeUI() {
+    if (!pdfShapeModeBtn) return;
+    if (pdfShapeModeEnabled) {
+      pdfShapeModeBtn.className = "h-7 px-2 rounded-lg border border-amber-400/60 bg-amber-500/15 text-amber-300 text-[11px] font-semibold flex items-center gap-1 transition whitespace-nowrap";
+    } else {
+      pdfShapeModeBtn.className = "h-7 px-2 rounded-lg border border-[var(--line)] bg-[var(--s1)] hover:border-[var(--accent)] text-[var(--tx2)] text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap";
+    }
+  }
+
+  window.togglePdfShapeMode = function() {
+    pdfShapeModeEnabled = !pdfShapeModeEnabled;
+    localStorage.setItem(LS_SHAPE_MODE, JSON.stringify(pdfShapeModeEnabled));
+    if (pdfShapeModeEnabled && (activePdfTool === "pan" || activePdfTool === "eraser")) {
+      setPdfTool("pen");
+    }
+    syncShapeModeUI();
+    showToast(pdfShapeModeEnabled
+      ? "📐 เปิดโหมดเรขาคณิต: ลากแล้วปล่อยจะปรับเป็น เส้นตรง / วงกลม / วงรี / สี่เหลี่ยม / สามเหลี่ยม ทันที"
+      : "✏️ ปิดโหมดเรขาคณิต (กลับเป็นลายมืออิสระ)");
+  };
+  syncShapeModeUI();
+
   window.setPdfTool = function(tool) {
     activePdfTool = tool;
     ["pan", "pen", "highlighter", "eraser"].forEach(t => {
@@ -2646,7 +2673,11 @@ document.addEventListener("DOMContentLoaded", () => {
   syncAnnotationControls();
 
   function cloneStrokes(arr) {
-    return (arr || []).map(s => ({ ...s, points: s.points.map(p => ({ ...p })) }));
+    return (arr || []).map(s => ({
+      ...s,
+      ...(s.shape ? { shape: { ...s.shape } } : {}),
+      points: s.points.map(p => ({ ...p }))
+    }));
   }
 
   function pushPdfUndoSnapshot(pageKey) {
@@ -2689,6 +2720,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.globalAlpha = alpha;
 
     const pts = stroke.points;
+    if (stroke.shape && stroke.shape.type === "ellipse") {
+      ctx.beginPath();
+      ctx.ellipse(
+        stroke.shape.cx * width,
+        stroke.shape.cy * height,
+        Math.max(1, stroke.shape.rxW * width),
+        Math.max(1, stroke.shape.ryW * width),
+        stroke.shape.angle || 0,
+        0,
+        Math.PI * 2
+      );
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
     if (pts.length === 1) {
       ctx.beginPath();
       ctx.arc(pts[0].x * width, pts[0].y * height, lineW / 2, 0, Math.PI * 2);
@@ -2702,6 +2749,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pts.length === 2 || stroke.isSnapped) {
       const endPt = pts[pts.length - 1];
       ctx.lineTo(endPt.x * width, endPt.y * height);
+    } else if (stroke.isPolygon) {
+      for (let i = 1; i < pts.length - 1; i++) {
+        ctx.lineTo(pts[i].x * width, pts[i].y * height);
+      }
+      ctx.closePath();
     } else {
       for (let i = 1; i < pts.length - 1; i++) {
         const mx = ((pts[i].x + pts[i + 1].x) / 2) * width;
@@ -2891,6 +2943,331 @@ document.addEventListener("DOMContentLoaded", () => {
     return { ...end };
   }
 
+  function pointDistToSegPx(p, a, b) {
+    const vx = b.x - a.x;
+    const vy = b.y - a.y;
+    const lenSq = vx * vx + vy * vy;
+    if (lenSq <= 1e-8) return Math.hypot(p.x - a.x, p.y - a.y);
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / lenSq));
+    return Math.hypot(p.x - (a.x + t * vx), p.y - (a.y + t * vy));
+  }
+
+  function resampleClosedLoopPx(pxPts, count = 64) {
+    const closed = pxPts.slice();
+    const first = closed[0];
+    const last = closed[closed.length - 1];
+    if (Math.hypot(first.x - last.x, first.y - last.y) > 0.5) closed.push({ ...first });
+    const segLens = [];
+    let total = 0;
+    for (let i = 1; i < closed.length; i++) {
+      const d = Math.hypot(closed[i].x - closed[i - 1].x, closed[i].y - closed[i - 1].y);
+      segLens.push(d);
+      total += d;
+    }
+    if (total <= 1e-4) return pxPts.slice();
+    const step = total / count;
+    const out = [];
+    let segIdx = 0;
+    let segStartDist = 0;
+    for (let k = 0; k < count; k++) {
+      const target = k * step;
+      while (segIdx < segLens.length - 1 && segStartDist + segLens[segIdx] < target) {
+        segStartDist += segLens[segIdx];
+        segIdx++;
+      }
+      const sLen = Math.max(1e-6, segLens[segIdx]);
+      const t = Math.max(0, Math.min(1, (target - segStartDist) / sLen));
+      const a = closed[segIdx];
+      const b = closed[segIdx + 1];
+      out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    }
+    return out;
+  }
+
+  function rdpSimplifyPx(pts, eps) {
+    if (pts.length <= 2) return pts.slice();
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    let maxDist = -1;
+    let idx = -1;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const d = pointDistToSegPx(pts[i], first, last);
+      if (d > maxDist) {
+        maxDist = d;
+        idx = i;
+      }
+    }
+    if (maxDist > eps && idx !== -1) {
+      const left = rdpSimplifyPx(pts.slice(0, idx + 1), eps);
+      const right = rdpSimplifyPx(pts.slice(idx), eps);
+      return left.slice(0, -1).concat(right);
+    }
+    return [first, last];
+  }
+
+  function extractClosedCornersPx(loop, bboxDiag) {
+    let cx = 0, cy = 0;
+    for (const p of loop) { cx += p.x; cy += p.y; }
+    cx /= loop.length;
+    cy /= loop.length;
+    let farIdx = 0, farD = -1;
+    for (let i = 0; i < loop.length; i++) {
+      const d = Math.hypot(loop[i].x - cx, loop[i].y - cy);
+      if (d > farD) { farD = d; farIdx = i; }
+    }
+    const rotated = loop.slice(farIdx).concat(loop.slice(0, farIdx), [loop[farIdx]]);
+    const rawVerts = rdpSimplifyPx(rotated, Math.max(6, bboxDiag * 0.085));
+    let verts = rawVerts.slice(0, -1);
+    // Merge vertices too close to each other
+    const minEdge = Math.max(10, bboxDiag * 0.16);
+    let changed = true;
+    while (changed && verts.length > 3) {
+      changed = false;
+      for (let i = 0; i < verts.length; i++) {
+        const nextIdx = (i + 1) % verts.length;
+        if (Math.hypot(verts[nextIdx].x - verts[i].x, verts[nextIdx].y - verts[i].y) < minEdge) {
+          verts.splice(nextIdx, 1);
+          changed = true;
+          break;
+        }
+      }
+    }
+    // Trim nearly collinear vertices (> 155 deg)
+    changed = true;
+    while (changed && verts.length > 3) {
+      changed = false;
+      for (let i = 0; i < verts.length; i++) {
+        const prev = verts[(i - 1 + verts.length) % verts.length];
+        const cur = verts[i];
+        const next = verts[(i + 1) % verts.length];
+        const v1x = cur.x - prev.x, v1y = cur.y - prev.y;
+        const v2x = next.x - cur.x, v2y = next.y - cur.y;
+        const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
+        if (l1 > 1e-4 && l2 > 1e-4 && (v1x * v2x + v1y * v2y) / (l1 * l2) > 0.90) {
+          verts.splice(i, 1);
+          changed = true;
+          break;
+        }
+      }
+    }
+    // If 4+ vertices remain, reduce to best-area 3-vertex triangle candidate too
+    let triVerts = verts.slice();
+    while (triVerts.length > 3) {
+      let minDropIdx = 0, bestArea = -1;
+      for (let skip = 0; skip < triVerts.length; skip++) {
+        const sub = triVerts.filter((_, idx) => idx !== skip);
+        if (sub.length === 3) {
+          const area = Math.abs(
+            (sub[1].x - sub[0].x) * (sub[2].y - sub[0].y) -
+            (sub[2].x - sub[0].x) * (sub[1].y - sub[0].y)
+          );
+          if (area > bestArea) { bestArea = area; minDropIdx = skip; }
+        }
+      }
+      if (triVerts.length === 4) {
+        triVerts = triVerts.filter((_, idx) => idx !== minDropIdx);
+      } else {
+        // Greedily drop vertex with smallest triangle contribution
+        let minContrib = Infinity, dropIdx = 0;
+        for (let i = 0; i < triVerts.length; i++) {
+          const p0 = triVerts[(i - 1 + triVerts.length) % triVerts.length];
+          const p1 = triVerts[i];
+          const p2 = triVerts[(i + 1) % triVerts.length];
+          const area = Math.abs((p1.x - p0.x) * (p2.y - p0.y) - (p2.x - p0.x) * (p1.y - p0.y));
+          if (area < minContrib) { minContrib = area; dropIdx = i; }
+        }
+        triVerts.splice(dropIdx, 1);
+      }
+    }
+    return { polyCount: verts.length, triVerts };
+  }
+
+  function applyGeometricShapeToStroke(stroke, cssW, cssH) {
+    if (!stroke || !stroke.points || stroke.points.length < 2) return false;
+    const safeW = Math.max(1, cssW);
+    const safeH = Math.max(1, cssH);
+    const pxPts = stroke.points.map(p => ({ x: p.x * safeW, y: p.y * safeH }));
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let pathLen = 0;
+    for (let i = 0; i < pxPts.length; i++) {
+      const p = pxPts[i];
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+      if (i > 0) pathLen += Math.hypot(p.x - pxPts[i - 1].x, p.y - pxPts[i - 1].y);
+    }
+    if (pathLen < 10) return false;
+
+    const bboxW = maxX - minX;
+    const bboxH = maxY - minY;
+    const bboxDiag = Math.hypot(bboxW, bboxH);
+    const bboxMax = Math.max(bboxW, bboxH);
+    const startPx = pxPts[0];
+    const endPx = pxPts[pxPts.length - 1];
+    const endDist = Math.hypot(endPx.x - startPx.x, endPx.y - startPx.y);
+
+    const toNorm = p => ({
+      x: Math.max(0, Math.min(1, p.x / safeW)),
+      y: Math.max(0, Math.min(1, p.y / safeH))
+    });
+
+    // Check if stroke forms a closed shape (circle, ellipse, rectangle, triangle), tolerating minor gaps
+    const isClosed = bboxMax >= 16 && pathLen >= Math.max(40, bboxMax * 1.92) && endDist <= Math.max(36, bboxDiag * 0.52);
+
+    if (!isClosed) {
+      if (endDist < 10) return false;
+      const start = stroke.points[0];
+      const end = stroke.points[stroke.points.length - 1];
+      const snappedEnd = applyAxisLockToLineEnd(start, end, safeW, safeH);
+      stroke.points = [{ ...start }, snappedEnd];
+      stroke.isSnapped = true;
+      stroke.isPolygon = false;
+      delete stroke.shape;
+      stroke.shape = { type: "line" };
+      return true;
+    }
+
+    const loop = resampleClosedLoopPx(pxPts, 64);
+    let mx = 0, my = 0;
+    for (const p of loop) { mx += p.x; my += p.y; }
+    mx /= loop.length;
+    my /= loop.length;
+
+    let cxx = 0, cxy = 0, cyy = 0;
+    for (const p of loop) {
+      const dx = p.x - mx, dy = p.y - my;
+      cxx += dx * dx;
+      cxy += dx * dy;
+      cyy += dy * dy;
+    }
+    let theta = 0.5 * Math.atan2(2 * cxy, cxx - cyy);
+    // Lock nearly upright/level shapes within 14 deg so handwritten boxes & ovals align neatly with slides
+    if (Math.abs(Math.sin(2 * theta)) <= Math.sin((28 * Math.PI) / 180)) {
+      const deg = (theta * 180) / Math.PI;
+      theta = Math.round(deg / 90) * (Math.PI / 2);
+    }
+
+    const cosT = Math.cos(theta), sinT = Math.sin(theta);
+    let uMin = Infinity, uMax = -Infinity, vMin = Infinity, vMax = -Infinity;
+    const rotPts = loop.map(p => {
+      const dx = p.x - mx, dy = p.y - my;
+      const u = dx * cosT + dy * sinT;
+      const v = -dx * sinT + dy * cosT;
+      if (u < uMin) uMin = u;
+      if (u > uMax) uMax = u;
+      if (v < vMin) vMin = v;
+      if (v > vMax) vMax = v;
+      return { u, v };
+    });
+
+    const uc = (uMin + uMax) / 2;
+    const vc = (vMin + vMax) / 2;
+    const cxPx = mx + uc * cosT - vc * sinT;
+    const cyPx = my + uc * sinT + vc * cosT;
+    let rx = Math.max(6, (uMax - uMin) / 2);
+    let ry = Math.max(6, (vMax - vMin) / 2);
+    const scaleR = Math.max(8, (rx + ry) / 2);
+
+    // 1. Circle / Ellipse RMS error
+    const aspect = Math.max(rx, ry) / Math.min(rx, ry);
+    const isCircle = aspect <= 1.28;
+    const evalRx = isCircle ? scaleR : rx;
+    const evalRy = isCircle ? scaleR : ry;
+    let ellSqSum = 0;
+    for (const rp of rotPts) {
+      const e = Math.hypot((rp.u - uc) / evalRx, (rp.v - vc) / evalRy) - 1;
+      ellSqSum += e * e;
+    }
+    const ellipseErr = Math.sqrt(ellSqSum / rotPts.length);
+
+    // 2. Rectangle / Square RMS edge distance error
+    const rectRx = aspect <= 1.18 ? scaleR : rx;
+    const rectRy = aspect <= 1.18 ? scaleR : ry;
+    let rectSqSum = 0;
+    for (const rp of rotPts) {
+      const du = Math.abs(rp.u - uc);
+      const dv = Math.abs(rp.v - vc);
+      const dSideU = Math.hypot(Math.max(0, du - rectRx), dv - rectRy);
+      const dSideV = Math.hypot(du - rectRx, Math.max(0, dv - rectRy));
+      const d = Math.min(dSideU, dSideV) / scaleR;
+      rectSqSum += d * d;
+    }
+    const rectErr = Math.sqrt(rectSqSum / rotPts.length);
+
+    // 3. Triangle RMS edge distance error
+    const { polyCount, triVerts } = extractClosedCornersPx(loop, bboxDiag);
+    let triErr = Infinity;
+    if (triVerts.length === 3) {
+      let triSqSum = 0;
+      const triEdges = [[triVerts[0], triVerts[1]], [triVerts[1], triVerts[2]], [triVerts[2], triVerts[0]]];
+      for (const p of loop) {
+        let best = Infinity;
+        for (const [a, b] of triEdges) best = Math.min(best, pointDistToSegPx(p, a, b));
+        const d = best / scaleR;
+        triSqSum += d * d;
+      }
+      triErr = Math.sqrt(triSqSum / loop.length);
+    }
+
+    // Choose winning geometric shape (circle/ellipse beats crooked shapes safely)
+    if (triErr < 0.28 && (polyCount === 3 || (triErr <= rectErr * 0.88 && triErr <= ellipseErr * 0.88))) {
+      const closedTri = triVerts.map(toNorm);
+      closedTri.push({ ...closedTri[0] });
+      stroke.points = closedTri;
+      stroke.isSnapped = false;
+      stroke.isPolygon = true;
+      stroke.shape = { type: "triangle" };
+      return true;
+    }
+
+    if (rectErr < 0.26 && rectErr <= ellipseErr * 0.94 && (polyCount !== 3 || rectErr < triErr)) {
+      const cornersLocal = [
+        { u: -rectRx, v: -rectRy },
+        { u: rectRx, v: -rectRy },
+        { u: rectRx, v: rectRy },
+        { u: -rectRx, v: rectRy }
+      ];
+      const worldPts = cornersLocal.map(c => toNorm({
+        x: cxPx + c.u * cosT - c.v * sinT,
+        y: cyPx + c.u * sinT + c.v * cosT
+      }));
+      worldPts.push({ ...worldPts[0] });
+      stroke.points = worldPts;
+      stroke.isSnapped = false;
+      stroke.isPolygon = true;
+      stroke.shape = { type: "rect" };
+      return true;
+    }
+
+    // Circle or Ellipse (always preferred fallback for crooked ovals/circles)
+    const finalAngle = isCircle ? 0 : theta;
+    const perimPts = [];
+    const segs = 48;
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const lu = evalRx * Math.cos(a);
+      const lv = evalRy * Math.sin(a);
+      perimPts.push(toNorm({
+        x: cxPx + lu * Math.cos(finalAngle) - lv * Math.sin(finalAngle),
+        y: cyPx + lu * Math.sin(finalAngle) + lv * Math.cos(finalAngle)
+      }));
+    }
+    stroke.points = perimPts;
+    stroke.isSnapped = false;
+    stroke.isPolygon = false;
+    stroke.shape = {
+      type: "ellipse",
+      cx: Math.max(0, Math.min(1, cxPx / safeW)),
+      cy: Math.max(0, Math.min(1, cyPx / safeH)),
+      rxW: evalRx / safeW,
+      ryW: evalRy / safeW,
+      angle: finalAngle,
+      isCircle
+    };
+    return true;
+  }
+
   function bindInkEvents(inkCanvas, pageNum) {
     const pageKey = String(pageNum);
     let drawingStroke = null;
@@ -2972,7 +3349,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function armHoldSnap(clientX, clientY) {
       clearHoldTimer();
-      if (!isPointerDown || !drawingStroke || drawingStroke.isSnapped) return;
+      if (!isPointerDown || !drawingStroke || drawingStroke.isSnapped || pdfShapeModeEnabled) return;
       if (drawingStroke.tool !== "pen" && drawingStroke.tool !== "highlighter") return;
       holdAnchorCss = { x: clientX, y: clientY };
       holdTimer = setTimeout(() => {
@@ -3109,7 +3486,10 @@ document.addEventListener("DOMContentLoaded", () => {
           const dy = lastRawNormPt.y - endPt.y;
           if (dx * dx + dy * dy > 1e-8) drawingStroke.points.push({ ...lastRawNormPt });
         }
-        if (!drawingStroke.isSnapped && !canceled && drawingStroke.tool === "pen" && drawingStroke.points.length >= 4) {
+        if (pdfShapeModeEnabled && !canceled && !drawingStroke.shape && !drawingStroke.isSnapped) {
+          const rect = inkCanvas.getBoundingClientRect();
+          applyGeometricShapeToStroke(drawingStroke, rect.width, rect.height);
+        } else if (!drawingStroke.isSnapped && !drawingStroke.isPolygon && !drawingStroke.shape && !canceled && drawingStroke.tool === "pen" && drawingStroke.points.length >= 4) {
           drawingStroke.points = smoothStrokePoints(drawingStroke.points);
         }
         delete drawingStroke._snappedPreview;
