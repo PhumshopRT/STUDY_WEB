@@ -2487,14 +2487,14 @@ document.addEventListener("DOMContentLoaded", () => {
   let pdfIsPinching = false;
 
   const LS_TOUCH_DRAW = "studyvault_pdf_touch_draw";
-  const LS_PEN_SIZE = "studyvault_pdf_pen_size_v2";
+  const LS_PEN_SIZE = "studyvault_pdf_pen_size_v3";
   const LS_HL_SIZE = "studyvault_pdf_hl_size";
   let pdfTouchDrawEnabled = loadJSON(LS_TOUCH_DRAW, false); // false = 1-finger scroll + Apple Pencil draw (GoodNotes style)
   let activeStrokeSession = null;
 
   let activePdfTool = "pan";
   let pdfPenColor = "#38bdf8";
-  let pdfPenSize = Math.max(0.1, Math.min(10, Number(loadJSON(LS_PEN_SIZE, 0.5)) || 0.5));
+  let pdfPenSize = Math.max(0.1, Math.min(10, Number(loadJSON(LS_PEN_SIZE, 1.5)) || 1.5));
   let pdfHighlightColor = "#facc15";
   let pdfHighlightSize = Math.max(4, Math.min(36, Number(loadJSON(LS_HL_SIZE, 18)) || 18));
   let pdfAnnotations = {};
@@ -2507,6 +2507,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pdfSizeDot = document.getElementById("pdf-size-dot");
   const pdfPreset01 = document.getElementById("pdf-preset-01");
   const pdfPreset05 = document.getElementById("pdf-preset-05");
+  const pdfPreset15 = document.getElementById("pdf-preset-15");
   const pdfTouchModeBtn = document.getElementById("pdf-touch-mode-btn");
   const pdfTouchModeIcon = document.getElementById("pdf-touch-mode-icon");
   const pdfTouchModeLabel = document.getElementById("pdf-touch-mode-label");
@@ -2541,18 +2542,18 @@ document.addEventListener("DOMContentLoaded", () => {
       pdfSizeDot.style.backgroundColor = color;
       pdfSizeDot.style.opacity = isHl ? "0.6" : "1";
     }
-    if (pdfPreset01 && pdfPreset05) {
-      pdfPreset01.classList.toggle("hidden", isHl);
-      pdfPreset05.classList.toggle("hidden", isHl);
-      const is01 = !isHl && Math.abs(Number(size) - 0.1) < 0.05;
-      const is05 = !isHl && Math.abs(Number(size) - 0.5) < 0.05;
-      pdfPreset01.className = is01
+    [
+      [pdfPreset01, 0.1, 0.05],
+      [pdfPreset05, 0.5, 0.05],
+      [pdfPreset15, 1.5, 0.08]
+    ].forEach(([btn, targetVal, tol]) => {
+      if (!btn) return;
+      const isActive = !isHl && Math.abs(Number(size) - targetVal) < tol;
+      btn.className = (isActive
         ? "px-1.5 h-5 rounded border border-[var(--accent)] bg-[var(--accent)] text-white text-[10px] font-semibold transition"
-        : "px-1.5 h-5 rounded border border-[var(--line)] bg-[var(--s1)] hover:border-[var(--accent)] text-[10px] font-medium text-[var(--tx2)] transition";
-      pdfPreset05.className = is05
-        ? "px-1.5 h-5 rounded border border-[var(--accent)] bg-[var(--accent)] text-white text-[10px] font-semibold transition"
-        : "px-1.5 h-5 rounded border border-[var(--line)] bg-[var(--s1)] hover:border-[var(--accent)] text-[10px] font-medium text-[var(--tx2)] transition";
-    }
+        : "px-1.5 h-5 rounded border border-[var(--line)] bg-[var(--s1)] hover:border-[var(--accent)] text-[10px] font-medium text-[var(--tx2)] transition")
+        + (isHl ? " hidden" : "");
+    });
   }
 
   window.setPdfToolSize = function(val) {
@@ -2673,7 +2674,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.fillStyle = stroke.color;
     let alpha = stroke.tool === "highlighter" ? 0.34 : 1;
 
-    const lineW = Math.max(0.25, stroke.widthRatio * width);
+    const minLineW = stroke.tool === "highlighter" ? 2 : 0.65;
+    const lineW = Math.max(minLineW, stroke.widthRatio * width);
     ctx.lineWidth = lineW;
 
     if (allowAudioReplay && isAudioPlaying && activeAudioRecId && stroke.audioId === activeAudioRecId && typeof stroke.audioTime === "number") {
@@ -2813,6 +2815,37 @@ document.addEventListener("DOMContentLoaded", () => {
   let activePenPointerId = null;
   window.addEventListener("blur", () => { activePenPointerId = null; });
 
+  function smoothStrokePoints(pts) {
+    if (!pts || pts.length < 4) return pts;
+    const out = [{ ...pts[0] }];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const prev = pts[i - 1];
+      const cur = pts[i];
+      const next = pts[i + 1];
+      const v1x = cur.x - prev.x;
+      const v1y = cur.y - prev.y;
+      const v2x = next.x - cur.x;
+      const v2y = next.y - cur.y;
+      const len1 = Math.hypot(v1x, v1y);
+      const len2 = Math.hypot(v2x, v2y);
+      let isSharpCorner = false;
+      if (len1 > 1e-6 && len2 > 1e-6) {
+        const cos = (v1x * v2x + v1y * v2y) / (len1 * len2);
+        if (cos < 0.35) isSharpCorner = true;
+      }
+      if (isSharpCorner) {
+        out.push({ ...cur });
+      } else {
+        out.push({
+          x: prev.x * 0.22 + cur.x * 0.56 + next.x * 0.22,
+          y: prev.y * 0.22 + cur.y * 0.56 + next.y * 0.22
+        });
+      }
+    }
+    out.push({ ...pts[pts.length - 1] });
+    return out;
+  }
+
   function computeStraightSnapAnalysis(pts, cssW, cssH) {
     if (!pts || pts.length < 2) return { eligible: false };
     const start = pts[0];
@@ -2820,7 +2853,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const dxPx = (end.x - start.x) * cssW;
     const dyPx = (end.y - start.y) * cssH;
     const chordPx = Math.hypot(dxPx, dyPx);
-    if (chordPx < 22) return { eligible: false };
+    if (chordPx < 14) return { eligible: false };
 
     let pathPx = 0;
     let maxDevPx = 0;
@@ -2837,8 +2870,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const straightRatio = pathPx / chordPx;
-    const devLimit = Math.max(18, chordPx * 0.22);
-    const eligible = straightRatio <= 1.38 && maxDevPx <= devLimit;
+    const devLimit = Math.max(10, Math.min(26, chordPx * 0.11));
+    const eligible = straightRatio <= 1.24 && maxDevPx <= devLimit;
     return { eligible, chordPx, straightRatio, maxDevPx };
   }
 
@@ -2846,13 +2879,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const dxPx = (end.x - start.x) * cssW;
     const dyPx = (end.y - start.y) * cssH;
     const len = Math.hypot(dxPx, dyPx);
-    if (len < 12) return { ...end };
+    if (len < 10) return { ...end };
     const angleDeg = Math.abs(Math.atan2(dyPx, dxPx) * (180 / Math.PI));
-    // Gently magnetic horizontal (0 / 180 deg) and vertical (90 deg) snapping within 4.5 deg
-    if (angleDeg <= 4.5 || angleDeg >= 175.5) {
+    // Gently magnetic horizontal (0 / 180 deg) and vertical (90 deg) snapping within 3.8 deg
+    if (angleDeg <= 3.8 || angleDeg >= 176.2) {
       return { x: end.x, y: start.y };
     }
-    if (Math.abs(angleDeg - 90) <= 4.5) {
+    if (Math.abs(angleDeg - 90) <= 3.8) {
       return { x: start.x, y: end.y };
     }
     return { ...end };
@@ -2864,10 +2897,13 @@ document.addEventListener("DOMContentLoaded", () => {
     let isPointerDown = false;
     let activePointerId = null;
     let activePointerType = "";
+    let activeStylusTouchId = null;
+    let touchFallbackActive = false;
     let eraserSnapshotTaken = false;
     let drawRaf = null;
     let holdTimer = null;
-    let holdOriginCss = null;
+    let holdAnchorCss = null;
+    let lastRawNormPt = null;
     let staticCacheCanvas = null;
 
     function clearHoldTimer() {
@@ -2926,7 +2962,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!analysis.eligible) return;
 
       const start = drawingStroke.points[0];
-      const rawEnd = drawingStroke.points[drawingStroke.points.length - 1];
+      const rawEnd = lastRawNormPt || drawingStroke.points[drawingStroke.points.length - 1];
       const snappedEnd = applyAxisLockToLineEnd(start, rawEnd, rect.width, rect.height);
       drawingStroke.points = [{ ...start }, snappedEnd];
       drawingStroke.isSnapped = true;
@@ -2937,39 +2973,145 @@ document.addEventListener("DOMContentLoaded", () => {
     function armHoldSnap(clientX, clientY) {
       clearHoldTimer();
       if (!isPointerDown || !drawingStroke || drawingStroke.isSnapped) return;
-      if (activePdfTool !== "pen" && activePdfTool !== "highlighter") return;
-      holdOriginCss = { x: clientX, y: clientY };
+      if (drawingStroke.tool !== "pen" && drawingStroke.tool !== "highlighter") return;
+      holdAnchorCss = { x: clientX, y: clientY };
       holdTimer = setTimeout(() => {
         holdTimer = null;
         triggerSnapToStraightLine();
-      }, 380);
+      }, 260);
     }
 
-    // Lock Apple Pencil stylus touches immediately so iOS Safari never hijacks them to scroll or Scribble
+    function processSamples(samples, latestClientX, latestClientY) {
+      const rect = inkCanvas.getBoundingClientRect();
+      if (activePdfTool === "eraser") {
+        const pt = getNormPtFromClient(latestClientX, latestClientY, rect);
+        const listBefore = !eraserSnapshotTaken ? cloneStrokes(pdfAnnotations[pageKey] || []) : null;
+        if (eraseStrokesNear(pageKey, pt)) {
+          if (!eraserSnapshotTaken && listBefore) {
+            if (!pdfUndoStacks[pageKey]) pdfUndoStacks[pageKey] = [];
+            pdfUndoStacks[pageKey].push(listBefore);
+            pdfRedoStacks[pageKey] = [];
+            eraserSnapshotTaken = true;
+          }
+          scheduleRedraw();
+        }
+        return;
+      }
+
+      if (!drawingStroke) return;
+
+      // Once snapped into a straight line, dragging while still holding adjusts the straight endpoint smoothly
+      if (drawingStroke.isSnapped) {
+        const rawEnd = getNormPtFromClient(latestClientX, latestClientY, rect);
+        lastRawNormPt = rawEnd;
+        const start = drawingStroke.points[0];
+        drawingStroke.points[1] = applyAxisLockToLineEnd(start, rawEnd, rect.width, rect.height);
+        scheduleRedraw();
+        return;
+      }
+
+      const minStepNorm = 2.6 / Math.max(1, Math.min(rect.width, rect.height));
+      const minStepSq = minStepNorm * minStepNorm;
+      let added = false;
+
+      for (const sample of samples) {
+        const rawPt = getNormPtFromClient(sample.clientX, sample.clientY, rect);
+        const refRaw = lastRawNormPt || drawingStroke.points[drawingStroke.points.length - 1];
+        const dx = rawPt.x - refRaw.x;
+        const dy = rawPt.y - refRaw.y;
+        if (dx * dx + dy * dy >= minStepSq) {
+          const smoothPt = drawingStroke.points.length >= 2
+            ? { x: rawPt.x * 0.78 + refRaw.x * 0.22, y: rawPt.y * 0.78 + refRaw.y * 0.22 }
+            : rawPt;
+          drawingStroke.points.push(smoothPt);
+          lastRawNormPt = rawPt;
+          added = true;
+        }
+      }
+
+      // Human-friendly hold zone: pen/mouse 11 CSS px, touch 14 CSS px
+      const holdRadiusPx = activePointerType === "touch" ? 14 : 11;
+      const distFromHold = holdAnchorCss
+        ? Math.hypot(latestClientX - holdAnchorCss.x, latestClientY - holdAnchorCss.y)
+        : Infinity;
+      if (distFromHold > holdRadiusPx) {
+        armHoldSnap(latestClientX, latestClientY);
+      }
+
+      if (added) scheduleRedraw();
+    }
+
+    // Lock Apple Pencil stylus & single-finger draw touches immediately so iOS Safari never cancels stationary holds
+    inkCanvas.addEventListener("contextmenu", e => e.preventDefault());
+    inkCanvas.addEventListener("gesturestart", e => e.preventDefault());
+    inkCanvas.addEventListener("selectstart", e => e.preventDefault());
+
     inkCanvas.addEventListener("touchstart", e => {
       if (activePdfTool === "pan") return;
-      const hasStylus = Array.from(e.touches).some(t => t.touchType === "stylus");
-      if (hasStylus || (pdfTouchDrawEnabled && e.touches.length === 1)) {
+      const stylusTouch = Array.from(e.touches).find(t => t.touchType === "stylus");
+      if (stylusTouch) {
+        activeStylusTouchId = stylusTouch.identifier;
+        e.preventDefault();
+      } else if (pdfTouchDrawEnabled && e.touches.length === 1) {
         e.preventDefault();
       }
     }, { passive: false });
 
     inkCanvas.addEventListener("touchmove", e => {
       if (activePdfTool === "pan") return;
-      const hasStylus = Array.from(e.touches).some(t => t.touchType === "stylus");
-      if (hasStylus || (pdfTouchDrawEnabled && e.touches.length === 1 && !pdfIsPinching)) {
+      const stylusTouch = activeStylusTouchId !== null
+        ? Array.from(e.touches).find(t => t.identifier === activeStylusTouchId)
+        : Array.from(e.touches).find(t => t.touchType === "stylus");
+      if (stylusTouch) {
+        e.preventDefault();
+        if (touchFallbackActive && isPointerDown) {
+          processSamples([stylusTouch], stylusTouch.clientX, stylusTouch.clientY);
+        }
+      } else if (pdfTouchDrawEnabled && e.touches.length === 1 && !pdfIsPinching) {
         e.preventDefault();
       }
     }, { passive: false });
 
+    const onStylusTouchEnd = e => {
+      if (activeStylusTouchId === null) return;
+      const stillDown = Array.from(e.touches).some(t => t.identifier === activeStylusTouchId);
+      if (!stillDown) {
+        const wasFallback = touchFallbackActive;
+        activeStylusTouchId = null;
+        if (wasFallback && isPointerDown) finishStroke(false, null);
+      }
+    };
+    inkCanvas.addEventListener("touchend", onStylusTouchEnd, { passive: true });
+    inkCanvas.addEventListener("touchcancel", onStylusTouchEnd, { passive: true });
+
+    const onWindowPointerUp = e => {
+      if (isPointerDown && e.pointerId === activePointerId) {
+        const rect = inkCanvas.getBoundingClientRect();
+        lastRawNormPt = getNormPtFromClient(e.clientX, e.clientY, rect);
+        finishStroke(false, e);
+      }
+    };
+
     function finishStroke(canceled = false, e = null) {
       clearHoldTimer();
-      holdOriginCss = null;
+      holdAnchorCss = null;
+      touchFallbackActive = false;
+      window.removeEventListener("pointerup", onWindowPointerUp);
       if (!isPointerDown) return;
       isPointerDown = false;
       inkCanvas.dataset.drawing = "false";
+      applyInkTouchSettings(inkCanvas);
 
       if (drawingStroke) {
+        if (!drawingStroke.isSnapped && !canceled && lastRawNormPt && drawingStroke.points.length >= 2) {
+          const endPt = drawingStroke.points[drawingStroke.points.length - 1];
+          const dx = lastRawNormPt.x - endPt.x;
+          const dy = lastRawNormPt.y - endPt.y;
+          if (dx * dx + dy * dy > 1e-8) drawingStroke.points.push({ ...lastRawNormPt });
+        }
+        if (!drawingStroke.isSnapped && !canceled && drawingStroke.tool === "pen" && drawingStroke.points.length >= 4) {
+          drawingStroke.points = smoothStrokePoints(drawingStroke.points);
+        }
         delete drawingStroke._snappedPreview;
       }
       if (activePointerType === "pen" && activePenPointerId === activePointerId) {
@@ -2982,6 +3124,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try { inkCanvas.releasePointerCapture(e.pointerId); } catch {}
       }
       drawingStroke = null;
+      lastRawNormPt = null;
       staticCacheCanvas = null;
       activePointerId = null;
       activePointerType = "";
@@ -3005,7 +3148,11 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       try { inkCanvas.setPointerCapture(e.pointerId); } catch {}
       isPointerDown = true;
+      touchFallbackActive = false;
+      window.addEventListener("pointerup", onWindowPointerUp);
       inkCanvas.dataset.drawing = "true";
+      // Temporarily lock touchAction="none" for active pen stroke so iPadOS never triggers stationary pan/hold cancel
+      inkCanvas.style.touchAction = "none";
       activePointerId = e.pointerId;
       activePointerType = e.pointerType || "";
       if (activePointerType === "pen") activePenPointerId = e.pointerId;
@@ -3015,6 +3162,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const rect = inkCanvas.getBoundingClientRect();
       const pt = getNormPtFromClient(e.clientX, e.clientY, rect);
+      lastRawNormPt = pt;
 
       if (activePdfTool === "eraser") {
         eraserSnapshotTaken = false;
@@ -3034,7 +3182,7 @@ document.addEventListener("DOMContentLoaded", () => {
       drawingStroke = {
         tool: activePdfTool,
         color: getActiveToolColor(),
-        widthRatio: getActiveToolSize() / 600,
+        widthRatio: getActiveToolSize() / (activePdfTool === "highlighter" ? 600 : 460),
         points: [pt]
       };
       if (isAudioRecording && activeRecordingDraft) {
@@ -3063,79 +3211,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     inkCanvas.addEventListener("pointermove", e => {
       if (!isPointerDown || e.pointerId !== activePointerId || activePdfTool === "pan" || pdfIsPinching) return;
-      const rect = inkCanvas.getBoundingClientRect();
       const events = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : null;
       const samples = events && events.length > 0 ? events : [e];
-
-      if (activePdfTool === "eraser") {
-        const lastSample = samples[samples.length - 1];
-        const pt = getNormPtFromClient(lastSample.clientX, lastSample.clientY, rect);
-        const listBefore = !eraserSnapshotTaken ? cloneStrokes(pdfAnnotations[pageKey] || []) : null;
-        if (eraseStrokesNear(pageKey, pt)) {
-          if (!eraserSnapshotTaken && listBefore) {
-            if (!pdfUndoStacks[pageKey]) pdfUndoStacks[pageKey] = [];
-            pdfUndoStacks[pageKey].push(listBefore);
-            pdfRedoStacks[pageKey] = [];
-            eraserSnapshotTaken = true;
-          }
-          scheduleRedraw();
-        }
-        return;
-      }
-
-      if (!drawingStroke) return;
-
-      // Once snapped into a straight line, dragging while still holding adjusts the straight endpoint smoothly!
-      if (drawingStroke.isSnapped) {
-        const latest = samples[samples.length - 1];
-        const rawEnd = getNormPtFromClient(latest.clientX, latest.clientY, rect);
-        const start = drawingStroke.points[0];
-        drawingStroke.points[1] = applyAxisLockToLineEnd(start, rawEnd, rect.width, rect.height);
-        scheduleRedraw();
-        return;
-      }
-
-      const minStepNorm = 1.4 / Math.max(1, Math.min(rect.width, rect.height));
-      const minStepSq = minStepNorm * minStepNorm;
-      let added = false;
-
-      for (const sample of samples) {
-        const rawPt = getNormPtFromClient(sample.clientX, sample.clientY, rect);
-        const last = drawingStroke.points[drawingStroke.points.length - 1];
-        const dx = rawPt.x - last.x;
-        const dy = rawPt.y - last.y;
-        if (dx * dx + dy * dy > minStepSq) {
-          // Subtle EMA smoothing filters Apple Pencil glass tremor without blurring crisp corners
-          const smoothPt = drawingStroke.points.length >= 2
-            ? { x: rawPt.x * 0.72 + last.x * 0.28, y: rawPt.y * 0.72 + last.y * 0.28 }
-            : rawPt;
-          drawingStroke.points.push(smoothPt);
-          added = true;
-        }
-      }
-
-      // Hold detection: allow tiny <= 5.5 CSS px tremor while holding still!
-      const distFromHold = holdOriginCss
-        ? Math.hypot(e.clientX - holdOriginCss.x, e.clientY - holdOriginCss.y)
-        : Infinity;
-      if (distFromHold > 5.5) {
-        armHoldSnap(e.clientX, e.clientY);
-      }
-
-      if (added) scheduleRedraw();
+      processSamples(samples, e.clientX, e.clientY);
     });
 
     inkCanvas.addEventListener("pointerup", e => {
-      if (e.pointerId === activePointerId) finishStroke(false, e);
+      if (e.pointerId === activePointerId) {
+        const rect = inkCanvas.getBoundingClientRect();
+        lastRawNormPt = getNormPtFromClient(e.clientX, e.clientY, rect);
+        finishStroke(false, e);
+      }
     });
     inkCanvas.addEventListener("pointercancel", e => {
       if (e.pointerId !== activePointerId) return;
-      // Only discard ultra-short accidental touch scroll handoffs (< 180ms with tiny dot); preserve real stylus strokes
+      // On iPadOS Safari, if OS interrupts pointer events while Apple Pencil nib is still down on glass,
+      // seamlessly keep the stroke and Hold-to-Snap alive via stylus touchmove until touchend
+      if (activePointerType === "pen" && activeStylusTouchId !== null && !touchFallbackActive) {
+        touchFallbackActive = true;
+        return;
+      }
       const isAccidentalTouch = activePointerType === "touch" && (drawingStroke?.points?.length || 0) <= 3;
       finishStroke(isAccidentalTouch, e);
-    });
-    inkCanvas.addEventListener("lostpointercapture", e => {
-      if (e.pointerId === activePointerId && isPointerDown) finishStroke(false, e);
     });
   }
 
