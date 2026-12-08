@@ -339,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stageEmptyView = document.getElementById("stage-empty-view");
   const stageRestrictedView = document.getElementById("stage-restricted-view");
   const stageIframeWrapper = document.getElementById("stage-iframe-wrapper");
-  const stageIframe = document.getElementById("stage-iframe");
+  let stageIframe = document.getElementById("stage-iframe");
 
   const restrictedAppIcon = document.getElementById("restricted-app-icon");
   const restrictedAppTitle = document.getElementById("restricted-app-title");
@@ -352,7 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const slideCloseBtn = document.getElementById("slide-close-btn");
   const slideDropZone = document.getElementById("slide-drop-zone");
   const slideEmptyView = document.getElementById("slide-empty-view");
-  const slideIframe = document.getElementById("slide-iframe");
+  let slideIframe = document.getElementById("slide-iframe");
   const slidePdfViewer = document.getElementById("slide-pdf-viewer");
   const pdfPagesContainer = document.getElementById("pdf-pages-container");
   const pdfZoomLabel = document.getElementById("pdf-zoom-label");
@@ -808,10 +808,49 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(updateScopeThumb);
   }
 
+  let savedHomeScrollY = 0;
+  let lastHandledRouteHash = window.location.hash || "";
+  const routeTrail = [lastHandledRouteHash];
+
+  function setAppHashSilently(hashStr, mode = "push") {
+    const clean = String(hashStr || "").replace(/^#/, "");
+    const nextHash = clean ? `#${clean}` : "";
+    lastHandledRouteHash = nextHash;
+    const current = window.location.hash || "";
+    if (nextHash === current) return;
+    const nextUrl = nextHash || (window.location.pathname + window.location.search);
+    if (mode === "replace") {
+      history.replaceState(null, "", nextUrl);
+      if (routeTrail.length) routeTrail[routeTrail.length - 1] = nextHash;
+      else routeTrail.push(nextHash);
+    } else {
+      history.pushState(null, "", nextUrl);
+      routeTrail.push(nextHash);
+    }
+  }
+
+  // Replacing an iframe node before setting src/srcdoc avoids pushing hidden iframe entries to window.history
+  function replaceIframeNode(oldEl, { src = null, srcdoc = null, onLoad = null, onError = null } = {}) {
+    if (!oldEl) return null;
+    const fresh = document.createElement("iframe");
+    for (const attr of Array.from(oldEl.attributes)) {
+      if (attr.name === "src" || attr.name === "srcdoc") continue;
+      fresh.setAttribute(attr.name, attr.value);
+    }
+    if (onLoad) fresh.onload = onLoad;
+    if (onError) fresh.onerror = onError;
+    if (srcdoc !== null && srcdoc !== undefined) fresh.srcdoc = srcdoc;
+    else if (src !== null && src !== undefined) fresh.src = src;
+    else fresh.src = "about:blank";
+    oldEl.replaceWith(fresh);
+    return fresh;
+  }
+
   window.selectCategory = function(cat) {
     currentCategory = cat;
     selectedHomeSubjectId = "__ALL__";
-    if (viewHome.classList.contains("hidden")) navigateHome();
+    if (viewHome.classList.contains("hidden")) navigateHome(true, "__ALL__");
+    else setAppHashSilently("");
     renderCategories();
     renderSubjectsGrid();
   };
@@ -821,8 +860,11 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSubjectsGrid();
   };
 
-  window.selectHomeSubject = function(subjectId) {
+  window.selectHomeSubject = function(subjectId, updateHash = true) {
     selectedHomeSubjectId = subjectId || "__ALL__";
+    if (updateHash) {
+      setAppHashSilently(selectedHomeSubjectId !== "__ALL__" ? `subject/${selectedHomeSubjectId}` : "");
+    }
     renderSubjectsGrid();
   };
 
@@ -1786,7 +1828,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 5. Level 3: Topic Studio (Inside a Specific Topic: Summary Web + Slides Together)
   window.openTopicStudio = function(subjectId, topicId = null, options = {}) {
-    openSubject(subjectId, true, { ...options, topicId });
+    const updateHash = options.updateHash !== undefined ? options.updateHash : true;
+    openSubject(subjectId, updateHash, { ...options, topicId });
   };
 
   window.openSubjectTopic = function(subjectId, topicOrLinkId = null, slideId = null) {
@@ -1814,6 +1857,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const sub = allSubjects.find(s => s.id === subjectId);
     if (!sub) return;
 
+    // Flush current PDF reading progress synchronously before transitioning away
+    clearTimeout(readProgressTimer);
+    saveReadingProgressNow();
+    if (!viewHome.classList.contains("hidden")) {
+      savedHomeScrollY = window.scrollY || 0;
+    }
+
     const topics = sub.topics || [];
     let topic = null;
     if (options.topicId) topic = topics.find(t => t.id === options.topicId) || null;
@@ -1834,7 +1884,7 @@ document.addEventListener("DOMContentLoaded", () => {
     isSlideExpanded = Boolean(options.expandSlides);
 
     if (updateHash) {
-      window.location.hash = activeTopicId ? `subject/${subjectId}/topic/${activeTopicId}` : `subject/${subjectId}`;
+      setAppHashSilently(activeTopicId ? `subject/${subjectId}/topic/${activeTopicId}` : `subject/${subjectId}`);
     }
 
     wsIcon.className = `w-9 h-9 rounded-xl bg-gradient-to-br ${sub.accent || 'from-indigo-500 to-purple-500'} flex items-center justify-center text-white text-base shadow-sm flex-shrink-0`;
@@ -1886,6 +1936,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   window.navigateHome = function(updateHash = true, forceSubjectId = undefined) {
+    clearTimeout(readProgressTimer);
     saveReadingProgressNow();
     if (typeof stopAudioSessionOnSlideLeave === "function") stopAudioSessionOnSlideLeave();
     if (forceSubjectId !== undefined) selectedHomeSubjectId = forceSubjectId || "__ALL__";
@@ -1895,19 +1946,39 @@ document.addEventListener("DOMContentLoaded", () => {
     activeSlideId = null;
     isSplitMode = false;
     isSlideExpanded = false;
+    pdfRestoringProgress = false;
+    pendingPdfResume = null;
     activePdfDoc = null;
+    activePdfSlideId = null;
     pdfBuildToken++;
+    if (pdfObserver) {
+      pdfObserver.disconnect();
+      pdfObserver = null;
+    }
+    pdfPagesContainer.innerHTML = "";
     clearTimeout(iframeTimeoutHandle);
     clearInterval(iframePollHandle);
     iframeLoadToken++;
-    stageIframe.removeAttribute("srcdoc");
-    stageIframe.src = "about:blank";
-    slideIframe.src = "about:blank";
-    if (updateHash) history.pushState("", document.title, window.location.pathname + window.location.search);
+    stageIframe = replaceIframeNode(stageIframe, {});
+    slideIframe = replaceIframeNode(slideIframe, {});
+    if (updateHash) {
+      const targetHash = (selectedHomeSubjectId && selectedHomeSubjectId !== "__ALL__") ? `subject/${selectedHomeSubjectId}` : "";
+      const targetWithPrefix = targetHash ? `#${targetHash}` : "";
+      if (routeTrail.length >= 2 && routeTrail[routeTrail.length - 2] === targetWithPrefix && (window.location.hash || "") !== targetWithPrefix) {
+        lastHandledRouteHash = targetWithPrefix;
+        routeTrail.pop();
+        history.back();
+      } else {
+        setAppHashSilently(targetHash);
+      }
+    }
     viewSubject.classList.add("hidden");
     viewHome.classList.remove("hidden");
     renderSubjectsGrid();
-    requestAnimationFrame(updateScopeThumb);
+    requestAnimationFrame(() => {
+      updateScopeThumb();
+      window.scrollTo(0, forceSubjectId === "__ALL__" ? 0 : savedHomeScrollY);
+    });
   };
 
   function updateWorkspaceStar() {
@@ -2019,8 +2090,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(iframeTimeoutHandle);
     clearInterval(iframePollHandle);
     iframeLoadToken++;
-    stageIframe.removeAttribute("srcdoc");
-    stageIframe.src = "about:blank";
+    stageIframe = replaceIframeNode(stageIframe, {});
     stageLoader.classList.add("hidden");
     stageTimeoutBar.classList.add("hidden");
     stageRestrictedView.classList.add("hidden");
@@ -2114,7 +2184,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
       if (token !== iframeLoadToken || !htmlText) return false;
-      stageIframe.srcdoc = htmlText;
+      stageIframe = replaceIframeNode(stageIframe, { srcdoc: htmlText });
       stageLoader.classList.add("hidden");
       return true;
     } catch {
@@ -2145,7 +2215,7 @@ document.addEventListener("DOMContentLoaded", () => {
       stageLoader.classList.add("hidden");
     };
 
-    stageIframe.onload = () => {
+    const onLoad = () => {
       if (token !== iframeLoadToken) return;
       try {
         const doc = stageIframe.contentDocument;
@@ -2158,7 +2228,7 @@ document.addEventListener("DOMContentLoaded", () => {
       finishLoading();
     };
 
-    stageIframe.onerror = () => {
+    const onError = () => {
       if (token !== iframeLoadToken) return;
       if (isEmbeddedHtml) tryFallbackHtmlSrcdoc(url, link, token);
       else finishLoading();
@@ -2193,13 +2263,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const assignSrc = () => {
       if (token !== iframeLoadToken) return;
-      stageIframe.removeAttribute("srcdoc");
-      stageIframe.src = url;
+      stageIframe = replaceIframeNode(stageIframe, { src: url, onLoad, onError });
     };
 
-    if (forceReload || stageIframe.src === url) {
-      stageIframe.removeAttribute("srcdoc");
-      stageIframe.src = "about:blank";
+    if (forceReload) {
+      stageIframe = replaceIframeNode(stageIframe, {});
       requestAnimationFrame(() => requestAnimationFrame(assignSrc));
     } else {
       assignSrc();
@@ -3727,17 +3795,21 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   pdfResizeObserver.observe(pdfPagesContainer);
 
-  function updatePdfPageCounterFromScroll() {
-    if (!activePdfDoc) return;
+  function computePdfPageFromScroll() {
     const slots = pdfPagesContainer.querySelectorAll(".pdf-page-slot");
+    if (slots.length === 0) return pdfCurrPage || 1;
     const threshold = pdfPagesContainer.scrollTop + 60;
-    let current = 1;
     for (const slot of slots) {
       if (slot.offsetTop + slot.offsetHeight > threshold) {
-        current = Number(slot.dataset.pageNum) || 1;
-        break;
+        return Number(slot.dataset.pageNum) || 1;
       }
     }
+    return pdfCurrPage || 1;
+  }
+
+  function updatePdfPageCounterFromScroll() {
+    if (!activePdfDoc) return;
+    const current = computePdfPageFromScroll();
     pdfCurrPage = current;
     pdfCurrPageEl.textContent = String(current).padStart(2, "0");
     if (isAudioRecording && activeRecordingDraft) {
@@ -3749,15 +3821,36 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===== Resume Reading (remember last page + zoom per slide, per device) =====
   let readProgressTimer = null;
   let pdfRestoringProgress = false;
+  let pendingPdfResume = null;
+  let pdfRenderSeq = 0;
 
   function loadReadingProgressMap() {
     const map = loadJSON(LS_READ_PROGRESS, {});
     return map && typeof map === "object" ? map : {};
   }
 
+  function saveImageProgressNow(slideId, idx, total) {
+    if (!slideId || !total) return;
+    const map = loadReadingProgressMap();
+    map[slideId] = { page: idx + 1, fracY: 0, fracX: 0, zoom: 1, total, ts: Date.now() };
+    try { localStorage.setItem(LS_READ_PROGRESS, JSON.stringify(map)); } catch {}
+    if (activeSubjectId) {
+      try {
+        localStorage.setItem(LS_LAST_READ, JSON.stringify({
+          subId: activeSubjectId,
+          topicId: activeTopicId,
+          slideId,
+          ts: Date.now()
+        }));
+      } catch {}
+    }
+  }
+
   function saveReadingProgressNow() {
-    if (!activePdfDoc || !activePdfSlideId || pdfRestoringProgress) return;
-    const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${pdfCurrPage}"]`);
+    if (!activePdfDoc || !activePdfSlideId || pdfRestoringProgress || pendingPdfResume) return;
+    const livePage = computePdfPageFromScroll();
+    pdfCurrPage = livePage;
+    const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${livePage}"]`);
     let fracY = 0;
     if (slot) {
       fracY = Math.max(0, Math.min(1, (pdfPagesContainer.scrollTop - slot.offsetTop + 12) / Math.max(1, slot.offsetHeight)));
@@ -3766,7 +3859,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fracX = maxX > 4 ? Math.max(0, Math.min(1, pdfPagesContainer.scrollLeft / maxX)) : 0;
     const map = loadReadingProgressMap();
     map[activePdfSlideId] = {
-      page: pdfCurrPage,
+      page: livePage,
       fracY: Math.round(fracY * 1000) / 1000,
       fracX: Math.round(fracX * 1000) / 1000,
       zoom: Math.round(pdfZoom * 100) / 100,
@@ -4571,6 +4664,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (Math.abs(state.targetZoom - state.startZoom) > 0.025) {
       pdfZoom = state.targetZoom;
       await buildPdfPageSlots(true, finalAnchor);
+      scheduleSaveReadingProgress();
     } else {
       applyPdfScrollAnchor(finalAnchor);
       pdfZoomLabel.textContent = `${Math.round(pdfZoom * 100)}%`;
@@ -4595,15 +4689,25 @@ document.addEventListener("DOMContentLoaded", () => {
     wheelZoomTimer = setTimeout(() => {
       if (activePdfDoc) refreshVisiblePdfCanvases(Math.max(260, pdfPagesContainer.clientWidth - 32), ++pdfBuildToken);
     }, 90);
+    scheduleSaveReadingProgress();
   }, { passive: false });
 
   async function renderPdfSlide(idbKey, fallbackUrl, slideId, slideTitle) {
+    // Save any open PDF slide before loading a new slide
+    clearTimeout(readProgressTimer);
+    saveReadingProgressNow();
+    const reqSeq = ++pdfRenderSeq;
+    pdfRestoringProgress = true;
+    pendingPdfResume = null;
+    activePdfDoc = null;
     slideIframe.classList.add("hidden");
     slideImageViewer.classList.add("hidden");
 
     let blob = idbKey ? await StudyVaultDB.getBlob(idbKey).catch(() => null) : null;
+    if (reqSeq !== pdfRenderSeq) return;
     if (!blob && slideId) {
       blob = await StudyVaultDB.getBlob("cached-slide-" + slideId).catch(() => null);
+      if (reqSeq !== pdfRenderSeq) return;
     }
     if (!blob && fallbackUrl) {
       slidePdfViewer.classList.remove("hidden");
@@ -4618,8 +4722,10 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {
         console.error("Shared PDF fetch failed:", e);
       }
+      if (reqSeq !== pdfRenderSeq) return;
     }
     if (!blob) {
+      pdfRestoringProgress = false;
       renderSlideEmpty();
       return;
     }
@@ -4634,6 +4740,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const savedAnnot = await StudyVaultDB.getBlob("annot-" + slideId);
+      if (reqSeq !== pdfRenderSeq) return;
       pdfAnnotations = (savedAnnot && typeof savedAnnot === "object") ? savedAnnot : {};
     } catch {
       pdfAnnotations = {};
@@ -4641,9 +4748,10 @@ document.addEventListener("DOMContentLoaded", () => {
     loadSlideAudioRecordings(slideId);
 
     if (!window.pdfjsLib) {
+      pdfRestoringProgress = false;
       slidePdfViewer.classList.add("hidden");
       slideIframe.classList.remove("hidden");
-      slideIframe.src = fallbackUrl || URL.createObjectURL(blob);
+      slideIframe = replaceIframeNode(slideIframe, { src: fallbackUrl || URL.createObjectURL(blob) });
       return;
     }
 
@@ -4654,7 +4762,9 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       const buf = await blob.arrayBuffer();
+      if (reqSeq !== pdfRenderSeq) return;
       const loadedDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+      if (reqSeq !== pdfRenderSeq) return;
       activePdfDoc = loadedDoc;
       pdfCurrPage = 1;
       pdfZoom = 1;
@@ -4667,24 +4777,36 @@ document.addEventListener("DOMContentLoaded", () => {
         pdfRestoringProgress = true;
         pdfZoom = Math.max(0.6, Math.min(3.0, Number(saved.zoom) || 1));
       }
-      await buildPdfPageSlots(false);
-      if (canResume && activePdfDoc === loadedDoc) {
-        restorePdfScrollFromProgress(saved);
-        requestAnimationFrame(() => {
+      await buildPdfPageSlots(false, null, canResume ? saved : null);
+      if (reqSeq !== pdfRenderSeq || activePdfDoc !== loadedDoc) return;
+      if (canResume) {
+        if (!pendingPdfResume) {
+          restorePdfScrollFromProgress(saved);
+          requestAnimationFrame(() => {
+            if (reqSeq !== pdfRenderSeq) return;
+            restorePdfScrollFromProgress(saved);
+            requestAnimationFrame(() => {
+              if (reqSeq !== pdfRenderSeq) return;
+              pdfRestoringProgress = false;
+              if (Number(saved.page) > 1) {
+                showToast(`📖 อ่านต่อจากหน้า ${saved.page}/${loadedDoc.numPages} (กด "เลิกทำ" เพื่อเริ่มหน้า 1)`, () => restartPdfFromFirstPage());
+              }
+            });
+          });
+        } else {
+          // Container was hidden while loading; keep pendingPdfResume locked so it jumps to saved.page on open
           pdfRestoringProgress = false;
-          if (Number(saved.page) > 1) {
-            showToast(`📖 อ่านต่อจากหน้า ${saved.page}/${loadedDoc.numPages} (กด "เลิกทำ" เพื่อเริ่มหน้า 1)`, () => restartPdfFromFirstPage());
-          }
-        });
+        }
       } else {
         pdfRestoringProgress = false;
         saveReadingProgressNow();
       }
     } catch (err) {
       console.error("PDF.js render error:", err);
+      pdfRestoringProgress = false;
       slidePdfViewer.classList.add("hidden");
       slideIframe.classList.remove("hidden");
-      slideIframe.src = fallbackUrl || URL.createObjectURL(blob);
+      slideIframe = replaceIframeNode(slideIframe, { src: fallbackUrl || URL.createObjectURL(blob) });
     }
   }
 
@@ -4726,17 +4848,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  async function buildPdfPageSlots(preservePage = false, customAnchor = null) {
+  async function buildPdfPageSlots(preservePage = false, customAnchor = null, resumeTarget = null) {
     if (!activePdfDoc) return;
     const rawW = pdfPagesContainer.clientWidth;
-    if (rawW < 50) return;
+    if (rawW < 50) {
+      if (resumeTarget) pendingPdfResume = resumeTarget;
+      return;
+    }
+    if (!resumeTarget && pendingPdfResume) {
+      resumeTarget = pendingPdfResume;
+      pendingPdfResume = null;
+    }
 
     const buildToken = ++pdfBuildToken;
     lastPdfContainerW = rawW;
     const containerW = Math.max(260, rawW - 32);
 
     // Zero-flash in-place rescale whenever stage already exists (pinch, +/- buttons, fullscreen expand)
-    if (preservePage && document.getElementById("pdf-zoom-stage")?.querySelector(".pdf-page-slot")) {
+    if (!resumeTarget && preservePage && document.getElementById("pdf-zoom-stage")?.querySelector(".pdf-page-slot")) {
       rescalePdfSlotsInPlace(containerW, customAnchor);
       if (pdfObserver) pdfObserver.disconnect();
       pdfObserver = new IntersectionObserver(entries => {
@@ -4764,7 +4893,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pdfObserver) pdfObserver.disconnect();
 
     const numPages = activePdfDoc.numPages;
-    const anchorPage = preservePage ? Math.max(1, Math.min(numPages, pdfCurrPage)) : 1;
+    const anchorPage = resumeTarget
+      ? Math.max(1, Math.min(numPages, Number(resumeTarget.page) || 1))
+      : (preservePage ? Math.max(1, Math.min(numPages, pdfCurrPage)) : 1);
 
     pdfTotalPagesEl.textContent = String(numPages).padStart(2, "0");
     pdfCurrPage = anchorPage;
@@ -4807,6 +4938,19 @@ document.addEventListener("DOMContentLoaded", () => {
     stage.appendChild(frag);
     pdfPagesContainer.replaceChildren(stage);
 
+    // Jump scroll position BEFORE creating IntersectionObserver so target page renders first without touching page 1
+    if (resumeTarget) {
+      restorePdfScrollFromProgress(resumeTarget);
+    } else if (customAnchor) {
+      applyPdfScrollAnchor(customAnchor);
+    } else if (preservePage) {
+      const targetEl = stage.querySelector(`.pdf-page-slot[data-page-num="${anchorPage}"]`);
+      if (targetEl) pdfPagesContainer.scrollTop = Math.max(0, targetEl.offsetTop - 12);
+    } else {
+      pdfPagesContainer.scrollTop = 0;
+      pdfPagesContainer.scrollLeft = 0;
+    }
+
     pdfObserver = new IntersectionObserver(entries => {
       if (buildToken !== pdfBuildToken) return;
       const expectedKey = `${containerW}:${pdfZoom.toFixed(2)}`;
@@ -4823,16 +4967,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { root: pdfPagesContainer, rootMargin: "240px 0px", threshold: 0.05 });
 
     stage.querySelectorAll(".pdf-page-slot").forEach(el => pdfObserver.observe(el));
-
-    if (customAnchor) {
-      applyPdfScrollAnchor(customAnchor);
-    } else if (preservePage) {
-      const targetEl = stage.querySelector(`.pdf-page-slot[data-page-num="${anchorPage}"]`);
-      if (targetEl) pdfPagesContainer.scrollTop = Math.max(0, targetEl.offsetTop - 12);
-    } else {
-      pdfPagesContainer.scrollTop = 0;
-      pdfPagesContainer.scrollLeft = 0;
-    }
   }
 
   async function renderSinglePdfCanvas(slot, pageNum, containerW, buildToken, softRefresh = false) {
@@ -4923,14 +5057,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.zoomPdfSlide = async delta => {
-    pdfZoom = Math.max(0.6, Math.min(3.0, pdfZoom + delta));
+    pdfZoom = Math.max(0.6, Math.min(3.0, Math.round((pdfZoom + delta) * 100) / 100));
     await buildPdfPageSlots(true);
+    scheduleSaveReadingProgress();
   };
 
   window.resetPdfZoom = async () => {
     if (Math.abs(pdfZoom - 1) < 0.01) return;
     pdfZoom = 1;
     await buildPdfPageSlots(true);
+    scheduleSaveReadingProgress();
   };
 
   window.stepPdfPage = delta => {
@@ -4941,10 +5077,13 @@ document.addEventListener("DOMContentLoaded", () => {
       pdfPagesContainer.scrollTo({ top: Math.max(0, target.offsetTop - 12), behavior: "smooth" });
       pdfCurrPage = next;
       pdfCurrPageEl.textContent = String(next).padStart(2, "0");
+      scheduleSaveReadingProgress();
     }
   };
 
   window.selectSlide = async function(slideId, openSplit = true) {
+    clearTimeout(readProgressTimer);
+    saveReadingProgressNow();
     const sub = allSubjects.find(s => s.id === activeSubjectId);
     if (!sub) return;
     const sl = sub.slides.find(x => x.id === slideId);
@@ -4966,7 +5105,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const urls = await resolveImageDeckUrls(sl);
       if (urls.length > 0) {
         currentImageSlideUrls = urls;
-        currentImageSlideIdx = 0;
+        const savedImg = loadReadingProgressMap()[sl.id];
+        currentImageSlideIdx = (savedImg && savedImg.page >= 1 && savedImg.page <= urls.length) ? (savedImg.page - 1) : 0;
         imageZoom = 1;
         updateImageSlideView();
       } else {
@@ -4979,7 +5119,7 @@ document.addEventListener("DOMContentLoaded", () => {
       slidePdfViewer.classList.add("hidden");
       slideImageViewer.classList.add("hidden");
       slideIframe.classList.remove("hidden");
-      slideIframe.src = normalizeSlideEmbedUrl(sl.url || "");
+      slideIframe = replaceIframeNode(slideIframe, { src: normalizeSlideEmbedUrl(sl.url || "") });
     }
   };
 
@@ -4989,6 +5129,7 @@ document.addEventListener("DOMContentLoaded", () => {
     slideActiveImg.style.transform = `scale(${imageZoom})`;
     slideZoomLabel.textContent = `${Math.round(imageZoom * 100)}%`;
     slideImgCounter.textContent = `${String(currentImageSlideIdx + 1).padStart(2, "0")} / ${String(currentImageSlideUrls.length).padStart(2, "0")}`;
+    saveImageProgressNow(activeSlideId, currentImageSlideIdx, currentImageSlideUrls.length);
   }
 
   window.zoomImageSlide = delta => {
@@ -5698,11 +5839,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   function routeByHash(hash) {
+    lastHandledRouteHash = hash || "";
     const mTopic = hash.match(/^#subject\/([^/]+)\/topic\/([^/]+)$/);
     if (mTopic) {
       const [, subId, topId] = mTopic;
       if (allSubjects.some(s => s.id === subId)) {
-        openTopicStudio(subId, topId, {});
+        openTopicStudio(subId, topId, { updateHash: false });
         return true;
       }
       return false;
@@ -5716,15 +5858,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       return false;
     }
+    selectedHomeSubjectId = "__ALL__";
     navigateHome(false);
     return true;
   }
 
-  window.addEventListener("hashchange", () => {
-    const hash = window.location.hash;
-    if (hash && !routeByHash(hash)) navigateHome(true, "__ALL__");
-    else if (!hash) navigateHome(false);
-  });
+  function onLocationRouteEvent() {
+    const hash = window.location.hash || "";
+    if (hash === lastHandledRouteHash) return;
+    if (routeTrail.length >= 2 && routeTrail[routeTrail.length - 2] === hash) {
+      routeTrail.pop();
+    } else if (routeTrail[routeTrail.length - 1] !== hash) {
+      routeTrail.splice(0, routeTrail.length, hash);
+    }
+    if (hash) {
+      if (!routeByHash(hash)) navigateHome(true, "__ALL__");
+    } else {
+      selectedHomeSubjectId = "__ALL__";
+      lastHandledRouteHash = "";
+      navigateHome(false);
+    }
+  }
+
+  window.addEventListener("popstate", onLocationRouteEvent);
+  window.addEventListener("hashchange", onLocationRouteEvent);
   window.addEventListener("resize", () => requestAnimationFrame(updateScopeThumb));
 
   // Initialize (Sync UI first, then load shared library from GitHub / shared-library.json)
@@ -5768,7 +5925,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const initialHash = window.location.hash;
     if (initialHash) {
       if (routeByHash(initialHash)) return;
-      history.replaceState("", document.title, window.location.pathname + window.location.search);
+      setAppHashSilently("", "replace");
     }
     renderSubjectsGrid();
 
