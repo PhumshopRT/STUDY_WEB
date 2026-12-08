@@ -2574,6 +2574,9 @@ document.addEventListener("DOMContentLoaded", () => {
     inkCanvas.style.pointerEvents = isDrawing ? "auto" : "none";
     inkCanvas.style.touchAction = isDrawing ? (pdfTouchDrawEnabled ? "none" : "pan-x pan-y") : "auto";
     inkCanvas.style.cursor = activePdfTool === "eraser" ? "cell" : isDrawing ? "crosshair" : "default";
+    inkCanvas.style.webkitTouchCallout = "none";
+    inkCanvas.style.webkitUserSelect = "none";
+    inkCanvas.style.userSelect = "none";
   }
 
   function syncTouchDrawModeUI() {
@@ -2694,14 +2697,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.beginPath();
     ctx.moveTo(pts[0].x * width, pts[0].y * height);
-    for (let i = 1; i < pts.length - 1; i++) {
-      const mx = ((pts[i].x + pts[i + 1].x) / 2) * width;
-      const my = ((pts[i].y + pts[i + 1].y) / 2) * height;
-      ctx.quadraticCurveTo(pts[i].x * width, pts[i].y * height, mx, my);
+    if (pts.length === 2 || stroke.isSnapped) {
+      const endPt = pts[pts.length - 1];
+      ctx.lineTo(endPt.x * width, endPt.y * height);
+    } else {
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = ((pts[i].x + pts[i + 1].x) / 2) * width;
+        const my = ((pts[i].y + pts[i + 1].y) / 2) * height;
+        ctx.quadraticCurveTo(pts[i].x * width, pts[i].y * height, mx, my);
+      }
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last.x * width, last.y * height);
     }
-    const last = pts[pts.length - 1];
-    ctx.lineTo(last.x * width, last.y * height);
     ctx.stroke();
+
+    // Subtle GoodNotes endpoint handles while actively adjusting a snapped straight line before lifting stylus
+    if (stroke._snappedPreview && pts.length >= 2) {
+      const first = pts[0];
+      const last = pts[pts.length - 1];
+      const r = Math.max(4, Math.min(7, width * 0.005));
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = Math.max(1.5, width * 0.0018);
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = stroke.color;
+      [first, last].forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x * width, p.y * height, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
     ctx.restore();
   }
 
@@ -2721,17 +2746,43 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ink) redrawInkCanvas(ink, pageKey);
   }
 
+  function distToSegmentSq(p, a, b) {
+    const vx = b.x - a.x;
+    const vy = b.y - a.y;
+    const lenSq = vx * vx + vy * vy;
+    if (lenSq <= 1e-10) {
+      const dx = p.x - a.x;
+      const dy = p.y - a.y;
+      return dx * dx + dy * dy;
+    }
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / lenSq));
+    const px = a.x + t * vx;
+    const py = a.y + t * vy;
+    const dx = p.x - px;
+    const dy = p.y - py;
+    return dx * dx + dy * dy;
+  }
+
   function eraseStrokesNear(pageKey, pt) {
     const list = pdfAnnotations[pageKey];
     if (!list || list.length === 0) return false;
     const hitRadiusSq = 0.024 * 0.024;
     let changed = false;
     const kept = list.filter(stroke => {
-      const hit = stroke.points.some(p => {
-        const dx = p.x - pt.x;
-        const dy = p.y - pt.y;
-        return dx * dx + dy * dy <= hitRadiusSq;
-      });
+      const pts = stroke.points || [];
+      let hit = false;
+      if (pts.length === 1) {
+        const dx = pts[0].x - pt.x;
+        const dy = pts[0].y - pt.y;
+        hit = dx * dx + dy * dy <= hitRadiusSq;
+      } else {
+        for (let i = 0; i < pts.length - 1; i++) {
+          if (distToSegmentSq(pt, pts[i], pts[i + 1]) <= hitRadiusSq) {
+            hit = true;
+            break;
+          }
+        }
+      }
       if (hit) changed = true;
       return !hit;
     });
@@ -2758,28 +2809,140 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sess.inkCanvas) redrawInkCanvas(sess.inkCanvas, sess.pageKey);
   }
 
+  // Track active stylus stroke to enforce strict palm rejection across pages
+  let activePenPointerId = null;
+  window.addEventListener("blur", () => { activePenPointerId = null; });
+
+  function computeStraightSnapAnalysis(pts, cssW, cssH) {
+    if (!pts || pts.length < 2) return { eligible: false };
+    const start = pts[0];
+    const end = pts[pts.length - 1];
+    const dxPx = (end.x - start.x) * cssW;
+    const dyPx = (end.y - start.y) * cssH;
+    const chordPx = Math.hypot(dxPx, dyPx);
+    if (chordPx < 22) return { eligible: false };
+
+    let pathPx = 0;
+    let maxDevPx = 0;
+    for (let i = 0; i < pts.length; i++) {
+      if (i > 0) {
+        pathPx += Math.hypot((pts[i].x - pts[i - 1].x) * cssW, (pts[i].y - pts[i - 1].y) * cssH);
+      }
+      // Perpendicular distance from point i to chord (start -> end)
+      const area2 = Math.abs(
+        dxPx * ((start.y - pts[i].y) * cssH) - ((start.x - pts[i].x) * cssW) * dyPx
+      );
+      const dev = area2 / chordPx;
+      if (dev > maxDevPx) maxDevPx = dev;
+    }
+
+    const straightRatio = pathPx / chordPx;
+    const devLimit = Math.max(18, chordPx * 0.22);
+    const eligible = straightRatio <= 1.38 && maxDevPx <= devLimit;
+    return { eligible, chordPx, straightRatio, maxDevPx };
+  }
+
+  function applyAxisLockToLineEnd(start, end, cssW, cssH) {
+    const dxPx = (end.x - start.x) * cssW;
+    const dyPx = (end.y - start.y) * cssH;
+    const len = Math.hypot(dxPx, dyPx);
+    if (len < 12) return { ...end };
+    const angleDeg = Math.abs(Math.atan2(dyPx, dxPx) * (180 / Math.PI));
+    // Gently magnetic horizontal (0 / 180 deg) and vertical (90 deg) snapping within 4.5 deg
+    if (angleDeg <= 4.5 || angleDeg >= 175.5) {
+      return { x: end.x, y: start.y };
+    }
+    if (Math.abs(angleDeg - 90) <= 4.5) {
+      return { x: start.x, y: end.y };
+    }
+    return { ...end };
+  }
+
   function bindInkEvents(inkCanvas, pageNum) {
     const pageKey = String(pageNum);
     let drawingStroke = null;
     let isPointerDown = false;
     let activePointerId = null;
+    let activePointerType = "";
     let eraserSnapshotTaken = false;
     let drawRaf = null;
+    let holdTimer = null;
+    let holdOriginCss = null;
+    let staticCacheCanvas = null;
 
-    function getNormPt(e) {
-      const rect = inkCanvas.getBoundingClientRect();
+    function clearHoldTimer() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    }
+
+    function getNormPtFromClient(clientX, clientY, rect) {
       return {
-        x: Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width))),
-        y: Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)))
+        x: Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width))),
+        y: Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)))
       };
+    }
+
+    function buildStaticStrokeCache(excludeStroke) {
+      try {
+        const list = (pdfAnnotations[pageKey] || []).filter(s => s !== excludeStroke);
+        const cache = document.createElement("canvas");
+        cache.width = inkCanvas.width;
+        cache.height = inkCanvas.height;
+        const cctx = cache.getContext("2d");
+        for (const s of list) drawStrokeOnCtx(cctx, s, cache.width, cache.height, true);
+        staticCacheCanvas = cache;
+      } catch {
+        staticCacheCanvas = null;
+      }
+    }
+
+    function renderInteractiveFrame() {
+      if (staticCacheCanvas && drawingStroke &&
+          staticCacheCanvas.width === inkCanvas.width && staticCacheCanvas.height === inkCanvas.height) {
+        const ctx = inkCanvas.getContext("2d");
+        ctx.clearRect(0, 0, inkCanvas.width, inkCanvas.height);
+        ctx.drawImage(staticCacheCanvas, 0, 0);
+        drawStrokeOnCtx(ctx, drawingStroke, inkCanvas.width, inkCanvas.height, true);
+      } else {
+        redrawInkCanvas(inkCanvas, pageKey);
+      }
     }
 
     function scheduleRedraw() {
       if (drawRaf) return;
       drawRaf = requestAnimationFrame(() => {
         drawRaf = null;
-        redrawInkCanvas(inkCanvas, pageKey);
+        if (isPointerDown && drawingStroke) renderInteractiveFrame();
+        else redrawInkCanvas(inkCanvas, pageKey);
       });
+    }
+
+    function triggerSnapToStraightLine() {
+      if (!isPointerDown || !drawingStroke || drawingStroke.isSnapped) return;
+      const rect = inkCanvas.getBoundingClientRect();
+      const analysis = computeStraightSnapAnalysis(drawingStroke.points, rect.width, rect.height);
+      if (!analysis.eligible) return;
+
+      const start = drawingStroke.points[0];
+      const rawEnd = drawingStroke.points[drawingStroke.points.length - 1];
+      const snappedEnd = applyAxisLockToLineEnd(start, rawEnd, rect.width, rect.height);
+      drawingStroke.points = [{ ...start }, snappedEnd];
+      drawingStroke.isSnapped = true;
+      drawingStroke._snappedPreview = true;
+      renderInteractiveFrame();
+    }
+
+    function armHoldSnap(clientX, clientY) {
+      clearHoldTimer();
+      if (!isPointerDown || !drawingStroke || drawingStroke.isSnapped) return;
+      if (activePdfTool !== "pen" && activePdfTool !== "highlighter") return;
+      holdOriginCss = { x: clientX, y: clientY };
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        triggerSnapToStraightLine();
+      }, 380);
     }
 
     // Lock Apple Pencil stylus touches immediately so iOS Safari never hijacks them to scroll or Scribble
@@ -2800,33 +2963,58 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: false });
 
     function finishStroke(canceled = false, e = null) {
+      clearHoldTimer();
+      holdOriginCss = null;
       if (!isPointerDown) return;
       isPointerDown = false;
-      drawingStroke = null;
+      inkCanvas.dataset.drawing = "false";
+
+      if (drawingStroke) {
+        delete drawingStroke._snappedPreview;
+      }
+      if (activePointerType === "pen" && activePenPointerId === activePointerId) {
+        activePenPointerId = null;
+      }
       if (activeStrokeSession && activeStrokeSession.inkCanvas === inkCanvas) {
         activeStrokeSession = null;
       }
       if (e) {
         try { inkCanvas.releasePointerCapture(e.pointerId); } catch {}
       }
+      drawingStroke = null;
+      staticCacheCanvas = null;
       activePointerId = null;
+      activePointerType = "";
+      redrawInkCanvas(inkCanvas, pageKey);
       if (!canceled) savePdfAnnotations();
     }
 
     inkCanvas.addEventListener("pointerdown", e => {
       if (activePdfTool === "pan" || pdfIsPinching) return;
-      // GoodNotes mode: 1 finger scrolls seamlessly unless Finger Draw mode is explicitly enabled
-      if (e.pointerType === "touch" && !pdfTouchDrawEnabled) return;
+      // Ignore stray mouse buttons other than left click / pen contact
       if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      // GoodNotes mode: 1 finger scrolls seamlessly unless Finger Draw mode is explicitly enabled
+      if (e.pointerType === "touch" && (!pdfTouchDrawEnabled || activePenPointerId !== null)) return;
+      // If a stylus stroke just started while a touch stroke began < 200ms earlier, cancel palm touch immediately
+      if (e.pointerType === "pen" && activeStrokeSession) {
+        cancelActiveTouchStroke();
+      }
+      // Prevent simultaneous multi-pointer corruption on the same page canvas
+      if (isPointerDown) return;
 
       e.preventDefault();
       try { inkCanvas.setPointerCapture(e.pointerId); } catch {}
       isPointerDown = true;
+      inkCanvas.dataset.drawing = "true";
       activePointerId = e.pointerId;
+      activePointerType = e.pointerType || "";
+      if (activePointerType === "pen") activePenPointerId = e.pointerId;
+
       pdfCurrPage = pageNum;
       pdfCurrPageEl.textContent = String(pageNum).padStart(2, "0");
 
-      const pt = getNormPt(e);
+      const rect = inkCanvas.getBoundingClientRect();
+      const pt = getNormPtFromClient(e.clientX, e.clientY, rect);
 
       if (activePdfTool === "eraser") {
         eraserSnapshotTaken = false;
@@ -2854,6 +3042,7 @@ document.addEventListener("DOMContentLoaded", () => {
         drawingStroke.audioTime = Math.round(((Date.now() - activeRecordingDraft.startedAt) / 1000) * 100) / 100;
       }
       pdfAnnotations[pageKey].push(drawingStroke);
+      buildStaticStrokeCache(drawingStroke);
 
       if (e.pointerType === "touch") {
         activeStrokeSession = {
@@ -2868,14 +3057,19 @@ document.addEventListener("DOMContentLoaded", () => {
         activeStrokeSession = null;
       }
 
-      scheduleRedraw();
+      armHoldSnap(e.clientX, e.clientY);
+      renderInteractiveFrame();
     });
 
     inkCanvas.addEventListener("pointermove", e => {
       if (!isPointerDown || e.pointerId !== activePointerId || activePdfTool === "pan" || pdfIsPinching) return;
-      const pt = getNormPt(e);
+      const rect = inkCanvas.getBoundingClientRect();
+      const events = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : null;
+      const samples = events && events.length > 0 ? events : [e];
 
       if (activePdfTool === "eraser") {
+        const lastSample = samples[samples.length - 1];
+        const pt = getNormPtFromClient(lastSample.clientX, lastSample.clientY, rect);
         const listBefore = !eraserSnapshotTaken ? cloneStrokes(pdfAnnotations[pageKey] || []) : null;
         if (eraseStrokesNear(pageKey, pt)) {
           if (!eraserSnapshotTaken && listBefore) {
@@ -2890,20 +3084,58 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (!drawingStroke) return;
-      const last = drawingStroke.points[drawingStroke.points.length - 1];
-      const dx = pt.x - last.x;
-      const dy = pt.y - last.y;
-      if (dx * dx + dy * dy > 0.000004) {
-        drawingStroke.points.push(pt);
+
+      // Once snapped into a straight line, dragging while still holding adjusts the straight endpoint smoothly!
+      if (drawingStroke.isSnapped) {
+        const latest = samples[samples.length - 1];
+        const rawEnd = getNormPtFromClient(latest.clientX, latest.clientY, rect);
+        const start = drawingStroke.points[0];
+        drawingStroke.points[1] = applyAxisLockToLineEnd(start, rawEnd, rect.width, rect.height);
         scheduleRedraw();
+        return;
       }
+
+      const minStepNorm = 1.4 / Math.max(1, Math.min(rect.width, rect.height));
+      const minStepSq = minStepNorm * minStepNorm;
+      let added = false;
+
+      for (const sample of samples) {
+        const rawPt = getNormPtFromClient(sample.clientX, sample.clientY, rect);
+        const last = drawingStroke.points[drawingStroke.points.length - 1];
+        const dx = rawPt.x - last.x;
+        const dy = rawPt.y - last.y;
+        if (dx * dx + dy * dy > minStepSq) {
+          // Subtle EMA smoothing filters Apple Pencil glass tremor without blurring crisp corners
+          const smoothPt = drawingStroke.points.length >= 2
+            ? { x: rawPt.x * 0.72 + last.x * 0.28, y: rawPt.y * 0.72 + last.y * 0.28 }
+            : rawPt;
+          drawingStroke.points.push(smoothPt);
+          added = true;
+        }
+      }
+
+      // Hold detection: allow tiny <= 5.5 CSS px tremor while holding still!
+      const distFromHold = holdOriginCss
+        ? Math.hypot(e.clientX - holdOriginCss.x, e.clientY - holdOriginCss.y)
+        : Infinity;
+      if (distFromHold > 5.5) {
+        armHoldSnap(e.clientX, e.clientY);
+      }
+
+      if (added) scheduleRedraw();
     });
 
     inkCanvas.addEventListener("pointerup", e => {
       if (e.pointerId === activePointerId) finishStroke(false, e);
     });
     inkCanvas.addEventListener("pointercancel", e => {
-      if (e.pointerId === activePointerId) finishStroke(false, e);
+      if (e.pointerId !== activePointerId) return;
+      // Only discard ultra-short accidental touch scroll handoffs (< 180ms with tiny dot); preserve real stylus strokes
+      const isAccidentalTouch = activePointerType === "touch" && (drawingStroke?.points?.length || 0) <= 3;
+      finishStroke(isAccidentalTouch, e);
+    });
+    inkCanvas.addEventListener("lostpointercapture", e => {
+      if (e.pointerId === activePointerId && isPointerDown) finishStroke(false, e);
     });
   }
 
@@ -4182,9 +4414,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const existingInk = slot.querySelector(".pdf-ink-canvas");
       if (softRefresh && existingBg && existingInk) {
         existingBg.replaceWith(bgCanvas);
-        existingInk.width = bgCanvas.width;
-        existingInk.height = bgCanvas.height;
-        redrawInkCanvas(existingInk, String(pageNum));
+        if (existingInk.dataset.drawing !== "true") {
+          existingInk.width = bgCanvas.width;
+          existingInk.height = bgCanvas.height;
+          redrawInkCanvas(existingInk, String(pageNum));
+        }
       } else {
         const inkCanvas = document.createElement("canvas");
         inkCanvas.className = "pdf-ink-canvas absolute inset-0 w-full h-full z-10";
