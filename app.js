@@ -2031,6 +2031,7 @@ document.addEventListener("DOMContentLoaded", () => {
       isSplitMode = topicSlides.length > 0 || isAdminMode();
     }
     isSlideExpanded = Boolean(options.expandSlides);
+    isWebFullscreen = false;
 
     if (updateHash) {
       setAppHashSilently(activeTopicId ? `subject/${subjectId}/topic/${activeTopicId}` : `subject/${subjectId}`);
@@ -2095,6 +2096,9 @@ document.addEventListener("DOMContentLoaded", () => {
     activeSlideId = null;
     isSplitMode = false;
     isSlideExpanded = false;
+    isWebFullscreen = false;
+    setPaneOverlayFullscreen(wsWebPane, false);
+    setPaneOverlayFullscreen(wsSlidePane, false);
     pdfRestoringProgress = false;
     pendingPdfResume = null;
     pendingPdfBuild = false;
@@ -2511,9 +2515,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  stageFullscreenBtn.addEventListener("click", () => {
-    if (!document.fullscreenElement) wsWebPane.requestFullscreen().catch(() => {});
-    else document.exitFullscreen();
+  let isWebFullscreen = false;
+  let savedWindowScrollYBeforeExpand = 0;
+
+  function setPaneOverlayFullscreen(pane, active) {
+    if (!pane) return;
+    if (active) {
+      pane.style.position = "fixed";
+      pane.style.inset = "0";
+      pane.style.zIndex = "45";
+      pane.style.width = "100%";
+      pane.style.height = "100dvh";
+      pane.style.maxHeight = "100dvh";
+      pane.style.margin = "0";
+      pane.style.borderRadius = "0";
+    } else {
+      pane.style.position = "";
+      pane.style.inset = "";
+      pane.style.zIndex = "";
+      pane.style.width = "";
+      pane.style.height = "";
+      pane.style.maxHeight = "";
+      pane.style.margin = "";
+      pane.style.borderRadius = "";
+    }
+  }
+
+  stageExternalBtn?.addEventListener("click", e => {
+    const href = stageExternalBtn.getAttribute("href") || "";
+    if (!href || href === "#") e.preventDefault();
+  });
+
+  stageFullscreenBtn.addEventListener("click", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isWebFullscreen) savedWindowScrollYBeforeExpand = window.scrollY || 0;
+    isWebFullscreen = !isWebFullscreen;
+    if (isWebFullscreen) isSlideExpanded = false;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+    applySplitModeLayout();
+    if (!isWebFullscreen && savedWindowScrollYBeforeExpand > 0) {
+      requestAnimationFrame(() => window.scrollTo(0, savedWindowScrollYBeforeExpand));
+    }
   });
 
   window.copyActiveUrl = function() {
@@ -2533,9 +2578,34 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   window.toggleSlideExpand = function(forceState = null) {
+    const preSnapshot = (activePdfDoc && !slidePdfViewer.classList.contains("hidden"))
+      ? (() => {
+          const livePage = computePdfPageFromScroll();
+          const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${livePage}"]`);
+          const fracY = slot ? Math.max(0, Math.min(1, (pdfPagesContainer.scrollTop - slot.offsetTop + 12) / Math.max(1, slot.offsetHeight))) : 0;
+          return { page: livePage, fracY, fracX: 0, zoom: pdfZoom };
+        })()
+      : null;
+
     if (!isSplitMode) isSplitMode = true;
-    isSlideExpanded = forceState !== null ? forceState : !isSlideExpanded;
+    const nextExpanded = forceState !== null ? Boolean(forceState) : !isSlideExpanded;
+    if (nextExpanded && !isSlideExpanded) {
+      savedWindowScrollYBeforeExpand = window.scrollY || 0;
+    }
+    isSlideExpanded = nextExpanded;
+    if (isSlideExpanded) isWebFullscreen = false;
     applySplitModeLayout();
+
+    if (preSnapshot && activePdfDoc) {
+      requestAnimationFrame(() => {
+        if (activePdfDoc && pdfCurrPage === 1 && preSnapshot.page > 1) {
+          restorePdfScrollFromProgress(preSnapshot);
+        }
+      });
+    }
+    if (!isSlideExpanded && savedWindowScrollYBeforeExpand > 0) {
+      requestAnimationFrame(() => window.scrollTo(0, savedWindowScrollYBeforeExpand));
+    }
   };
 
   window.swapSplitSides = function() {
@@ -2551,6 +2621,17 @@ document.addEventListener("DOMContentLoaded", () => {
     wsSlidesBadge.textContent = activeTopic ? (activeTopic.slides || []).length : 0;
     const expandBtn = document.getElementById("slide-expand-btn");
 
+    if (stageFullscreenBtn) {
+      stageFullscreenBtn.innerHTML = isWebFullscreen
+        ? `<i class="ph ph-arrows-in text-sm"></i>`
+        : `<i class="ph ph-arrows-out text-sm"></i>`;
+      stageFullscreenBtn.title = isWebFullscreen ? "ออกจากเต็มจอ" : "เต็มจอ";
+      stageFullscreenBtn.className = isWebFullscreen
+        ? "w-7 h-7 rounded-lg flex items-center justify-center bg-[var(--accent)] text-white transition-colors"
+        : "w-7 h-7 rounded-lg flex items-center justify-center text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] transition-colors";
+    }
+    setPaneOverlayFullscreen(wsWebPane, isWebFullscreen);
+
     if (isSplitMode) {
       wsSplitToggleBtn.className = "sv-btn-primary h-8 px-3 rounded-xl text-xs flex items-center gap-1.5 transition-all";
       wsSidebar.classList.add("hidden");
@@ -2564,17 +2645,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (isSlideExpanded) {
+        isWebFullscreen = false;
+        setPaneOverlayFullscreen(wsWebPane, false);
         wsWebPane.classList.add("hidden");
         splitResizer.classList.add("hidden");
         wsSwapSidesBtn.classList.add("hidden");
         wsSwapSidesBtn.classList.remove("flex");
         wsSlidePane.style.order = "1";
         wsSlidePane.style.flex = window.innerWidth >= 1024 ? "1 1 100%" : "";
+        setPaneOverlayFullscreen(wsSlidePane, true);
         if (expandBtn) {
           expandBtn.innerHTML = `<i class="ph ph-arrows-in-simple text-sm"></i><span class="hidden sm:inline">เทียบข้าง</span>`;
           expandBtn.className = "h-7 px-2 rounded-lg flex items-center gap-1 bg-[var(--accent)] text-white text-[11px] font-medium transition-colors";
         }
       } else {
+        setPaneOverlayFullscreen(wsSlidePane, false);
         wsWebPane.classList.remove("hidden");
         splitResizer.classList.remove("hidden");
         wsSwapSidesBtn.classList.remove("hidden");
@@ -2606,6 +2691,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else {
       isSlideExpanded = false;
+      setPaneOverlayFullscreen(wsSlidePane, false);
       wsSplitToggleBtn.className = "sv-surface h-8 px-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all text-[var(--tx)]";
       wsSwapSidesBtn.classList.add("hidden");
       wsSwapSidesBtn.classList.remove("flex");
@@ -6113,6 +6199,11 @@ document.addEventListener("DOMContentLoaded", () => {
       redoPdfStroke();
     }
     if (e.key === "Escape") {
+      if (isWebFullscreen || isSlideExpanded) {
+        isWebFullscreen = false;
+        isSlideExpanded = false;
+        applySplitModeLayout();
+      }
       closeAddSubjectModal();
       closeTopicModal();
       closePairTopicModal();
