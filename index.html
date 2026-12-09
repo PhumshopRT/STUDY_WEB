@@ -236,10 +236,11 @@
     }
 
     @keyframes sv-arrive {
-      0% { opacity: 0; transform: scale(0.985) translateY(8px); }
-      100% { opacity: 1; transform: none; }
+      0% { opacity: 0; }
+      100% { opacity: 1; }
     }
-    .sv-arrive { animation: sv-arrive 360ms var(--ease-slide) forwards; }
+    .sv-arrive { animation: sv-arrive 240ms var(--ease-slide) forwards; }
+    html.sv-fs-lock, body.sv-fs-lock { overflow: hidden !important; overscroll-behavior: none !important; }
 
     @keyframes sv-drain {
       from { transform: scaleX(1); }
@@ -610,11 +611,12 @@
               <button id="stage-refresh-btn" class="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] transition-colors" title="โหลดใหม่">
                 <i class="ph ph-arrows-clockwise text-sm"></i>
               </button>
-              <button type="button" id="stage-fullscreen-btn" class="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] transition-colors" title="เต็มจอ">
+              <button type="button" id="stage-fullscreen-btn" class="h-7 px-2 rounded-lg flex items-center gap-1 text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] text-[11px] font-medium transition-colors" title="ขยายเต็มจอในหน้านี้">
                 <i class="ph ph-arrows-out text-sm"></i>
+                <span class="hidden sm:inline">เต็มจอ</span>
               </button>
-              <a id="stage-external-btn" href="#" target="_blank" rel="noopener noreferrer" class="sv-btn-primary h-7 px-2.5 rounded-lg text-[11px] flex items-center gap-1 whitespace-nowrap">
-                <span id="stage-external-label">เปิดเต็มจอ</span>
+              <a id="stage-external-btn" href="#" target="_blank" rel="noopener noreferrer" class="sv-btn-primary h-7 px-2.5 rounded-lg text-[11px] flex items-center gap-1 whitespace-nowrap" title="เปิดในแท็บใหม่">
+                <span id="stage-external-label">แท็บใหม่</span>
                 <i class="ph ph-arrow-square-out text-xs"></i>
               </a>
             </div>
@@ -780,9 +782,9 @@
                     </button>
                   </div>
 
-                  <button onclick="toggleTouchDrawMode()" id="pdf-touch-mode-btn" class="h-7 px-2 rounded-lg border border-[var(--accent-32)] bg-[var(--accent-08)] text-[var(--accent)] text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap" title="สลับโหมดบนไอแพด: นิ้วเลื่อน (เขียนด้วย Apple Pencil) หรือ ใช้นิ้วเขียน">
+                  <button type="button" onclick="toggleTouchDrawMode()" id="pdf-touch-mode-btn" class="h-7 px-2 rounded-lg border border-[var(--accent-32)] bg-[var(--accent-08)] text-[var(--accent)] text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap" title="โหมดปกติ: 1 นิ้วเลื่อนสไลด์ • Apple Pencil เขียน (กดเฉพาะเมื่อต้องการใช้นิ้วเขียนแทนปากกา)">
                     <i id="pdf-touch-mode-icon" class="ph ph-hand-swipe-right text-sm"></i>
-                    <span id="pdf-touch-mode-label">นิ้วเลื่อน</span>
+                    <span id="pdf-touch-mode-label">นิ้ว: เลื่อน</span>
                   </button>
 
                   <button type="button" onclick="togglePdfShapeMode()" id="pdf-shape-mode-btn" class="h-7 px-2 rounded-lg border border-[var(--line)] bg-[var(--s1)] hover:border-[var(--accent)] text-[var(--tx2)] text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap" title="โหมดเรขาคณิต: ลากแล้วปล่อยจะปรับเป็นเส้นตรง วงกลม วงรี สี่เหลี่ยม สามเหลี่ยม ให้อัตโนมัติ">
@@ -1310,9 +1312,9 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="db.js?v=202612090925"></script>
-  <script src="data.js?v=202612090925"></script>
-  <script src="sync.js?v=202612090925"></script>
-  <script src="app.js?v=202612090925"></script>
+  <script src="db.js?v=202612091145"></script>
+  <script src="data.js?v=202612091145"></script>
+  <script src="sync.js?v=202612091145"></script>
+  <script src="app.js?v=202612091145"></script>
 </body>
 </html>

@@ -18,6 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeSlideId = null;
   let isSplitMode = false;
   let isSlideExpanded = false;
+  let isWebFullscreen = false;
+  let savedWindowScrollYBeforeExpand = 0;
+  let pendingFullscreenPdfSnapshot = null;
   let isSwappedSides = false;
   let splitLeftPct = 50;
   let currentImageSlideIdx = 0;
@@ -52,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const LS_LOCKED_SUBJECT = "studyvault_locked_subject";
   const LS_READ_PROGRESS = "studyvault_reading_progress_v1"; // { [slideId]: { page, fracY, fracX, zoom, total, ts } }
   const LS_LAST_READ = "studyvault_last_read_v1"; // { subId, topicId, slideId, ts }
+  const LS_ACTIVE_WORKSPACE = "studyvault_active_workspace_v1"; // { subId, topicId, slideId, linkId, isSplitMode, isSlideExpanded, isWebFullscreen, ts }
 
   const KNOWN_FRAME_RESTRICTED = [
     "chat.qwen.ai",
@@ -559,7 +563,21 @@ document.addEventListener("DOMContentLoaded", () => {
       if (activeSubjectId) {
         const sub = allSubjects.find(s => s.id === activeSubjectId);
         if (sub) {
-          openSubject(activeSubjectId, false, { topicId: activeTopicId, slideId: activeSlideId, openSlides: isSplitMode });
+          const activeTopic = (sub.topics || []).find(t => t.id === activeTopicId);
+          const sameSlide = activeTopic && (!activeSlideId || (activeTopic.slides || []).some(sl => sl.id === activeSlideId));
+          if (!viewSubject.classList.contains("hidden") && activeTopic && sameSlide) {
+            renderWorkspaceLinks(sub, activeTopic);
+            renderWorkspaceSlides(sub, activeTopic);
+            saveActiveWorkspaceState();
+          } else {
+            openSubject(activeSubjectId, false, {
+              topicId: activeTopicId,
+              slideId: activeSlideId,
+              openSlides: isSplitMode,
+              expandSlides: isSlideExpanded,
+              webFullscreen: isWebFullscreen
+            });
+          }
         } else {
           navigateHome(true, "__ALL__");
         }
@@ -884,6 +902,26 @@ document.addEventListener("DOMContentLoaded", () => {
   let savedHomeScrollY = 0;
   let lastHandledRouteHash = window.location.hash || "";
   const routeTrail = [lastHandledRouteHash];
+
+  function saveActiveWorkspaceState() {
+    if (!activeSubjectId || !viewSubject || viewSubject.classList.contains("hidden")) return;
+    try {
+      localStorage.setItem(LS_ACTIVE_WORKSPACE, JSON.stringify({
+        subId: activeSubjectId,
+        topicId: activeTopicId || null,
+        slideId: activeSlideId || null,
+        linkId: activeLinkId || null,
+        isSplitMode: Boolean(isSplitMode),
+        isSlideExpanded: Boolean(isSlideExpanded),
+        isWebFullscreen: Boolean(isWebFullscreen),
+        ts: Date.now()
+      }));
+    } catch {}
+  }
+
+  function clearActiveWorkspaceState() {
+    try { localStorage.removeItem(LS_ACTIVE_WORKSPACE); } catch {}
+  }
 
   function setAppHashSilently(hashStr, mode = "push") {
     const clean = String(hashStr || "").replace(/^#/, "");
@@ -2031,7 +2069,7 @@ document.addEventListener("DOMContentLoaded", () => {
       isSplitMode = topicSlides.length > 0 || isAdminMode();
     }
     isSlideExpanded = Boolean(options.expandSlides);
-    isWebFullscreen = false;
+    isWebFullscreen = Boolean(options.webFullscreen) && !isSlideExpanded;
 
     if (updateHash) {
       setAppHashSilently(activeTopicId ? `subject/${subjectId}/topic/${activeTopicId}` : `subject/${subjectId}`);
@@ -2078,14 +2116,16 @@ document.addEventListener("DOMContentLoaded", () => {
       renderSlideEmpty();
     }
 
-    if (options.openSlides && window.innerWidth < 1024) {
+    if (options.openSlides && window.innerWidth < 1024 && !isSlideExpanded && !isWebFullscreen) {
       requestAnimationFrame(() => wsSlidePane.scrollIntoView({ behavior: "smooth", block: "start" }));
-    } else {
+    } else if (!isSlideExpanded && !isWebFullscreen) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    saveActiveWorkspaceState();
   };
 
   window.navigateHome = function(updateHash = true, forceSubjectId = undefined) {
+    clearActiveWorkspaceState();
     clearTimeout(readProgressTimer);
     saveReadingProgressNow();
     if (typeof stopAudioSessionOnSlideLeave === "function") stopAudioSessionOnSlideLeave();
@@ -2287,9 +2327,10 @@ document.addEventListener("DOMContentLoaded", () => {
     stageExternalBtn.href = extUrl || resolvedUrl;
     const stageExternalLabel = document.getElementById("stage-external-label");
     if (stageExternalLabel) {
-      stageExternalLabel.textContent = (isHtml && extUrl) ? "เปิดลิงก์ต้นฉบับ" : "เปิดเต็มจอ";
+      stageExternalLabel.textContent = (isHtml && extUrl) ? "ต้นฉบับ" : "แท็บใหม่";
     }
-    stageExternalBtn.title = (isHtml && extUrl) ? `เปิดลิงก์ต้นฉบับ (${extUrl})` : "เปิดเต็มจอในแท็บใหม่";
+    stageExternalBtn.title = (isHtml && extUrl) ? `เปิดลิงก์ต้นฉบับ (${extUrl})` : "เปิดในแท็บใหม่";
+    saveActiveWorkspaceState();
 
     const isRestricted = !isHtml && (link.frameRestricted || isLikelyRestrictedUrl(resolvedUrl));
 
@@ -2515,8 +2556,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  let isWebFullscreen = false;
-  let savedWindowScrollYBeforeExpand = 0;
+  function syncFullscreenBodyLock() {
+    const anyFs = Boolean(isWebFullscreen || isSlideExpanded);
+    document.documentElement.classList.toggle("sv-fs-lock", anyFs);
+    document.body.classList.toggle("sv-fs-lock", anyFs);
+  }
 
   function setPaneOverlayFullscreen(pane, active) {
     if (!pane) return;
@@ -2529,6 +2573,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pane.style.maxHeight = "100dvh";
       pane.style.margin = "0";
       pane.style.borderRadius = "0";
+      pane.style.overscrollBehavior = "contain";
     } else {
       pane.style.position = "";
       pane.style.inset = "";
@@ -2538,7 +2583,9 @@ document.addEventListener("DOMContentLoaded", () => {
       pane.style.maxHeight = "";
       pane.style.margin = "";
       pane.style.borderRadius = "";
+      pane.style.overscrollBehavior = "";
     }
+    syncFullscreenBodyLock();
   }
 
   stageExternalBtn?.addEventListener("click", e => {
@@ -2556,6 +2603,7 @@ document.addEventListener("DOMContentLoaded", () => {
       document.exitFullscreen().catch(() => {});
     }
     applySplitModeLayout();
+    saveActiveWorkspaceState();
     if (!isWebFullscreen && savedWindowScrollYBeforeExpand > 0) {
       requestAnimationFrame(() => window.scrollTo(0, savedWindowScrollYBeforeExpand));
     }
@@ -2575,6 +2623,7 @@ document.addEventListener("DOMContentLoaded", () => {
     isSplitMode = forceState !== null ? forceState : !isSplitMode;
     if (!isSplitMode) isSlideExpanded = false;
     applySplitModeLayout();
+    saveActiveWorkspaceState();
   };
 
   window.toggleSlideExpand = function(forceState = null) {
@@ -2586,6 +2635,7 @@ document.addEventListener("DOMContentLoaded", () => {
           return { page: livePage, fracY, fracX: 0, zoom: pdfZoom };
         })()
       : null;
+    pendingFullscreenPdfSnapshot = preSnapshot ? { snapshot: preSnapshot, expiresAt: Date.now() + 900 } : null;
 
     if (!isSplitMode) isSplitMode = true;
     const nextExpanded = forceState !== null ? Boolean(forceState) : !isSlideExpanded;
@@ -2595,10 +2645,13 @@ document.addEventListener("DOMContentLoaded", () => {
     isSlideExpanded = nextExpanded;
     if (isSlideExpanded) isWebFullscreen = false;
     applySplitModeLayout();
+    saveActiveWorkspaceState();
 
     if (preSnapshot && activePdfDoc) {
       requestAnimationFrame(() => {
-        if (activePdfDoc && pdfCurrPage === 1 && preSnapshot.page > 1) {
+        if (!activePdfDoc) return;
+        const curLive = computePdfPageFromScroll();
+        if (curLive !== preSnapshot.page || (preSnapshot.fracY > 0.02 && pdfPagesContainer.scrollTop < 4)) {
           restorePdfScrollFromProgress(preSnapshot);
         }
       });
@@ -2623,12 +2676,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (stageFullscreenBtn) {
       stageFullscreenBtn.innerHTML = isWebFullscreen
-        ? `<i class="ph ph-arrows-in text-sm"></i>`
-        : `<i class="ph ph-arrows-out text-sm"></i>`;
-      stageFullscreenBtn.title = isWebFullscreen ? "ออกจากเต็มจอ" : "เต็มจอ";
+        ? `<i class="ph ph-arrows-in text-sm"></i><span class="hidden sm:inline">ออกเต็มจอ</span>`
+        : `<i class="ph ph-arrows-out text-sm"></i><span class="hidden sm:inline">เต็มจอ</span>`;
+      stageFullscreenBtn.title = isWebFullscreen ? "ออกจากเต็มจอ" : "ขยายเต็มจอในหน้านี้";
       stageFullscreenBtn.className = isWebFullscreen
-        ? "w-7 h-7 rounded-lg flex items-center justify-center bg-[var(--accent)] text-white transition-colors"
-        : "w-7 h-7 rounded-lg flex items-center justify-center text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] transition-colors";
+        ? "h-7 px-2 rounded-lg flex items-center gap-1 bg-[var(--accent)] text-white text-[11px] font-medium transition-colors"
+        : "h-7 px-2 rounded-lg flex items-center gap-1 text-[var(--tx3)] hover:text-[var(--tx)] hover:bg-[var(--s3)] text-[11px] font-medium transition-colors";
     }
     setPaneOverlayFullscreen(wsWebPane, isWebFullscreen);
 
@@ -2813,6 +2866,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let slideSelectSeq = 0;
 
   function destroyActivePdfDoc() {
+    if (pdfPagesContainer) {
+      pdfPagesContainer.querySelectorAll("canvas").forEach(c => {
+        c.width = 0;
+        c.height = 0;
+      });
+    }
     if (!activePdfDoc) return;
     const doc = activePdfDoc;
     activePdfDoc = null;
@@ -2823,7 +2882,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const LS_SHAPE_MODE = "studyvault_pdf_shape_mode";
   const LS_PEN_SIZE = "studyvault_pdf_pen_size_v3";
   const LS_HL_SIZE = "studyvault_pdf_hl_size";
-  let pdfTouchDrawEnabled = loadJSON(LS_TOUCH_DRAW, false); // false = 1-finger scroll + Apple Pencil draw (GoodNotes style)
+  // Always boot in GoodNotes mode (1-finger scroll + Apple Pencil draw) and clear any stuck "true" value from localStorage
+  try { localStorage.removeItem(LS_TOUCH_DRAW); } catch {}
+  let pdfTouchDrawEnabled = false;
   let pdfShapeModeEnabled = Boolean(loadJSON(LS_SHAPE_MODE, false));
   let activeStrokeSession = null;
 
@@ -2921,24 +2982,24 @@ document.addEventListener("DOMContentLoaded", () => {
   function syncTouchDrawModeUI() {
     if (!pdfTouchModeBtn) return;
     if (pdfTouchDrawEnabled) {
-      pdfTouchModeBtn.className = "h-7 px-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap";
+      pdfTouchModeBtn.className = "h-7 px-2 rounded-lg border border-amber-400/60 bg-amber-500/15 text-amber-300 text-[11px] font-semibold flex items-center gap-1 transition whitespace-nowrap";
       if (pdfTouchModeIcon) pdfTouchModeIcon.className = "ph ph-hand-pointing text-sm";
-      if (pdfTouchModeLabel) pdfTouchModeLabel.textContent = "นิ้วเขียน";
+      if (pdfTouchModeLabel) pdfTouchModeLabel.textContent = "☝️ กำลังใช้นิ้วเขียน";
     } else {
       pdfTouchModeBtn.className = "h-7 px-2 rounded-lg border border-[var(--accent-32)] bg-[var(--accent-08)] text-[var(--accent)] text-[11px] font-medium flex items-center gap-1 transition whitespace-nowrap";
       if (pdfTouchModeIcon) pdfTouchModeIcon.className = "ph ph-hand-swipe-right text-sm";
-      if (pdfTouchModeLabel) pdfTouchModeLabel.textContent = "นิ้วเลื่อน";
+      if (pdfTouchModeLabel) pdfTouchModeLabel.textContent = "นิ้ว: เลื่อน";
     }
     pdfPagesContainer.querySelectorAll(".pdf-ink-canvas").forEach(applyInkTouchSettings);
   }
 
   window.toggleTouchDrawMode = function() {
     pdfTouchDrawEnabled = !pdfTouchDrawEnabled;
-    localStorage.setItem(LS_TOUCH_DRAW, JSON.stringify(pdfTouchDrawEnabled));
+    try { localStorage.removeItem(LS_TOUCH_DRAW); } catch {}
     syncTouchDrawModeUI();
     showToast(pdfTouchDrawEnabled
-      ? "โหมด ☝️ นิ้วเขียน: 1 นิ้วเขียนได้ • 2 นิ้วเลื่อนและซูม"
-      : "โหมด ✋ นิ้วเลื่อน (GoodNotes): 1 นิ้วเลื่อน • Apple Pencil เขียน • 2 นิ้วซูม");
+      ? "โหมด ☝️ นิ้วเขียน: 1 นิ้วเขียนได้ • 2 นิ้วเลื่อนและซูม (แตะปุ่มนี้ซ้ำเพื่อกลับเป็นนิ้วเลื่อน)"
+      : "โหมด ✋ นิ้ว: เลื่อน (GoodNotes): 1 นิ้วเลื่อนสไลด์ได้เลย • Apple Pencil เขียนได้ตามปกติ");
   };
   syncTouchDrawModeUI();
 
@@ -3196,9 +3257,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sess.inkCanvas) redrawInkCanvas(sess.inkCanvas, sess.pageKey);
   }
 
-  // Track active stylus stroke to enforce strict palm rejection across pages
+  // Track active stylus stroke to enforce strict palm rejection across pages and prevent stuck touch-action
   let activePenPointerId = null;
-  window.addEventListener("blur", () => { activePenPointerId = null; });
+  let activeResetPointerFn = null;
+  window.addEventListener("blur", () => {
+    activePenPointerId = null;
+    if (activeResetPointerFn) {
+      const fn = activeResetPointerFn;
+      activeResetPointerFn = null;
+      fn();
+    }
+  });
 
   function smoothStrokePoints(pts) {
     if (!pts || pts.length < 4) return pts;
@@ -3761,6 +3830,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const stylusTouch = Array.from(e.touches).find(t => t.touchType === "stylus");
       if (stylusTouch) {
         activeStylusTouchId = stylusTouch.identifier;
+        window.addEventListener("touchend", onStylusTouchEnd, { passive: true });
+        window.addEventListener("touchcancel", onStylusTouchEnd, { passive: true });
         e.preventDefault();
       } else if (pdfTouchDrawEnabled && e.touches.length === 1) {
         e.preventDefault();
@@ -3770,7 +3841,7 @@ document.addEventListener("DOMContentLoaded", () => {
     inkCanvas.addEventListener("touchmove", e => {
       if (activePdfTool === "pan") return;
       const stylusTouch = activeStylusTouchId !== null
-        ? Array.from(e.touches).find(t => t.identifier === activeStylusTouchId)
+        ? Array.from(e.touches).find(t => t.identifier === activeStylusTouchId && t.touchType === "stylus")
         : Array.from(e.touches).find(t => t.touchType === "stylus");
       if (stylusTouch) {
         e.preventDefault();
@@ -3784,10 +3855,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const onStylusTouchEnd = e => {
       if (activeStylusTouchId === null) return;
-      const stillDown = Array.from(e.touches).some(t => t.identifier === activeStylusTouchId);
+      const stillDown = Array.from(e.touches).some(t => t.identifier === activeStylusTouchId && t.touchType === "stylus");
       if (!stillDown) {
         const wasFallback = touchFallbackActive;
         activeStylusTouchId = null;
+        window.removeEventListener("touchend", onStylusTouchEnd);
+        window.removeEventListener("touchcancel", onStylusTouchEnd);
         if (wasFallback && isPointerDown) finishStroke(false, null);
       }
     };
@@ -3806,7 +3879,11 @@ document.addEventListener("DOMContentLoaded", () => {
       clearHoldTimer();
       holdAnchorCss = null;
       touchFallbackActive = false;
+      activeStylusTouchId = null;
       window.removeEventListener("pointerup", onWindowPointerUp);
+      window.removeEventListener("touchend", onStylusTouchEnd);
+      window.removeEventListener("touchcancel", onStylusTouchEnd);
+      if (activeResetPointerFn === resetActivePointer) activeResetPointerFn = null;
       if (!isPointerDown) return;
       isPointerDown = false;
       inkCanvas.dataset.drawing = "false";
@@ -3838,11 +3915,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       drawingStroke = null;
       lastRawNormPt = null;
-      staticCacheCanvas = null;
+      if (staticCacheCanvas) {
+        staticCacheCanvas.width = 0;
+        staticCacheCanvas.height = 0;
+        staticCacheCanvas = null;
+      }
       activePointerId = null;
       activePointerType = "";
       redrawInkCanvas(inkCanvas, pageKey);
       if (!canceled) savePdfAnnotations();
+    }
+
+    function resetActivePointer() {
+      if (isPointerDown) finishStroke(false, null);
     }
 
     inkCanvas.addEventListener("pointerdown", e => {
@@ -3862,6 +3947,7 @@ document.addEventListener("DOMContentLoaded", () => {
       try { inkCanvas.setPointerCapture(e.pointerId); } catch {}
       isPointerDown = true;
       touchFallbackActive = false;
+      activeResetPointerFn = resetActivePointer;
       window.addEventListener("pointerup", onWindowPointerUp);
       inkCanvas.dataset.drawing = "true";
       // Temporarily lock touchAction="none" for active pen stroke so iPadOS never triggers stationary pan/hold cancel
@@ -4054,15 +4140,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (w > 50 && (pendingPdfBuild || !document.getElementById("pdf-zoom-stage") || Math.abs(w - lastPdfContainerW) > 16)) {
       clearTimeout(pdfResizeTimer);
       pdfResizeTimer = setTimeout(() => {
-        if (!pdfIsPinching && activePdfDoc) buildPdfPageSlots(true);
+        if (!pdfIsPinching && activePdfDoc) {
+          const fsSnap = (pendingFullscreenPdfSnapshot && Date.now() < pendingFullscreenPdfSnapshot.expiresAt)
+            ? pendingFullscreenPdfSnapshot.snapshot
+            : null;
+          pendingFullscreenPdfSnapshot = null;
+          buildPdfPageSlots(true, null, null).then(() => {
+            if (fsSnap && activePdfDoc) restorePdfScrollFromProgress(fsSnap);
+          });
+        }
       }, 120);
     }
   });
   pdfResizeObserver.observe(pdfPagesContainer);
 
   function computePdfPageFromScroll() {
+    if (!pdfPagesContainer || pdfPagesContainer.clientHeight < 40) return pdfCurrPage || 1;
     const slots = pdfPagesContainer.querySelectorAll(".pdf-page-slot");
-    if (slots.length === 0) return pdfCurrPage || 1;
+    if (slots.length === 0 || slots[0].offsetHeight < 10) return pdfCurrPage || 1;
     const threshold = pdfPagesContainer.scrollTop + 60;
     for (const slot of slots) {
       if (slot.offsetTop + slot.offsetHeight > threshold) {
@@ -4155,9 +4250,20 @@ document.addEventListener("DOMContentLoaded", () => {
     readProgressTimer = setTimeout(saveReadingProgressNow, 350);
   }
 
-  window.addEventListener("pagehide", saveReadingProgressNow);
+  window.addEventListener("pagehide", () => {
+    saveReadingProgressNow();
+    saveActiveWorkspaceState();
+  });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") saveReadingProgressNow();
+    if (document.visibilityState === "hidden") {
+      if (activeResetPointerFn) {
+        const fn = activeResetPointerFn;
+        activeResetPointerFn = null;
+        fn();
+      }
+      saveReadingProgressNow();
+      saveActiveWorkspaceState();
+    }
   });
 
   function restorePdfScrollFromProgress(saved) {
@@ -5241,6 +5347,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     stage.appendChild(frag);
+    pdfPagesContainer.querySelectorAll("canvas").forEach(c => {
+      c.width = 0;
+      c.height = 0;
+    });
     pdfPagesContainer.replaceChildren(stage);
 
     // Jump scroll position BEFORE creating IntersectionObserver so target page renders first without touching page 1
@@ -5276,8 +5386,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function evictDistantPdfCanvases(centerPage) {
-    const MAX_RENDERED_PDF_SLOTS = 16;
-    const KEEP_RADIUS = 8;
+    const isTouchOrHiDpi = (window.devicePixelRatio || 1) > 1.5 || (navigator.maxTouchPoints || 0) > 0;
+    const MAX_RENDERED_PDF_SLOTS = isTouchOrHiDpi ? 7 : 12;
+    const KEEP_RADIUS = isTouchOrHiDpi ? 3 : 6;
     const renderedSlots = Array.from(pdfPagesContainer.querySelectorAll('.pdf-page-slot[data-rendered="true"]'));
     if (renderedSlots.length <= MAX_RENDERED_PDF_SLOTS) return;
 
@@ -5340,7 +5451,8 @@ document.addEventListener("DOMContentLoaded", () => {
       slot.dataset.baseH = String(baseVp.height);
 
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const maxCanvasPixels = dpr > 1.5 ? 3_200_000 : 4_800_000;
+      const isTouchOrHiDpi = (window.devicePixelRatio || 1) > 1.5 || (navigator.maxTouchPoints || 0) > 0;
+      const maxCanvasPixels = (dpr > 1.5 || isTouchOrHiDpi) ? 1_800_000 : 3_600_000;
       let vp = page.getViewport({ scale: exactScale * dpr });
       while (vp.width * vp.height > maxCanvasPixels && dpr > 1) {
         dpr = Math.max(1, dpr * 0.8);
@@ -5436,6 +5548,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ownerTopic = getActiveTopicRecord(sub) || (sub.topics || []).find(t => (t.slides || []).some(x => x.id === slideId));
     if (ownerTopic) activeTopicId = ownerTopic.id;
     if (openSplit && !isSplitMode) toggleSplitMode(true);
+    saveActiveWorkspaceState();
 
     renderWorkspaceSlides(sub, ownerTopic);
     slideEmptyView.classList.add("hidden");
@@ -6203,6 +6316,7 @@ document.addEventListener("DOMContentLoaded", () => {
         isWebFullscreen = false;
         isSlideExpanded = false;
         applySplitModeLayout();
+        saveActiveWorkspaceState();
       }
       closeAddSubjectModal();
       closeTopicModal();
@@ -6213,7 +6327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.resetToDefaultData = async function() {
     if (confirm("ต้องการล้างข้อมูลและโน้ตที่เก็บเฉพาะในเครื่องนี้ เพื่อกลับไปรับข้อมูลล่าสุดจากเว็บกลางหรือไม่?")) {
-      [LS_CUSTOM_SUBJECTS, LS_DELETED_SUBJECTS, LS_CUSTOM_TOPICS, LS_DELETED_TOPICS, LS_TOPIC_OVERRIDES, LS_CUSTOM_LINKS, LS_DELETED_LINKS, LS_LINK_OVERRIDES, LS_CUSTOM_SLIDES, LS_DELETED_SLIDES, LS_SLIDE_OVERRIDES, LS_FAVORITES, LS_LOCKED_SUBJECT, LS_READ_PROGRESS, LS_LAST_READ].forEach(k => localStorage.removeItem(k));
+      [LS_CUSTOM_SUBJECTS, LS_DELETED_SUBJECTS, LS_CUSTOM_TOPICS, LS_DELETED_TOPICS, LS_TOPIC_OVERRIDES, LS_CUSTOM_LINKS, LS_DELETED_LINKS, LS_LINK_OVERRIDES, LS_CUSTOM_SLIDES, LS_DELETED_SLIDES, LS_SLIDE_OVERRIDES, LS_FAVORITES, LS_LOCKED_SUBJECT, LS_READ_PROGRESS, LS_LAST_READ, LS_ACTIVE_WORKSPACE].forEach(k => localStorage.removeItem(k));
       await StudyVaultDB.clearAll().catch(() => {});
       blobUrlCache.clear();
       customSubjects = []; deletedSubjectIds.clear();
@@ -6314,10 +6428,36 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    const savedWs = loadJSON(LS_ACTIVE_WORKSPACE, null);
+    const hasValidSavedWs = Boolean(
+      savedWs &&
+      savedWs.subId &&
+      (Date.now() - (savedWs.ts || 0) < 12 * 3600 * 1000) &&
+      allSubjects.some(s => s.id === savedWs.subId)
+    );
     const initialHash = window.location.hash;
     if (initialHash) {
+      if (hasValidSavedWs && initialHash === `#subject/${savedWs.subId}/topic/${savedWs.topicId}`) {
+        openTopicStudio(savedWs.subId, savedWs.topicId, {
+          updateHash: false,
+          slideId: savedWs.slideId,
+          openSlides: savedWs.isSplitMode,
+          expandSlides: savedWs.isSlideExpanded,
+          webFullscreen: savedWs.isWebFullscreen
+        });
+        return;
+      }
       if (routeByHash(initialHash)) return;
       setAppHashSilently("", "replace");
+    } else if (hasValidSavedWs) {
+      openTopicStudio(savedWs.subId, savedWs.topicId, {
+        updateHash: true,
+        slideId: savedWs.slideId,
+        openSlides: savedWs.isSplitMode,
+        expandSlides: savedWs.isSlideExpanded,
+        webFullscreen: savedWs.isWebFullscreen
+      });
+      return;
     }
     renderSubjectsGrid();
 

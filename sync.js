@@ -7,6 +7,7 @@
 
 const StudyVaultSync = (() => {
   const LS_ADMIN_CFG = "studyvault_github_admin_cfg_v1";
+  const LS_SHARED_CACHE = "studyvault_shared_library_cache_v1";
   const DEFAULT_OWNER = "PhumshopRT";
   const DEFAULT_REPO = "STUDY_WEB";
   const DEFAULT_BRANCH = "main";
@@ -14,6 +15,23 @@ const StudyVaultSync = (() => {
 
   let publishInFlight = null;
   let dirtyAfterCurrent = false;
+
+  function saveSharedCache(subjects) {
+    if (!Array.isArray(subjects) || subjects.length === 0) return;
+    try {
+      localStorage.setItem(LS_SHARED_CACHE, JSON.stringify({ ts: Date.now(), subjects }));
+    } catch {}
+  }
+
+  function loadSharedCache() {
+    try {
+      const raw = localStorage.getItem(LS_SHARED_CACHE);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return Array.isArray(parsed?.subjects) && parsed.subjects.length > 0 ? parsed.subjects : null;
+    } catch {
+      return null;
+    }
+  }
 
   function getConfig() {
     try {
@@ -120,7 +138,10 @@ const StudyVaultSync = (() => {
         });
         if (res.ok) {
           const json = await res.json();
-          if (Array.isArray(json?.subjects)) return json.subjects;
+          if (Array.isArray(json?.subjects)) {
+            saveSharedCache(json.subjects);
+            return json.subjects;
+          }
         }
       } catch {
         // Fallback to static Pages JSON below
@@ -131,12 +152,17 @@ const StudyVaultSync = (() => {
       const res = await fetch(`shared-library.json?t=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
-        if (Array.isArray(json?.subjects)) return json.subjects;
+        if (Array.isArray(json?.subjects)) {
+          saveSharedCache(json.subjects);
+          return json.subjects;
+        }
       }
     } catch {
       // Offline or file:// origin fallback
     }
 
+    const cached = loadSharedCache();
+    if (cached) return cached;
     return typeof SUBJECTS_DATA !== "undefined" ? SUBJECTS_DATA : [];
   }
 
