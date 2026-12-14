@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T03:04:43.832Z",
+  "updatedAt": "2026-12-14T15:34:34.424Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -391,6 +391,35 @@
       "accent": "from-sky-500 to-cyan-500",
       "lastUpdated": "2026-11-26",
       "topics": [
+        {
+          "id": "top-1797262466662",
+          "title": "การเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย",
+          "subtitle": "",
+          "updatedAt": "2026-12-14",
+          "createdAt": 1797262466662,
+          "link": {
+            "id": "lnk-1797262466658",
+            "title": "การเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1797262466658.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-12-14",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_98097c3f-ca22-4e8c-81f3-585872c27622",
+            "repoPath": "shared-assets/links/lnk-1797262466658.html"
+          },
+          "slides": [
+            {
+              "id": "sl-1797262466659",
+              "title": "การเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย",
+              "type": "pdf",
+              "updatedAt": "2026-12-14",
+              "repoPath": "shared-assets/slides/sl-1797262466659.pdf",
+              "url": "shared-assets/slides/sl-1797262466659.pdf"
+            }
+          ]
+        },
         {
           "id": "top-1795963076167",
           "title": "จารสละ",

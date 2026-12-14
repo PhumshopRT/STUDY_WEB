@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย · ตำราดิจิทัลแบบโต้ตอบ</title>
+<meta name="description" content="บทเรียนโต้ตอบ: หลักการเคลื่อนย้ายผู้ป่วย 11 ข้อ กลศาสตร์ร่างกาย และอุปกรณ์ช่วยผ่อนแรง พร้อมแบบจำลอง บัตรคำ แบบทดสอบ และอภิธานศัพท์">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/noto-sans-thai@latest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/noto-sans-thai@latest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/noto-sans-thai@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/noto-sans-thai@latest/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/kanit@latest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/kanit@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/kanit@latest/700.css">
+<style>
+:root{
+--bg:#f4f2ec;--bg-soft:#eae8de;--surface:#ffffff;--surface2:#f8f7f1;--ink:#182420;--ink-soft:#43524a;--muted:#6d7c72;--line:#dfdccf;
+--brand:#0e8a66;--brand-deep:#0a5c46;--brand-soft:#e0f2ea;--teal:#0e7f8a;--teal-soft:#ddf0f1;
+--amber:#e8720c;--amber-soft:#fdeeda;--amber-bright:#f5a03c;--blue:#2563c9;--blue-soft:#e4edfb;
+--red:#d5453c;--red-soft:#fbe7e4;--violet:#8b4fc9;--violet-soft:#f0e7fa;--gold:#ffd166;
+--shadow:0 10px 30px rgba(24,36,32,.08);--shadow-lg:0 18px 50px rgba(24,36,32,.14);
+--top-h:64px;--side-w:288px;--r:18px;
+}
+[data-theme="dark"]{
+--bg:#0c1210;--bg-soft:#111917;--surface:#151d19;--surface2:#1a2420;--ink:#e9efe9;--ink-soft:#bcc9c0;--muted:#8fa096;--line:#27352d;
+--brand:#2fbf8f;--brand-deep:#7fe0bd;--brand-soft:#123529;--teal:#43b8c4;--teal-soft:#113136;
+--amber:#f5a03c;--amber-soft:#3a2a12;--amber-bright:#f5b04c;--blue:#6ba3f0;--blue-soft:#16273e;
+--red:#f07a6e;--red-soft:#3c1f1c;--violet:#b78ae8;--violet-soft:#2b2140;--gold:#ffd166;
+--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-lg:0 18px 50px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--brand) var(--bg-soft)}
+[hidden]{display:none!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-soft)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--brand),var(--teal));border-radius:8px;border:2px solid var(--bg-soft)}
+::-webkit-scrollbar-thumb:hover{background:var(--amber)}
+::selection{background:var(--brand);color:#fff}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai',Tahoma,sans-serif;font-size:16.5px;line-height:1.78;color:var(--ink);background:var(--bg);transition:background .35s,color .35s}
+body.lock{overflow:hidden}
+h1,h2,h3,h4,.kanit{font-family:'Kanit','Noto Sans Thai',sans-serif;font-weight:600;line-height:1.35}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:6px}
+input{font-family:inherit}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic[data-fill] path{fill:currentColor;stroke:none}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.14}
+.aurora .a1{width:520px;height:520px;background:var(--brand);top:-160px;right:-120px;animation:drift 26s ease-in-out infinite alternate}
+.aurora .a2{width:420px;height:420px;background:var(--amber);bottom:-140px;left:22%;animation:drift 32s ease-in-out infinite alternate-reverse}
+.aurora .a3{width:380px;height:380px;background:var(--blue);top:38%;left:-140px;animation:drift 38s ease-in-out infinite alternate}
+[data-theme="dark"] .aurora i{opacity:.12}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme="dark"] .grain{opacity:.05}
+/* ---------- top bar ---------- */
+.top{position:fixed;top:0;left:0;right:0;height:var(--top-h);z-index:50;display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--surface);background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:none}
+.b-cross{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--teal));display:grid;place-items:center;color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 45%,transparent)}
+.b-cross svg{width:20px;height:20px;fill:currentColor}
+.b-txt b{font-family:'Kanit';font-weight:600;font-size:15.5px;display:block;line-height:1.25}
+.b-txt small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.searchwrap{position:relative;flex:1;max-width:520px;display:flex;align-items:center;margin-left:6px}
+.searchwrap .s-ic{position:absolute;left:12px;color:var(--muted);display:flex}
+#searchBox{width:100%;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);padding:0 66px 0 40px;font-size:14px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+#searchBox:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent);outline:none}
+.searchwrap kbd{position:absolute;right:10px;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--surface);font-family:inherit}
+.s-drop{position:absolute;top:46px;left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);max-height:min(420px,60vh);overflow:auto;display:none;z-index:60}
+.s-drop.open{display:block}
+.sr{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;width:100%;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);transition:background .15s}
+.sr:last-child{border-bottom:none}
+.sr:hover{background:var(--brand-soft)}
+.sr b{grid-row:1/3;align-self:center;width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);display:grid;place-items:center;font-size:12.5px;font-family:'Kanit'}
+.sr-t{font-weight:600;font-size:13.5px;line-height:1.4}
+.sr-s{font-size:12px;color:var(--muted);line-height:1.55;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-s mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.sr-none{padding:16px;font-size:13.5px;color:var(--muted)}
+.t-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.t-btn{display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--ink-soft);border:1.5px solid transparent;transition:.2s}
+.t-btn:hover{background:var(--brand-soft);color:var(--brand-deep);border-color:color-mix(in srgb,var(--brand) 30%,transparent)}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink-soft);transition:.2s}
+.icon-btn:hover{color:var(--amber);border-color:var(--amber);transform:translateY(-1px)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--teal),var(--amber));transition:width .15s;border-radius:0 3px 3px 0}
+.only-m{display:none}
+/* ---------- sidebar ---------- */
+.side{position:fixed;top:var(--top-h);left:0;bottom:0;width:var(--side-w);z-index:40;background:var(--surface);background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-right:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s}
+.s-nav{flex:1;overflow-y:auto;padding:16px 12px 20px;position:relative}
+.sg-t{display:flex;align-items:baseline;gap:7px;margin:18px 6px 7px;font-size:12px;color:var(--muted)}
+.sg-t:first-child{margin-top:2px}
+.sg-t b{font-family:'Kanit';font-size:13px;color:var(--ink)}
+.sg-t span{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;align-self:center}
+.d-teal{background:var(--teal)}.d-green{background:var(--brand)}.d-blue{background:var(--blue)}.d-amber{background:var(--amber)}.d-violet{background:var(--violet)}.d-brand{background:linear-gradient(135deg,var(--brand),var(--amber))}
+.sl{display:flex;gap:10px;align-items:center;padding:7px 9px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.2px;line-height:1.45;border-left:3px solid transparent;transition:.18s}
+.sl b{flex:none;width:26px;height:26px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-family:'Kanit';color:var(--muted);transition:.18s}
+.sl:hover{background:var(--surface2);color:var(--ink)}
+.sl.on{background:var(--brand-soft);color:var(--brand-deep);font-weight:600;border-left-color:var(--brand)}
+.sl.on b{background:var(--brand);border-color:var(--brand);color:#fff}
+.s-foot{padding:12px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.s-prog{height:6px;border-radius:6px;background:var(--bg-soft);overflow:hidden;margin-bottom:6px}
+.s-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--amber));transition:width .2s}
+.side-scrim{position:fixed;inset:0;z-index:65;background:rgba(10,18,15,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.side-scrim.show{opacity:1;pointer-events:auto}
+/* ---------- main ---------- */
+.main{position:relative;z-index:1;margin-left:var(--side-w);padding:calc(var(--top-h) + 30px) 34px 60px}
+.wrap{max-width:920px;margin:0 auto}
+.sec{scroll-margin-top:86px;margin-bottom:64px;border-radius:var(--r)}
+.sec.flash{animation:secflash 1.9s ease}
+@keyframes secflash{0%,60%{box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 65%,transparent);background:color-mix(in srgb,var(--amber) 8%,transparent)}100%{box-shadow:none}}
+html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+html.js .rv.in{opacity:1;transform:none}
+.part-head{display:flex;align-items:center;gap:14px;margin:74px 0 26px;scroll-margin-top:86px}
+.part-head:first-child{margin-top:0}
+.ph-num{font-family:'Kanit';font-weight:700;font-size:42px;color:var(--pc);line-height:1}
+.ph-txt b{font-family:'Kanit';font-size:20px;display:block;line-height:1.3}
+.ph-txt span{font-size:12.5px;color:var(--muted)}
+.ph-line{flex:1;height:2.5px;border-radius:2px;background:linear-gradient(90deg,var(--pc),transparent)}
+.p1{--pc:var(--teal)}.p2{--pc:var(--brand)}.p3{--pc:var(--blue)}.p4{--pc:var(--amber)}.p5{--pc:var(--violet)}.p6{--pc:var(--brand)}
+.s-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.s-kicker b{color:var(--brand-deep);font-family:'Kanit'}
+.sec h2{font-size:clamp(23px,3vw,30px);margin-bottom:12px}
+.sec h3{font-size:18.5px;margin:18px 0 8px}
+.sec p{margin-bottom:10px;color:var(--ink-soft)}
+.sec p strong,.sec li strong{color:var(--ink)}
+.en{font-weight:600;color:var(--brand-deep)}
+ul.list{list-style:none;margin:8px 0 12px}
+ul.list li{position:relative;padding-left:24px;margin-bottom:7px;color:var(--ink-soft)}
+ul.list li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--brand),var(--teal))}
+ul.list.red li::before{background:linear-gradient(135deg,var(--red),var(--amber))}
+ul.list.amber li::before{background:linear-gradient(135deg,var(--amber),var(--gold))}
+.kw{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;background:var(--blue-soft);color:var(--blue);border-radius:99px;padding:4px 14px;margin:10px 8px 0 0}
+.take{display:flex;gap:12px;align-items:flex-start;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 14px 14px 0;padding:13px 16px;margin-top:16px;font-size:14.5px;color:var(--ink-soft)}
+.take .ic{color:var(--amber);margin-top:3px}
+.take b{color:var(--ink)}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:0 14px 14px 0;padding:13px 16px;margin:14px 0;font-size:14.5px;color:var(--ink-soft)}
+.note .ic{color:var(--blue);margin-top:3px}
+.warn{display:flex;gap:12px;align-items:flex-start;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 14px 14px 0;padding:13px 16px;margin:14px 0;font-size:14.5px;color:var(--ink-soft)}
+.warn .ic{color:var(--amber);margin-top:3px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0b3b2e,#0e5a41 55%,#14405c);color:#f2f7f2;overflow:hidden;position:relative;box-shadow:var(--shadow-lg)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 88% 0%,rgba(245,160,60,.32),transparent 70%),radial-gradient(420px 300px at 0% 100%,rgba(67,184,196,.3),transparent 70%);pointer-events:none}
+.hero-in{position:relative;padding:clamp(24px,4.5vw,48px)}
+.h-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.h-chip{font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 13px;background:rgba(255,255,255,.08)}
+.h-chip.alt{background:var(--gold);color:#4a3208;border-color:var(--gold)}
+.hero h1{font-size:clamp(30px,5.2vw,52px);font-weight:700;line-height:1.22;margin-bottom:12px}
+.h-em{display:block;background:linear-gradient(90deg,var(--gold),#8fe6c3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-sub{color:rgba(242,247,242,.85);max-width:640px;font-size:15.5px}
+.h-meta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px;font-size:13px}
+.h-meta span{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:6px 13px}
+.h-fig{margin:10px 0 6px}
+.herosvg{width:100%;height:auto;display:block}
+.dashmove{animation:dash 2.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-68}}
+.crosspulse{animation:cpulse 2.6s ease-in-out infinite}
+@keyframes cpulse{0%,100%{opacity:1}50%{opacity:.45}}
+.h-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:10px 18px;border-radius:13px;background:var(--brand);color:#fff;box-shadow:0 5px 16px color-mix(in srgb,var(--brand) 40%,transparent);transition:.2s;border:1.5px solid var(--brand)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px color-mix(in srgb,var(--brand) 50%,transparent)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.amber{background:var(--amber);border-color:var(--amber);box-shadow:0 5px 16px color-mix(in srgb,var(--amber) 45%,transparent)}
+.btn.ghost{background:transparent;color:var(--brand-deep);border-color:color-mix(in srgb,var(--brand) 45%,transparent);box-shadow:none}
+.btn.ghost:hover{background:var(--brand-soft)}
+.btn.ghostlight{background:rgba(255,255,255,.08);color:#f2f7f2;border-color:rgba(255,255,255,.4);box-shadow:none}
+.btn.ghostlight:hover{background:rgba(255,255,255,.18)}
+.btn.warnbtn{background:var(--amber-soft);color:var(--amber);border-color:var(--amber);box-shadow:none}
+.btn.dangerbtn{background:var(--red-soft);color:var(--red);border-color:var(--red);box-shadow:none}
+.btn.sm{font-size:13px;padding:8px 13px;border-radius:11px}
+/* cards & grids */
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.obj{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);transition:.25s;position:relative;overflow:hidden}
+.obj::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--teal))}
+.obj:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.obj b.num{font-family:'Kanit';font-size:30px;color:var(--brand);display:block;line-height:1.1;margin-bottom:6px}
+.obj h3{margin:0 0 6px;font-size:16.5px}
+.obj p{font-size:13.8px;margin:0}
+.toc{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.toc-row{display:flex;align-items:center;gap:16px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);transition:.2s;width:100%}
+.toc-row:hover{transform:translateX(6px);border-color:var(--tc);box-shadow:var(--shadow-lg)}
+.toc-row b{font-family:'Kanit';font-size:24px;color:var(--tc);flex:none;width:44px}
+.toc-row .tt{font-weight:600;font-size:15px;display:block}
+.toc-row .td{font-size:12.8px;color:var(--muted);display:block}
+.toc-row .ic{margin-left:auto;color:var(--tc)}
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.risk{border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.risk h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:17px}
+.r-patient{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.r-patient h3{color:var(--red)}
+.r-staff{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+.r-staff h3{color:var(--amber)}
+.risk ul.list li{font-size:14px}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px;margin-top:14px}
+.term-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:var(--shadow);transition:.22s;position:relative}
+.term-card:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:var(--shadow-lg)}
+.term-card .t-en{font-family:'Kanit';font-weight:600;font-size:16px;color:var(--teal);display:block}
+.term-card .t-th{font-size:12.5px;font-weight:600;color:var(--amber);display:block;margin-bottom:6px}
+.term-card p{font-size:13.3px;margin:0;color:var(--ink-soft)}
+.term-card::after{content:"เปิดอภิธานศัพท์ →";position:absolute;top:14px;right:14px;font-size:10px;color:var(--muted);opacity:0;transition:.2s}
+.term-card:hover::after{opacity:1}
+.prin{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.prin .p-num{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--teal));color:#fff;font-family:'Kanit';font-weight:700;font-size:21px;display:grid;place-items:center;box-shadow:0 5px 14px color-mix(in srgb,var(--brand) 40%,transparent)}
+.prin.blue .p-num{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.prin h3{margin:2px 0 6px;font-size:17.5px}
+.prin ul.list{margin-bottom:0}
+.prin ul.list li{font-size:14.2px}
+/* figures & sims */
+.fig-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);margin:18px 0;overflow:hidden}
+.fig-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.fig-head b{font-family:'Kanit';font-size:15.5px}
+.fig-tag{font-size:10.5px;font-weight:600;color:var(--violet);background:var(--violet-soft);border-radius:99px;padding:3px 10px;margin-left:auto}
+.fig-body{padding:14px 16px 6px;position:relative}
+.fig-cap{padding:10px 18px 14px;font-size:12.8px;color:var(--muted);border-top:1px dashed var(--line)}
+.simwrap{position:relative}
+.simsvg,.scene,.posture{width:100%;height:auto;display:block}
+.count-pop{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:'Kanit';font-weight:700;font-size:44px;color:var(--amber);text-shadow:0 2px 14px color-mix(in srgb,var(--amber) 55%,transparent);pointer-events:none;opacity:0}
+.count-pop.pop{animation:cpop .62s ease}
+@keyframes cpop{0%{opacity:0;transform:translateX(-50%) scale(.4)}25%{opacity:1;transform:translateX(-50%) scale(1.15)}70%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) scale(1)}}
+.sim-msg{display:flex;gap:10px;align-items:flex-start;font-size:13.8px;color:var(--ink-soft);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 16px 14px}
+.sim-msg .ic{margin-top:3px;color:var(--muted)}
+.sim-msg.ok{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 35%,transparent)}
+.sim-msg.ok .ic{color:var(--brand)}
+.sim-msg.bad{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.sim-msg.bad .ic{color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:0 16px 14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 0}
+.pills button{width:34px;height:34px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface2);font-family:'Kanit';font-weight:600;font-size:14px;color:var(--muted);transition:.18s}
+.pills button:hover{border-color:var(--amber);color:var(--amber)}
+.pills button.on{background:var(--amber);border-color:var(--amber);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--amber) 45%,transparent)}
+.step-panel{margin:10px 16px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 15px}
+.step-panel b{font-family:'Kanit';font-size:15px;color:var(--amber);display:block;margin-bottom:3px}
+.step-panel p{font-size:13.8px;margin:0}
+/* posture svg palette */
+.p-ground{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.p-leg,.p-leg2{fill:none;stroke:var(--ink-soft);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.p-leg2{opacity:.5}
+.p-shoe,.p-shoe2{stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.p-shoe2{opacity:.5}
+.p-shirt{fill:none;stroke:var(--teal);stroke-width:16;stroke-linecap:round}
+.p-head{fill:#e9b98c;stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1.5}
+.p-arm,.p-arm2{fill:none;stroke:var(--teal);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.p-arm2{opacity:.55}
+.p-spine{stroke-width:7;stroke-linecap:round;fill:none}
+.p-spine.ok{stroke:var(--brand)}.p-spine.warn{stroke:var(--amber)}.p-spine.bad{stroke:var(--red)}
+.p-load{fill:var(--amber-soft);stroke:var(--amber);stroke-width:2}
+.p-ltxt{font-size:12px;font-weight:600;fill:var(--amber);font-family:'Noto Sans Thai'}
+.p-cog{fill:var(--amber);stroke:var(--surface);stroke-width:2.5}
+.p-cogline{stroke:var(--amber);stroke-width:1.8;stroke-dasharray:4 4;opacity:.8}
+.p-cogtxt,.p-basetxt{font-size:11.5px;fill:var(--muted);font-family:'Noto Sans Thai'}
+.p-base{stroke-width:4;stroke-linecap:round;fill:none}
+.p-base.ok{stroke:var(--brand)}.p-base.bad{stroke:var(--red)}
+.p-twist{fill:none;stroke:var(--amber);stroke-width:3.5;stroke-linecap:round}
+.p-twistfill{fill:var(--amber)}
+.p-badtxt{font-size:13px;font-weight:700;fill:var(--red);font-family:'Kanit'}
+.p-zap{fill:var(--red);animation:zapblink .7s ease-in-out infinite alternate}
+@keyframes zapblink{from{opacity:1}to{opacity:.35}}
+.p-badge-ok{fill:var(--brand)}.p-badge-bad{fill:var(--red)}
+.p-badge-tick{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.p-anno-line{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:3 3;opacity:.75}
+.p-anno-dot{fill:var(--amber)}
+.p-anno-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.2}
+.p-anno-txt{font-size:12px;fill:var(--ink-soft);font-family:'Noto Sans Thai';font-weight:500}
+.sc-bed{fill:var(--surface2);stroke:var(--ink-soft);stroke-width:2}
+.sc-bedleg{fill:var(--ink-soft);opacity:.6}
+.sc-gown{fill:none;stroke:var(--blue);stroke-width:16;stroke-linecap:round}
+.sc-gownleg{fill:none;stroke:var(--blue);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.sc-skinarm{fill:none;stroke:#e9b98c;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.sc-wheel{fill:none;stroke:var(--ink-soft);stroke-width:6}
+.sc-hub{fill:var(--ink-soft)}
+.sc-seat{fill:var(--teal-soft);stroke:var(--teal);stroke-width:2}
+.sc-frame{stroke:var(--ink-soft);stroke-width:4}
+.sc-belt{stroke:#26313a;stroke-width:9;stroke-linecap:round}
+.sc-beltloop{fill:none;stroke:var(--amber);stroke-width:3}
+.sc-kneehl{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:4 3;animation:zapblink 1.1s ease-in-out infinite alternate}
+.sc-iv line{stroke:var(--blue);stroke-width:3}
+.sc-iv rect{fill:var(--blue-soft);stroke:var(--blue);stroke-width:2}
+.sc-iv .thin{stroke-width:1.6;stroke-dasharray:3 3}
+/* sim svg shared */
+.sim-lbl{font-size:14px;font-weight:600;fill:var(--ink-soft);font-family:'Kanit'}
+.sim-sub{font-size:11.5px;fill:var(--muted);font-family:'Noto Sans Thai'}
+.tv-bed{fill:var(--surface2);stroke:var(--ink-soft);stroke-width:2}
+.tv-bed.alt{fill:var(--teal-soft);stroke:var(--teal)}
+.tv-pillow{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5}
+.tv-body{fill:var(--brand-soft);stroke:var(--brand);stroke-width:2}
+.tv-body2{fill:var(--brand-soft);stroke:var(--brand);stroke-width:2}
+.tv-sheet{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.6;stroke-dasharray:5 4}
+.tv-board{fill:var(--amber-soft);stroke:var(--amber);stroke-width:2.5;opacity:0;transition:opacity .5s}
+.tv-board.on{opacity:1}
+.boardlbl{opacity:0;transition:opacity .5s}
+#tvBoard.on+.boardlbl{opacity:.85}
+.tv-iv line{stroke:var(--blue);stroke-width:3}
+.tv-iv rect{fill:var(--blue-soft);stroke:var(--blue);stroke-width:2}
+.tv-iv .thin{stroke-width:1.6;stroke-dasharray:3 3}
+.tv-iv.moved{transform:translate(70px,-24px)}
+.tv-lock rect{fill:var(--brand);stroke:none}
+.tv-lock path{fill:none;stroke:var(--brand);stroke-width:2.5}
+.tv-lock.ping{animation:lockping .9s ease}
+@keyframes lockping{0%{opacity:.2}45%{opacity:1}70%{opacity:.5}100%{opacity:1}}
+.rail{stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.rail.down{opacity:.28;stroke-dasharray:5 6}
+.rails line{stroke:var(--brand);stroke-width:5;stroke-linecap:round;opacity:0;transition:opacity .5s}
+.rails.up line{opacity:1}
+.tvstaff circle,.staff circle{fill:var(--teal);stroke:var(--surface);stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+.tvstaff text,.staff text{font-size:14px;font-weight:700;fill:#fff;font-family:'Kanit'}
+.tvstaff.leader circle,.staff.leader circle{fill:var(--amber)}
+.tvstaff.pull circle,.staff.pull circle{animation:pulse .55s ease infinite alternate}
+.staff.jerk circle{animation:jerk .45s ease 2}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.22)}}
+@keyframes jerk{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.hands{opacity:0;transition:opacity .4s}
+.hands.on{opacity:1}
+.hands path{stroke:var(--ink-soft);stroke-width:4;stroke-linecap:round;fill:none}
+.chin{opacity:0;transition:opacity .4s}
+.chin.on{opacity:1}
+.done{opacity:0;transition:opacity .5s}
+.done.on{opacity:1}
+.done-c{fill:var(--brand)}
+.done-t{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#teamPatient{transform:translate(320px,155px);transition:transform .9s cubic-bezier(.5,.05,.2,1)}
+#teamPatient.moved{transform:translate(348px,155px)}
+#teamPatient.jitter{animation:tjit .5s linear 3}
+@keyframes tjit{0%,100%{transform:translate(320px,155px)}25%{transform:translate(315px,151px)}50%{transform:translate(326px,159px)}75%{transform:translate(317px,158px)}}
+.ready #tvPatient,.ready #tvIV{transition:transform .9s cubic-bezier(.5,.05,.2,1)}
+.ready #pvPatient,.ready #pvWC,.ready #pvCarer,.ready #pvDone,.ready #pvCarerIn,.ready #pvKnees{transition:transform .8s cubic-bezier(.5,.05,.2,1)}
+/* pivot-turn demo */
+.pt-ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 6}
+.pt-arrow{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-dasharray:6 5}
+.pt-arrowhead{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pt-foot{fill:var(--ink-soft);opacity:.8}
+.pt-sh{fill:var(--teal)}
+#ptAll,#ptUp{transition:transform 1.1s cubic-bezier(.6,.05,.2,1);transform-box:fill-box;transform-origin:center}
+.pt-waist{fill:none;stroke:var(--red);stroke-width:4;opacity:0}
+.pt-waist.hurt{opacity:1;animation:zapblink .6s ease-in-out infinite alternate}
+/* pivot transfer sim */
+.edge{stroke:var(--amber);stroke-width:3;stroke-dasharray:7 5;opacity:.8}
+.arc{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:7 6;opacity:0;transition:opacity .4s}
+.arc.on{opacity:1}
+.wheel{fill:none;stroke:var(--ink-soft);stroke-width:5}
+.seat{fill:var(--teal-soft);stroke:var(--teal);stroke-width:2}
+.back{fill:var(--teal)}
+.foot{opacity:0;transition:opacity .4s}
+.foot.on{opacity:1}
+.foot rect{fill:var(--ink-soft)}
+.pv-lock rect{fill:var(--brand)}
+.pv-lock path{fill:none;stroke:var(--brand);stroke-width:2.2}
+.carer{opacity:0;transition:opacity .5s}
+.carer.on{opacity:1}
+.csh{fill:var(--teal)}
+.hand{fill:#e9b98c}
+.knees{opacity:0;transition:opacity .4s}
+.knees.on{opacity:1}
+.knees circle{fill:var(--amber)}
+.legs,.feet,.shoes{opacity:0;transition:opacity .4s}
+.legs.on,.feet.on,.shoes.on{opacity:1}
+.legs rect{fill:var(--blue);opacity:.8}
+.feet ellipse{fill:var(--ink-soft)}
+.shoes rect{fill:var(--brand)}
+.standring{fill:none;stroke:var(--brand);stroke-width:2.5;stroke-dasharray:4 4;opacity:0;transition:opacity .4s}
+.standring.on{opacity:1}
+.belt{fill:none;stroke:#26313a;stroke-width:5;opacity:0;transition:opacity .4s}
+.belt.on{opacity:1}
+.strongdot{fill:var(--brand)}
+.sit{opacity:0;transition:opacity .4s;fill:var(--amber);font-weight:600}
+.sit.on{opacity:1}
+.ts circle{fill:var(--teal);stroke:var(--surface);stroke-width:2.5;transition:.2s}
+.ts text{font-size:14px;font-weight:700;fill:#fff;font-family:'Kanit'}
+.ts.leader circle{fill:var(--amber)}
+.ts{cursor:pointer}
+.ts:hover circle,.ts.sel circle{stroke:var(--amber);stroke-width:4}
+.hint{font-size:12.5px;border-radius:10px;padding:7px 12px;margin:6px 0 10px}
+.hint.ok{background:var(--brand-soft);color:var(--brand-deep)}
+.hint.warn{background:var(--amber-soft);color:var(--amber)}
+.seg{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.seg-btn{padding:6px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);font-size:13px;font-weight:600;transition:.18s}
+.seg-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* lab */
+.lab-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:0}
+.lab-fig{padding:10px 8px 0 14px}
+.lab-ctl{border-left:1px dashed var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.slider-row{display:block}
+.sl-lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:2px}
+.sl-lbl b{font-size:12px;color:var(--brand-deep);font-weight:600}
+input[type=range]{width:100%;height:26px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--amber));opacity:.85}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--surface);border:3.5px solid var(--brand);margin-top:-6.5px;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);border-color:var(--amber)}
+input[type=range]::-moz-range-track{height:7px;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--amber))}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--surface);border:3.5px solid var(--brand)}
+.switch{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.switch input{position:absolute;opacity:0;width:0}
+.switch i{flex:none;width:42px;height:24px;border-radius:99px;background:var(--bg-soft);border:1.5px solid var(--line);position:relative;transition:.2s}
+.switch i::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch input:checked+i{background:var(--red-soft);border-color:var(--red)}
+.switch input:checked+i::after{left:20px;background:var(--red)}
+.switch input:focus-visible+i{outline:2.5px solid var(--blue);outline-offset:2px}
+.meters{padding:4px 16px 8px;display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.m-track{height:11px;border-radius:8px;background:var(--bg-soft);overflow:hidden}
+.m-fill{display:block;height:100%;border-radius:8px;transition:width .35s,background .35s}
+.m-fill.ok{background:linear-gradient(90deg,var(--brand),#5ad3a8)}
+.m-fill.warn{background:linear-gradient(90deg,var(--amber),var(--gold))}
+.m-fill.bad{background:linear-gradient(90deg,var(--red),#f5938b)}
+.meter b{font-family:'Kanit';text-align:right}
+.m-note{font-size:11px;color:var(--muted);padding:0 16px 6px}
+.verdict{display:flex;gap:10px;align-items:flex-start;margin:4px 16px 10px;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.verdict .ic{margin-top:3px}
+.verdict.ok{background:var(--brand-soft);color:var(--brand-deep)}
+.verdict.warn{background:var(--amber-soft);color:var(--amber)}
+.verdict.bad{background:var(--red-soft);color:var(--red)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.pchip{font-size:11.5px;font-weight:600;border-radius:99px;padding:3px 11px}
+.pchip.ok{background:var(--brand-soft);color:var(--brand-deep)}
+.pchip.no{background:var(--red-soft);color:var(--red)}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cmp-grid,.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.cmp .c-head{padding:10px 15px;font-weight:600;font-size:14px;font-family:'Kanit'}
+.cmp.bad .c-head{background:var(--red-soft);color:var(--red)}
+.cmp.ok .c-head{background:var(--brand-soft);color:var(--brand-deep)}
+.cmp .c-cap{padding:8px 15px 12px;font-size:12.5px;color:var(--muted)}
+/* 11 principles map */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.lg{font-size:12px;font-weight:600;border-radius:99px;padding:4px 13px;border:1.5px solid}
+.lg.g{background:var(--brand-soft);color:var(--brand-deep);border-color:var(--brand)}
+.lg.w{background:var(--surface);color:var(--ink-soft);border-color:var(--line)}
+.lg.o{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.map-card{display:flex;gap:11px;align-items:flex-start;text-align:left;border-radius:15px;padding:13px 15px;border:1.5px solid;transition:.2s;font-size:13.4px;line-height:1.55}
+.map-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.map-card b{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-family:'Kanit';font-size:15px;color:#fff}
+.map-card.g-green{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 40%,transparent);color:var(--ink-soft)}
+.map-card.g-green b{background:var(--brand)}
+.map-card.g-white{background:var(--surface);border-color:var(--line);color:var(--ink-soft)}
+.map-card.g-white b{background:var(--blue)}
+.map-card.g-orange{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 45%,transparent);color:var(--ink-soft)}
+.map-card.g-orange b{background:var(--amber)}
+.goal-card{margin-top:12px;text-align:center;font-family:'Kanit';font-weight:600;font-size:17px;background:linear-gradient(135deg,var(--brand),var(--teal));color:#fff;border-radius:15px;padding:15px;box-shadow:0 8px 24px color-mix(in srgb,var(--brand) 40%,transparent)}
+/* devices */
+.dev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.dev-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);transition:.22s;border-top:4px solid var(--amber)}
+.dev-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.dev-card h3{font-size:16.5px;margin-bottom:2px}
+.dev-card .d-th{font-size:12.5px;color:var(--amber);font-weight:600;display:block;margin-bottom:8px}
+.dev-card ul.list li{font-size:13.5px}
+.dev-ic{width:100%;height:74px;margin-bottom:10px}
+.role-list{display:grid;gap:7px;margin:12px 16px 14px;font-size:13.3px;color:var(--ink-soft)}
+.role-list span{display:flex;gap:9px;align-items:baseline}
+.role-list b{flex:none;width:24px;height:24px;border-radius:8px;background:var(--teal);color:#fff;display:inline-grid;place-items:center;font-size:12px;font-family:'Kanit';transform:translateY(4px)}
+.role-list b.lead{background:var(--amber)}
+/* safety + checklist */
+.danger-panel{background:var(--red-soft);border:1.5px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:var(--r);padding:20px;margin:14px 0}
+.danger-panel h3{color:var(--red);display:flex;gap:9px;align-items:center;margin:0 0 10px}
+.danger-panel ul.list li{font-size:14.2px}
+.ck-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.ck-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ck-head h3{margin:0;font-size:17px}
+.ck-head b{margin-left:auto;font-family:'Kanit';color:var(--brand-deep);background:var(--brand-soft);border-radius:99px;padding:3px 13px;font-size:13.5px}
+.ck-item{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:12px;cursor:pointer;transition:background .15s;font-size:14.3px;color:var(--ink-soft)}
+.ck-item:hover{background:var(--surface2)}
+.ck-item input{position:absolute;opacity:0;width:0}
+.ck-item .box{flex:none;width:23px;height:23px;border-radius:8px;border:2px solid var(--muted);margin-top:3px;position:relative;transition:.18s}
+.ck-item .box::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:.18s}
+.ck-item input:checked~.box{background:var(--brand);border-color:var(--brand)}
+.ck-item input:checked~.box::after{transform:rotate(45deg) scale(1)}
+.ck-item input:checked~span{color:var(--brand-deep);font-weight:600}
+.ck-item input:focus-visible~.box{outline:2.5px solid var(--blue);outline-offset:2px}
+.ck-done{position:relative;margin-top:12px;background:var(--brand-soft);border:1.5px solid var(--brand);color:var(--brand-deep);font-weight:600;border-radius:13px;padding:12px 16px;font-size:14.5px}
+.burst{position:absolute;left:24px;top:50%;pointer-events:none}
+.burst i{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0}
+.burst i:nth-child(1){background:var(--amber)}.burst i:nth-child(2){background:var(--brand)}.burst i:nth-child(3){background:var(--blue)}.burst i:nth-child(4){background:var(--red)}.burst i:nth-child(5){background:var(--violet)}.burst i:nth-child(6){background:var(--gold)}
+.burst.go i{animation:fly .9s ease-out forwards}
+.burst.go i:nth-child(1){--dx:-40px;--dy:-46px}.burst.go i:nth-child(2){--dx:10px;--dy:-60px}.burst.go i:nth-child(3){--dx:52px;--dy:-40px}.burst.go i:nth-child(4){--dx:-58px;--dy:-12px}.burst.go i:nth-child(5){--dx:66px;--dy:-6px}.burst.go i:nth-child(6){--dx:30px;--dy:-70px}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg)}}
+.ck-foot{margin-top:12px}
+/* takeaways / review / groups */
+.take5{display:grid;gap:11px;margin-top:14px}
+.t5{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--violet);border-radius:14px;padding:14px 17px;box-shadow:var(--shadow);transition:.2s}
+.t5:hover{transform:translateX(5px)}
+.t5 b.n{flex:none;font-family:'Kanit';font-size:23px;color:var(--violet);line-height:1.2}
+.t5 h3{margin:0 0 3px;font-size:15.5px}
+.t5 p{font-size:13.5px;margin:0}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:15px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+.acc-q{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:14px 17px;font-weight:600;font-size:14.8px;transition:background .15s}
+.acc-q:hover{background:var(--surface2)}
+.acc-q b{flex:none;width:28px;height:28px;border-radius:9px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-family:'Kanit';font-size:14px}
+.acc-q .chev{margin-left:auto;transition:transform .3s;color:var(--muted)}
+.acc.open .acc-q .chev{transform:rotate(90deg)}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc.open .acc-a{max-height:260px}
+.acc-a p{padding:0 17px 15px 57px;font-size:13.8px;color:var(--brand-deep);margin:0}
+.groups-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px;margin-top:14px}
+.group-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);transition:.2s;font-size:13.8px}
+.group-card:hover{transform:translateY(-3px);border-color:var(--violet)}
+.group-card b{display:block;font-family:'Kanit';color:var(--violet);font-size:13px;margin-bottom:3px}
+.thanks{background:linear-gradient(135deg,var(--violet-soft),var(--brand-soft));border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;margin-bottom:18px}
+.thanks h2{font-size:30px;margin-bottom:4px}
+.refs{list-style:none;counter-reset:r}
+.refs li{counter-increment:r;position:relative;padding:10px 14px 10px 46px;font-size:13.3px;color:var(--ink-soft);border-bottom:1px dashed var(--line)}
+.refs li::before{content:counter(r);position:absolute;left:10px;top:12px;width:24px;height:24px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-family:'Kanit';font-size:12px;color:var(--muted)}
+/* overview / exam */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:16px 0}
+.flow-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--fc);border-radius:15px;padding:15px;box-shadow:var(--shadow)}
+.flow-card h3{font-size:15px;color:var(--fc);margin:0 0 6px}
+.flow-card p{font-size:12.8px;margin:0}
+.flow-arrow{align-self:center;color:var(--muted)}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.ex-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}
+.ex-card h3{font-size:15.5px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.ex-card ul.list li{font-size:13.3px}
+.ex-card.hy{border-top:4px solid var(--amber)}
+.ex-card.must{border-top:4px solid var(--red)}
+.chain{font-size:13.3px;color:var(--ink-soft);background:var(--surface2);border-radius:11px;padding:9px 12px;margin-bottom:8px}
+.chain b{color:var(--brand-deep)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);margin:14px 0;background:var(--surface)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.3px;min-width:640px}
+.tbl th{font-family:'Kanit';font-weight:600;text-align:left;padding:12px 14px;background:var(--surface2);border-bottom:2px solid var(--line);font-size:13.5px}
+.tbl th:nth-child(2){color:var(--teal)}
+.tbl th:nth-child(3){color:var(--amber)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-soft);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.gloss-bar{display:flex;gap:10px;align-items:center;margin:14px 0}
+.gloss-bar input{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);padding:0 15px;font-size:14px;color:var(--ink)}
+.gloss-bar input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+.gloss-bar b{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow)}
+.g-en{font-family:'Kanit';font-weight:600;font-size:14.5px;color:var(--teal)}
+.g-th{font-size:12px;font-weight:600;color:var(--amber);margin-bottom:4px}
+.g-card p{font-size:12.8px;margin:0}
+footer{margin-top:70px;padding:22px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:15px;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px color-mix(in srgb,var(--brand) 50%,transparent);opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--amber)}
+/* modals */
+.scrim{position:fixed;inset:0;z-index:100;background:rgba(10,18,15,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);width:min(600px,100%);max-height:88vh;overflow:auto;animation:mup .3s ease}
+.modal.wide{width:min(760px,100%)}
+@keyframes mup{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.m-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:15px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.m-head b{font-family:'Kanit';font-size:17px}
+.m-head .ic{color:var(--brand)}
+.m-close{margin-left:auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted);transition:.18s}
+.m-close:hover{color:var(--red);border-color:var(--red);transform:rotate(90deg)}
+.m-body{padding:18px 20px 22px}
+.fc-wrap{perspective:1200px;margin-bottom:14px}
+.fc{position:relative;width:100%;height:290px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.1,.2,1);display:block}
+.fc.noT{transition:none!important}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;text-align:center}
+.fc-front{background:linear-gradient(135deg,#0b3b2e,#0e5a41);color:#f2f7f2;border:1px solid var(--brand)}
+.fc-back{background:linear-gradient(135deg,var(--amber-soft),var(--surface2));border:1.5px solid var(--amber);transform:rotateY(180deg);color:var(--ink)}
+.fc-face em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.fc-front em{color:var(--gold)}
+.fc-back em{color:var(--amber)}
+.fc-face>span{font-family:'Kanit';font-size:19px;font-weight:500;line-height:1.6}
+.fc-back>span{font-size:16px;font-family:'Noto Sans Thai';font-weight:500}
+.fc-face small{font-size:11.5px;opacity:.65}
+.fc-bar{height:6px;border-radius:6px;background:var(--bg-soft);overflow:hidden;margin-bottom:12px}
+.fc-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--amber));transition:width .3s}
+.fc-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fc-ctl .fc-count{margin-left:auto;font-family:'Kanit';font-size:14px;color:var(--muted)}
+.q-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.q-scorechip{display:inline-flex;align-items:center;gap:6px;color:var(--brand-deep);background:var(--brand-soft);border-radius:99px;padding:3px 12px}
+.q-scorechip .ic{width:14px;height:14px}
+.q-bar{height:7px;border-radius:7px;background:var(--bg-soft);overflow:hidden;margin-bottom:16px}
+.q-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--teal));transition:width .3s}
+.q-q{font-size:17.5px;margin-bottom:14px}
+.q-chs{display:grid;gap:9px}
+.q-ch{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-size:14px;background:var(--surface2);transition:.18s;color:var(--ink-soft)}
+.q-ch:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft);transform:translateX(4px)}
+.q-ch b{flex:none;width:27px;height:27px;border-radius:9px;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;font-family:'Kanit';font-size:13px}
+.q-ch.ok{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-deep);font-weight:600}
+.q-ch.ok b{background:var(--brand);border-color:var(--brand);color:#fff}
+.q-ch.bad{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.q-ch.bad b{background:var(--red);border-color:var(--red);color:#fff}
+.q-ch.dim{opacity:.5}
+.q-ch:disabled{cursor:default}
+.q-ex{margin-top:13px;border-radius:13px;padding:12px 15px;font-size:13.5px}
+.q-ex.ok{background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 35%,transparent)}
+.q-ex.bad{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.q-ex b{display:block;margin-bottom:3px}
+.q-ex.ok b{color:var(--brand-deep)}.q-ex.bad b{color:var(--red)}
+.q-ex p{margin:0;color:var(--ink-soft)}
+.q-next{margin-top:14px;display:flex;justify-content:flex-end}
+.q-result{text-align:center;padding:10px 0 4px}
+.q-ringwrap{position:relative;width:150px;margin:0 auto 12px}
+.q-ring{width:150px;height:150px}
+.qr-bg{fill:none;stroke:var(--bg-soft);stroke-width:11}
+.qr-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;transition:stroke-dasharray 1s ease}
+.qr-fg.ok{stroke:var(--brand)}.qr-fg.warn{stroke:var(--amber)}.qr-fg.bad{stroke:var(--red)}
+.q-score{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.q-score b{font-family:'Kanit';font-size:27px}
+.q-score span{font-size:12.5px;color:var(--muted)}
+.q-result h3{font-size:17px;margin-bottom:16px}
+.q-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+/* responsive */
+@media (max-width:1120px){.t-btn .lbl{display:none}.t-btn{padding:0 11px}}
+@media (max-width:920px){
+.only-m{display:grid}
+.side{transform:translateX(-105%);z-index:70;width:min(320px,86vw);background:var(--surface)}
+.side.open{transform:none;box-shadow:var(--shadow-lg)}
+.main{margin-left:0;padding:calc(var(--top-h) + 22px) 18px 50px}
+.b-txt small{display:none}
+.lab-grid{grid-template-columns:1fr}
+.lab-ctl{border-left:none;border-top:1px dashed var(--line)}
+.flow{grid-template-columns:1fr}
+.flow-arrow{transform:rotate(90deg);justify-self:center}
+}
+@media (max-width:640px){
+body{font-size:15.5px}
+.b-txt b{font-size:13px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.searchwrap kbd{display:none}
+#searchBox{padding-right:12px;font-size:13px}
+.risk-grid,.cmp-grid,.duo-grid,.ex-grid,.g-grid{grid-template-columns:1fr}
+.meter{grid-template-columns:110px 1fr 30px;font-size:12px}
+.hero h1{font-size:29px}
+.count-pop{font-size:32px}
+.ph-num{font-size:32px}
+.fc{height:320px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+html.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+<button id="menuBtn" class="icon-btn only-m" data-ic="menu" aria-label="เปิดสารบัญ"></button>
+<a class="brand" href="#sec-1" data-go="sec-1">
+<span class="b-cross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+<span class="b-txt"><b>เคลื่อนย้ายผู้ป่วยอย่างปลอดภัย</b><small>ตำราดิจิทัล · ทักษะการดูแลผู้ป่วย</small></span>
+</a>
+<div class="searchwrap">
+<span class="s-ic" data-ic="search"></span>
+<input id="searchBox" type="search" placeholder="ค้นหาในบทเรียน… เช่น ล็อกล้อ, Pivot, MSI" autocomplete="off" aria-label="ค้นหาในบทเรียน">
+<kbd>Ctrl K</kbd>
+<div id="searchDrop" class="s-drop" role="listbox"></div>
+</div>
+<nav class="t-actions">
+<button id="btnFlash" class="t-btn" data-open="flash" data-ic="cards" title="บัตรคำ"><span class="lbl">บัตรคำ</span></button>
+<button id="btnQuiz" class="t-btn" data-open="quiz" data-ic="quiz" title="แบบทดสอบ"><span class="lbl">แบบทดสอบ</span></button>
+<button id="btnGloss" class="t-btn" data-open="gloss" data-ic="book" title="อภิธานศัพท์"><span class="lbl">อภิธานศัพท์</span></button>
+<button id="themeBtn" class="icon-btn" aria-label="สลับธีม"></button>
+</nav>
+<div class="prog"><i id="readProg"></i></div>
+</header>
+
+<div id="sideScrim" class="side-scrim"></div>
+<aside id="side" class="side">
+<nav id="sideNav" class="s-nav" aria-label="สารบัญบทเรียน"></nav>
+<div class="s-foot"><div class="s-prog"><i id="sideProgFill"></i></div><span id="sideProgTxt">อ่านแล้ว 0%</span></div>
+</aside>
+
+<main id="main" class="main"><div class="wrap">
+
+<div class="part-head p1" id="part-1"><span class="ph-num">01</span><div class="ph-txt"><b>ทำไมต้องเคลื่อนย้ายอย่างถูกหลัก</b><span>ความเสี่ยง · คำศัพท์สำคัญ · สไลด์ 1–5</span></div><i class="ph-line"></i></div>
+
+<section class="sec hero rv" id="sec-1" data-n="01" data-t="หน้าปก · ภาพรวมบทเรียน" data-p="1">
+<div class="hero-in">
+<div class="h-chips"><span class="h-chip">สื่อประกอบการสอน · วิชาทักษะการดูแลผู้ป่วย (Patient Care Skills)</span><span class="h-chip alt">Safe Patient Handling</span></div>
+<h1>การเคลื่อนย้ายผู้ป่วย<span class="h-em">อย่างปลอดภัย</span></h1>
+<p class="h-sub">หลักการ 11 ข้อ · กลศาสตร์ร่างกาย (Body Mechanics) · เทคนิคการย้ายผู้ป่วยด้วยอุปกรณ์ช่วยผ่อนแรง — เพื่อความปลอดภัยทั้งผู้ป่วยและผู้ปฏิบัติงาน</p>
+<div class="h-meta"><span>👨‍🏫 ผู้สอน · นายบุญชัย นิตยสุภาภรณ์</span><span>22 สไลด์ · 5 ส่วน</span><span>11 หลักการ · 6 คำศัพท์ · 2 เทคนิคการย้าย</span></div>
+<div class="h-fig">
+<svg viewBox="0 0 720 250" class="herosvg" role="img" aria-label="การย้ายผู้ป่วยจากเตียงไปเปลนอนอย่างปลอดภัย">
+<rect x="50" y="120" width="230" height="64" rx="10" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+<rect x="58" y="130" width="30" height="44" rx="6" fill="rgba(255,255,255,.22)"/>
+<circle cx="112" cy="152" r="12" fill="#f2c9a0"/>
+<rect x="130" y="140" width="128" height="26" rx="13" fill="#7fd4b8"/>
+<rect x="455" y="132" width="215" height="52" rx="10" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+<circle cx="492" cy="196" r="11" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3"/>
+<circle cx="634" cy="196" r="11" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3"/>
+<path d="M300,108 C355,58 420,58 468,108" fill="none" stroke="#f5b04c" stroke-width="3.5" stroke-dasharray="9 8" class="dashmove"/>
+<path d="M456,96l14,12l-18,4" fill="none" stroke="#f5b04c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="340" y="18" width="42" height="42" rx="11" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+<path d="M356 27h10v9h9v10h-9v9h-10v-9h-9v-10h9z" fill="#ffd166" class="crosspulse"/>
+<text x="165" y="216" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="15">เตียง</text>
+<text x="562" y="226" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="15">เปลนอน</text>
+<text x="384" y="86" text-anchor="middle" fill="#f5b04c" font-size="15" font-weight="600">เลื่อน ดีกว่า ยก</text>
+</svg>
+</div>
+<div class="h-cta">
+<button class="btn amber" id="heroStart" data-go="sec-2" data-ic="right"><span>เริ่มอ่านบทเรียน</span></button>
+<button class="btn ghostlight" id="heroLab" data-go="sec-10" data-ic="move"><span>ลองแบบจำลองกลศาสตร์ร่างกาย</span></button>
+<button class="btn ghostlight" id="heroQuiz" data-open="quiz" data-ic="quiz"><span>ทำแบบทดสอบ 10 ข้อ</span></button>
+</div>
+</div>
+</section>
+
+<section class="sec rv" id="sec-2" data-n="02" data-t="วัตถุประสงค์การเรียนรู้" data-p="1">
+<div class="s-kicker"><b>สไลด์ 02</b> วัตถุประสงค์</div>
+<h2>วัตถุประสงค์การเรียนรู้</h2>
+<p>เมื่อจบบทเรียนนี้ ผู้เรียนสามารถ…</p>
+<div class="obj-grid">
+<div class="obj"><b class="num">1</b><h3>อธิบาย Body Mechanics (กลศาสตร์ร่างกาย)</h3><p>บอกความหมายของกลศาสตร์ร่างกาย และเหตุผลที่ต้องใช้ขณะเคลื่อนย้ายผู้ป่วย</p></div>
+<div class="obj"><b class="num">2</b><h3>บอกหลักการ 11 ข้อ</h3><p>ระบุหลักการเคลื่อนย้ายผู้ป่วยได้ครบ ตั้งแต่การประเมินก่อนย้ายจนถึงหลังย้ายเสร็จ</p></div>
+<div class="obj"><b class="num">3</b><h3>เลือกอุปกรณ์ช่วยได้เหมาะสม</h3><p>ใช้ Slide board (แผ่นรองเลื่อน), Draw sheet (ผ้าขวางเตียง) และ Transfer belt (เข็มขัดพยุงตัว) ได้ถูกต้องตามสภาพผู้ป่วย</p></div>
+<div class="obj"><b class="num">4</b><h3>สาธิตการย้ายผู้ป่วย</h3><p>ย้ายผู้ป่วยจากเตียงไปเปลนอน และจากเตียงไปรถเข็นได้อย่างปลอดภัย</p></div>
+</div>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>ประเด็นสำคัญ:</b> ต้องเข้าใจทั้งภาคทฤษฎี (กลศาสตร์ร่างกายและหลัก 11 ข้อ) และภาคปฏิบัติ (การเลือกอุปกรณ์และการสาธิตย้ายผู้ป่วย)</span></div>
+</section>
+
+<section class="sec rv" id="sec-3" data-n="03" data-t="สารบัญ · วันนี้เรียนอะไรบ้าง" data-p="1">
+<div class="s-kicker"><b>สไลด์ 03</b> สารบัญ</div>
+<h2>วันนี้เราจะเรียนอะไรบ้าง</h2>
+<p>โครงสร้างบทเรียน 5 ส่วน เรียงตามลำดับการทำงานจริง — แตะที่หัวข้อเพื่อกระโดดไปยังส่วนนั้น</p>
+<div class="toc">
+<button class="toc-row" style="--tc:var(--teal)" data-go="part-1"><b>01</b><span><span class="tt">ทำไมต้องเคลื่อนย้ายอย่างถูกหลัก</span><span class="td">ความเสี่ยงต่อผู้ป่วยและผู้ปฏิบัติงาน · คำศัพท์สำคัญ</span></span><span data-ic="right"></span></button>
+<button class="toc-row" style="--tc:var(--brand)" data-go="part-2"><b>02</b><span><span class="tt">ก่อนเคลื่อนย้าย (หลักข้อ 1–4)</span><span class="td">ประเมินผู้ป่วย · สื่อสาร · เตรียมสถานที่และล็อกล้อ · ทำงานเป็นทีม</span></span><span data-ic="right"></span></button>
+<button class="toc-row" style="--tc:var(--blue)" data-go="part-3"><b>03</b><span><span class="tt">กลศาสตร์ร่างกายขณะยก (หลักข้อ 5–10)</span><span class="td">ฐานรองรับ · จุดศูนย์ถ่วง · แนวหลังตรง · กล้ามเนื้อมัดใหญ่ · ชิดตัว · ไม่บิดเอว</span></span><span data-ic="right"></span></button>
+<button class="toc-row" style="--tc:var(--amber)" data-go="part-4"><b>04</b><span><span class="tt">อุปกรณ์และเทคนิคการย้าย (หลักข้อ 11)</span><span class="td">อุปกรณ์ช่วยผ่อนแรง · เตียง → เปลนอน · เตียง → รถเข็น · หลังย้ายเสร็จ</span></span><span data-ic="right"></span></button>
+<button class="toc-row" style="--tc:var(--violet)" data-go="part-5"><b>05</b><span><span class="tt">สรุปและทบทวน</span><span class="td">Key Takeaways · คำถามท้ายบท · งานกลุ่ม · เอกสารอ้างอิง</span></span><span data-ic="right"></span></button>
+</div>
+</section>
+
+<section class="sec rv" id="sec-4" data-n="04" data-t="การเคลื่อนย้ายคืองานเสี่ยงสูง" data-p="1">
+<div class="s-kicker"><b>สไลด์ 04</b> ส่วนที่ 1</div>
+<h2>การเคลื่อนย้ายผู้ป่วยทุกครั้ง คืองานเสี่ยงสูง</h2>
+<p>การจัดท่า การย้าย และการพยุงเดิน ล้วนเป็นงานเสี่ยงสูง (High-risk task) ที่ก่ออันตรายได้<strong>ทั้งสองฝ่าย</strong></p>
+<div class="risk-grid">
+<div class="risk r-patient"><h3><span data-ic="alert"></span>เสี่ยงต่อผู้ป่วย</h3>
+<ul class="list red">
+<li>พลัดตก หกล้ม ระหว่างย้าย</li>
+<li>สายน้ำเกลือ ท่อระบาย หรือสายสวนหลุดจากการดึงรั้ง</li>
+<li>ผิวหนังถลอกจากการลากถูกับพื้นผิว (แรงเสียดทาน · Friction)</li>
+<li>ปวดมากขึ้น หรือกระดูกที่หักเคลื่อน (Displacement)</li>
+</ul></div>
+<div class="risk r-staff"><h3><span data-ic="alert"></span>เสี่ยงต่อผู้ปฏิบัติงาน</h3>
+<ul class="list amber">
+<li><strong>MSI (Musculoskeletal Injury)</strong> — บาดเจ็บกล้ามเนื้อ เอ็น ข้อต่อ เส้นประสาท</li>
+<li>หลังส่วนล่าง (Lower back) รับภาระมากที่สุด จึงบาดเจ็บง่ายที่สุด</li>
+<li>เกิดจากท่าทางผิด ออกแรงมาก และทำซ้ำ ๆ</li>
+<li>MSI คืออันตรายต่อสุขภาพจากการทำงานที่พบบ่อยที่สุดในบุคลากรสุขภาพ</li>
+</ul></div>
+</div>
+<span class="kw">คีย์เวิร์ด: Safe Patient Handling (การเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย)</span>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>Key Takeaway:</b> ใช้หลัก Body Mechanics (กลศาสตร์ร่างกาย) ที่ถูกต้อง ป้องกันได้ทั้งผู้ป่วยและตัวเรา</span></div>
+</section>
+
+<section class="sec rv" id="sec-5" data-n="05" data-t="คำศัพท์สำคัญ 6 คำ (Key Terms)" data-p="1">
+<div class="s-kicker"><b>สไลด์ 05</b> Key Terms</div>
+<h2>6 คำที่ต้องรู้ก่อนเริ่มย้ายผู้ป่วย</h2>
+<p>แตะที่บัตรคำศัพท์เพื่อเปิดอภิธานศัพท์พร้อมคำค้นหานั้นทันที</p>
+<div class="term-grid">
+<button class="term-card" data-term="Body Mechanics"><span class="t-en">Body Mechanics</span><span class="t-th">กลศาสตร์ร่างกาย</span><p>การใช้กล้ามเนื้อ กระดูก และระบบประสาทอย่างประสานกัน เพื่อทรงตัวและป้องกันการบาดเจ็บ</p></button>
+<button class="term-card" data-term="Base of Support"><span class="t-en">Base of Support</span><span class="t-th">ฐานรองรับน้ำหนัก</span><p>พื้นที่ระหว่างเท้าทั้งสองข้าง ยิ่งกว้างพอดี ยิ่งทรงตัวได้มั่นคง</p></button>
+<button class="term-card" data-term="Center of Gravity"><span class="t-en">Center of Gravity</span><span class="t-th">จุดศูนย์ถ่วง</span><p>จุดที่น้ำหนักตัวรวมอยู่ ยิ่งต่ำและอยู่ในฐานรองรับ ยิ่งไม่เสียหลัก</p></button>
+<button class="term-card" data-term="Body Alignment"><span class="t-en">Body Alignment</span><span class="t-th">แนวลำตัว</span><p>ศีรษะ กระดูกสันหลัง สะโพก และเท้า อยู่ในแนวตรงตามธรรมชาติ</p></button>
+<button class="term-card" data-term="MSI"><span class="t-en">MSI</span><span class="t-th">บาดเจ็บระบบกล้ามเนื้อและกระดูก</span><p>Musculoskeletal Injury เช่น ข้อเคล็ด กล้ามเนื้อตึงหรืออักเสบจากการทำงาน</p></button>
+<button class="term-card" data-term="Transfer Aids"><span class="t-en">Transfer Aids</span><span class="t-th">อุปกรณ์ช่วยเคลื่อนย้าย</span><p>เช่น Slide board, Draw sheet, Transfer belt ช่วยให้ “เลื่อน” แทน “ยก”</p></button>
+</div>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>ประเด็นสำคัญ:</b> ความสัมพันธ์ของ Base of Support, Center of Gravity และ Body Alignment คือรากฐานของการป้องกัน MSI</span></div>
+</section>
+
+<div class="part-head p2" id="part-2"><span class="ph-num">02</span><div class="ph-txt"><b>ก่อนเคลื่อนย้าย · หลักการข้อ 1–4</b><span>ประเมิน · สื่อสาร · เตรียมพร้อม · ทีมงาน · สไลด์ 6–9</span></div><i class="ph-line"></i></div>
+
+<section class="sec rv" id="sec-6" data-n="06" data-t="หลักข้อ 1–2 · ประเมินก่อน สื่อสารก่อน" data-p="2">
+<div class="s-kicker"><b>สไลด์ 06</b> หลักข้อ 1–2</div>
+<h2>ประเมินก่อน สื่อสารก่อน</h2>
+<div class="prin"><span class="p-num">1</span><div><h3>ประเมินสภาพผู้ป่วย (Patient Assessment)</h3>
+<ul class="list">
+<li>ระดับความรู้สึกตัว และความเข้าใจคำสั่ง</li>
+<li>สัญญาณชีพ (Vital signs) และอาการปวด</li>
+<li>ข้อจำกัด: กระดูกหัก แผลผ่าตัด ท่อระบาย สายน้ำเกลือ</li>
+<li>น้ำหนัก ส่วนสูง และกำลังกล้ามเนื้อแขนขา</li>
+<li>ช่วยเหลือตัวเองได้มากน้อยเพียงใด — เพื่อตัดสินใจจำนวนผู้ช่วยและอุปกรณ์ที่ต้องใช้</li>
+</ul></div></div>
+<div class="prin"><span class="p-num">2</span><div><h3>อธิบายและขอความร่วมมือ</h3>
+<ul class="list">
+<li>บอกว่าจะย้ายไปที่ไหน และย้ายอย่างไร</li>
+<li>ลดความวิตกกังวล เปิดโอกาสให้ผู้ป่วยถามคำถาม</li>
+<li>ชวนให้ออกแรงช่วยเท่าที่ทำได้ (ลดภาระผู้ย้าย)</li>
+<li>สอนท่าช่วย เช่น ก้มคางชิดอก วางมือไว้บนอก</li>
+</ul></div></div>
+<span class="kw">คีย์เวิร์ด: Patient Assessment (การประเมินผู้ป่วย)</span>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>Key Takeaway:</b> ประเมินใหม่ทุกครั้งก่อนย้าย เพราะสภาพผู้ป่วยเปลี่ยนได้ตลอด</span></div>
+</section>
+
+<section class="sec rv" id="sec-7" data-n="07" data-t="ภาพประกอบ · การช่วยพยุงผู้ป่วย" data-p="2">
+<div class="s-kicker"><b>สไลด์ 07</b> ภาพประกอบ</div>
+<h2>หลักการช่วยพยุงในผู้ป่วยที่พอช่วยเหลือตนเองได้</h2>
+<div class="fig-card">
+<div class="fig-head"><span data-ic="heart"></span><b>การช่วยพยุงที่ขอบเตียง</b><span class="fig-tag">แบบจำลองเชิงแนวคิดจากภาพถ่าย</span></div>
+<div class="fig-body"><div id="figAssist"></div></div>
+<div class="fig-cap">แบบจำลองเชิงแนวคิดจากสไลด์ภาพ: บุคลากรโน้มตัวเข้าใกล้ ใช้มือจับประคองบริเวณแขนของหญิงสูงอายุที่นั่งขอบเตียง โดยยืนแยกเท้าสร้างฐานรองรับที่มั่นคง และหันหน้าเข้าหาผู้ป่วย</div>
+</div>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>ประเด็นสำคัญ:</b> เป็นการประยุกต์หลักการประเมิน สื่อสาร และช่วยพยุง ในผู้ป่วยที่ออกแรงช่วยได้บางส่วน</span></div>
+</section>
+
+<section class="sec rv" id="sec-8" data-n="08" data-t="หลักข้อ 3–4 · เตรียมพร้อม + ทีมงาน" data-p="2">
+<div class="s-kicker"><b>สไลด์ 08</b> หลักข้อ 3–4</div>
+<h2>เตรียมให้พร้อม แล้วทำงานเป็นทีม</h2>
+<div class="prin"><span class="p-num">3</span><div><h3>เตรียมสถานที่และอุปกรณ์</h3>
+<ul class="list">
+<li>เคลียร์สิ่งกีดขวางตามเส้นทาง</li>
+<li>ปรับเตียงสูง<strong>ระดับเอวของคนที่เตี้ยที่สุดในทีม</strong></li>
+<li>เตียงกับเปลเสมอกัน หรือปลายทางต่ำกว่าเล็กน้อย (ใช้แรงโน้มถ่วงช่วย)</li>
+<li><strong>ล็อกล้อ</strong> เตียง เปล และรถเข็น ทุกครั้ง</li>
+</ul></div></div>
+<div class="prin"><span class="p-num">4</span><div><h3>ขอความช่วยเหลือ ทำงานเป็นทีม</h3>
+<ul class="list">
+<li>ผู้ป่วยช่วยตัวเองไม่ได้หรือน้ำหนักมาก ใช้ผู้ช่วย 2–4 คนขึ้นไป</li>
+<li>กำหนด “ผู้นำ” (Leader) 1 คน เป็นคนให้สัญญาณ</li>
+<li>ทุกคนออกแรงพร้อมกันเมื่อนับถึง 3 — <strong>1 · 2 · 3 ยก!</strong></li>
+</ul></div></div>
+<div class="fig-card">
+<div class="fig-head"><span data-ic="move"></span><b>ทดลอง: จังหวะทีมสำคัญอย่างไร</b><span class="fig-tag">แบบจำลองโต้ตอบได้</span></div>
+<div class="fig-body"><div id="teamFig" class="simwrap"></div><div id="teamCount" class="count-pop" aria-live="polite"></div></div>
+<div class="ctl">
+<button id="teamGood" class="btn sm" data-ic="play" data-fill><span>นับ 1-2-3 พร้อมกัน ✓</span></button>
+<button id="teamBad" class="btn dangerbtn sm" data-ic="alert"><span>ต่างคนต่างยก ✗</span></button>
+<button id="teamReset" class="btn ghost sm" data-ic="reset"><span>รีเซ็ต</span></button>
+</div>
+<div id="teamMsg" class="sim-msg" aria-live="polite"></div>
+<div class="fig-cap">แบบจำลองมุมมองด้านบน: ทีม 4 คนรอบเตียง มีผู้นำ 1 คนที่หัวเตียง — เปรียบเทียบการออกแรงพร้อมกันกับการต่างคนต่างยก</div>
+</div>
+<span class="kw">คีย์เวิร์ด: Lock the Brakes (การล็อกล้อ)</span>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>Key Takeaway:</b> ถ้าประเมินแล้วเกินกำลัง ห้ามย้ายผู้ป่วยตามลำพัง</span></div>
+</section>
+
+<section class="sec rv" id="sec-9" data-n="09" data-t="ภาพประกอบ · ทีมเคลื่อนย้ายจริง" data-p="2">
+<div class="s-kicker"><b>สไลด์ 09</b> ภาพประกอบ</div>
+<h2>แล้วทำงานเป็นทีม — สถานการณ์จริง</h2>
+<div class="fig-card">
+<div class="fig-head"><span data-ic="heart"></span><b>ทีมเคลื่อนย้ายรอบเตียง (6–7 คน)</b><span class="fig-tag">แบบจำลองเชิงแนวคิดจากภาพถ่าย</span></div>
+<div class="fig-body"><div id="teamScene"></div></div>
+<div id="teamRoleMsg" class="sim-msg"><span>แตะที่สมาชิกทีมหมายเลข 1–6 ในแผนภาพเพื่อดูบทบาทของแต่ละตำแหน่ง</span></div>
+<div class="fig-cap">แบบจำลองเชิงแนวคิดจากภาพเหตุการณ์จริง: ทีมพยาบาลและเจ้าหน้าที่ชุดปฏิบัติการฉุกเฉิน (1669 โรงพยาบาลบางปะหัน และเจ้าหน้าที่กู้ภัย) ประมาณ 6–7 คน ยืนล้อมรอบเตียงทั้งหัวเตียงและข้างทั้งสองฝั่ง เพื่อร่วมกันเคลื่อนย้ายผู้ป่วยที่มีสายน้ำเกลือและอุปกรณ์ทางการแพทย์</div>
+</div>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>ประเด็นสำคัญ:</b> ผู้ป่วยอาการหนัก น้ำหนักมาก หรือมีอุปกรณ์หลายชนิด ต้องอาศัยทีมที่ประสานงานอย่างดี</span></div>
+</section>
+
+<div class="part-head p3" id="part-3"><span class="ph-num">03</span><div class="ph-txt"><b>กลศาสตร์ร่างกายขณะยก · หลักการข้อ 5–10</b><span>Body Mechanics · สไลด์ 10–13</span></div><i class="ph-line"></i></div>
+
+<section class="sec rv" id="sec-10" data-n="10" data-t="หลักข้อ 5–6 + ห้องทดลองกลศาสตร์ร่างกาย" data-p="3">
+<div class="s-kicker"><b>สไลด์ 10</b> หลักข้อ 5–6</div>
+<h2>ฐานกว้าง จุดศูนย์ถ่วงต่ำ = ทรงตัวมั่นคง</h2>
+<div class="prin blue"><span class="p-num">5</span><div><h3>จัดฐานการยืนให้มั่นคง (Base of Support)</h3>
+<ul class="list"><li>ยืนแยกเท้ากว้างประมาณช่วงไหล่ เท้าข้างหนึ่งก้าวไปข้างหน้าเล็กน้อยในทิศทางที่จะย้าย</li><li>เพิ่มพื้นที่ฐานรองรับ ถ่ายเทน้ำหนักสมดุล ป้องกันเสียการทรงตัว</li></ul></div></div>
+<div class="prin blue"><span class="p-num">6</span><div><h3>ลดจุดศูนย์ถ่วงให้ต่ำลง (Center of Gravity)</h3>
+<ul class="list"><li><strong>ย่อเข่าและสะโพกลง แทนการก้มหลัง</strong></li><li>ดึงจุดศูนย์ถ่วงให้ใกล้พื้น และอยู่ระดับใกล้เคียงกับผู้ป่วย</li></ul></div></div>
+<div class="fig-card" id="labCard">
+<div class="fig-head"><span data-ic="move"></span><b>ห้องทดลองกลศาสตร์ร่างกาย · ปรับท่าแล้วดูผลทันที (ครอบคลุมข้อ 5–10)</b><span class="fig-tag">แบบจำลองโต้ตอบได้</span></div>
+<div class="lab-grid">
+<div class="lab-fig"><div id="labFig"></div>
+<div class="meters">
+<div class="meter"><span>ความมั่นคงทรงตัว</span><div class="m-track"><i id="labStabFill" class="m-fill ok"></i></div><b id="labStabVal">100</b></div>
+<div class="meter"><span>แรงกดหลังส่วนล่าง</span><div class="m-track"><i id="labLoadFill" class="m-fill ok"></i></div><b id="labLoadVal">14</b></div>
+</div>
+<p class="m-note">* คะแนนเชิงแนวคิดเพื่อเปรียบเทียบท่าทาง ไม่ใช่ค่าทางการแพทย์ — จุดสีส้มคือจุดศูนย์ถ่วง เส้นใต้เท้าคือฐานรองรับ</p>
+<div id="labVerdict" class="verdict ok" aria-live="polite"></div>
+<div id="labChips" class="pchips"></div>
+</div>
+<div class="lab-ctl">
+<label class="slider-row"><span class="sl-lbl">ความกว้างฐานยืน (ข้อ 5) <b id="labSv"></b></span><input type="range" id="labS" min="0" max="100" value="56" aria-label="ความกว้างฐานยืน"></label>
+<label class="slider-row"><span class="sl-lbl">ย่อเข่า-สะโพก (ข้อ 6) <b id="labKv"></b></span><input type="range" id="labK" min="0" max="100" value="65" aria-label="ย่อเข่า"></label>
+<label class="slider-row"><span class="sl-lbl">มุมก้มหลัง (ข้อ 7) <b id="labBv"></b></span><input type="range" id="labB" min="0" max="65" value="8" aria-label="มุมก้มหลัง"></label>
+<label class="slider-row"><span class="sl-lbl">ระยะภาระจากตัว (ข้อ 9) <b id="labDv"></b></span><input type="range" id="labD" min="0" max="100" value="16" aria-label="ระยะภาระจากตัว"></label>
+<label class="switch"><input type="checkbox" id="labT"><i></i><span>บิดเอวขณะยก (ข้อ 10 — ห้ามทำ)</span></label>
+<div class="preset-row">
+<button id="labGood" class="btn sm">ท่าถูกต้องตามหลัก</button>
+<button id="labBad" class="btn warnbtn sm">ท่าก้มหลัง (ผิด)</button>
+<button id="labWorst" class="btn dangerbtn sm">ก้ม + บิด (อันตรายสุด)</button>
+<button id="labReset" class="btn ghost sm" data-ic="reset"><span>รีเซ็ต</span></button>
+</div>
+</div>
+</div>
+<div class="fig-cap">เลื่อนสไลเดอร์เพื่อปรับท่า — รูปคน จุดศูนย์ถ่วง ฐานรองรับ แถบคะแนน และเช็กลิสต์หลัก 5 ข้อจะเปลี่ยนตามทันที พร้อมปุ่มท่าสำเร็จรูปให้เปรียบเทียบ</div>
+</div>
+<span class="kw">คีย์เวิร์ด: Base of Support (ฐานรองรับน้ำหนัก) · Center of Gravity (จุดศูนย์ถ่วง)</span>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>Key Takeaway:</b> ย่อเข่า ไม่ใช่ก้มหลัง</span></div>
+</section>
+
+<section class="sec rv" id="sec-11" data-n="11" data-t="หลักข้อ 7–8 · หลังตรง ใช้กล้ามเนื้อมัดใหญ่" data-p="3">
+<div class="s-kicker"><b>สไลด์ 11</b> หลักข้อ 7–8</div>
+<h2>หลังตรง และใช้กล้ามเนื้อมัดใหญ่</h2>
+<div class="prin blue"><span class="p-num">7</span><div><h3>รักษาแนวกระดูกสันหลังให้ตรง (Body Alignment)</h3>
+<ul class="list"><li>รักษาแนวศีรษะ คอ และหลังให้ตรงตามธรรมชาติ ไม่ก้มหลังงอโค้ง</li></ul></div></div>
+<div class="prin blue"><span class="p-num">8</span><div><h3>ใช้กล้ามเนื้อมัดใหญ่ในการออกแรง</h3>
+<ul class="list"><li>เกร็งกล้ามเนื้อหน้าท้อง (Core muscles) พยุงกระดูกสันหลัง แล้วใช้<strong>ต้นขา สะโพก และแขนท่อนบน</strong>ออกแรง</li><li>เลี่ยงการใช้หลังส่วนล่างรับน้ำหนักตรง ๆ — เสี่ยงปวดหลังเรื้อรังและหมอนรองกระดูกเคลื่อน</li></ul></div></div>
+<div class="cmp-grid">
+<div class="cmp bad"><div class="c-head">✗ ไม่ถูกต้อง: ก้มหลัง ขาเหยียด</div><div id="cmpBad"></div><div class="c-cap">หลังส่วนล่างรับแรงทั้งหมด (สัญลักษณ์สายฟ้า) เสี่ยงปวดหลังและหมอนรองกระดูก — ภาระอยู่ห่างตัว</div></div>
+<div class="cmp ok"><div class="c-head">✓ ถูกต้อง: ย่อเข่า หลังตรง ใช้แรงขา</div><div id="cmpOk"></div><div class="c-cap">เกร็งหน้าท้อง ใช้ต้นขา สะโพก และแขนท่อนบนออกแรง — ถือภาระชิดลำตัว</div></div>
+</div>
+<span class="kw">คีย์เวิร์ด: Body Alignment (แนวลำตัว)</span>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>Key Takeaway:</b> ให้ขาทำงาน อย่าให้หลังทำงาน</span></div>
+</section>
+
+<section class="sec rv" id="sec-12" data-n="12" data-t="หลักข้อ 9–10 · ชิดตัว + Pivot Turn" data-p="3">
+<div class="s-kicker"><b>สไลด์ 12</b> หลักข้อ 9–10</div>
+<h2>ชิดตัวไว้ และหมุนด้วยเท้า ไม่ใช่เอว</h2>
+<div class="prin blue"><span class="p-num">9</span><div><h3>ดึงผู้ป่วยเข้าชิดลำตัว</h3>
+<ul class="list"><li>น้ำหนักยิ่งใกล้จุดศูนย์ถ่วงของเรา (ลดแขนของโมเมนต์แรง) แรงกดต่อกระดูกสันหลังยิ่งน้อย</li></ul></div></div>
+<div class="prin blue"><span class="p-num">10</span><div><h3>ไม่บิดเอวขณะยก — ใช้ Pivot Turn</h3>
+<ul class="list"><li>เปลี่ยนทิศทางด้วย<strong>การก้าวเท้าหมุนไปพร้อมกันทั้งตัว (Pivot)</strong> ให้ไหล่ สะโพก และเท้าหันไปทางเดียวกันเสมอ</li></ul></div></div>
+<div class="duo-grid">
+<div class="cmp ok"><div class="c-head">✓ ถูกต้อง: ใกล้ตัว</div><div id="nearFig"></div><div class="c-cap">หลังตรง ไม่มีแรงเครียดที่หลังส่วนล่าง</div></div>
+<div class="cmp bad"><div class="c-head">✗ ไม่ถูกต้อง: ห่างตัว</div><div id="farFig"></div><div class="c-cap">แขนยื่นยาว แรงกดที่หลังเพิ่มมาก (สายฟ้า)</div></div>
+</div>
+<div class="fig-card">
+<div class="fig-head"><span data-ic="reset"></span><b>ทดลอง: Pivot Turn vs บิดเอว (มุมมองด้านบน)</b><span class="fig-tag">แบบจำลองโต้ตอบได้</span></div>
+<div class="fig-body"><div id="ptFig" class="simwrap"></div></div>
+<div class="ctl">
+<button id="ptGood" class="btn sm" data-ic="check"><span>หมุนถูก: ก้าวเท้า (Pivot)</span></button>
+<button id="ptBad" class="btn dangerbtn sm" data-ic="alert"><span>หมุนผิด: บิดเอว</span></button>
+<button id="ptReset" class="btn ghost sm" data-ic="reset"><span>รีเซ็ต</span></button>
+</div>
+<div id="ptMsg" class="sim-msg" aria-live="polite"></div>
+<div class="fig-cap">รูปคนมุมมองด้านบน: บทบาทของเท้าและไหล่ — โหมดถูกต้องทั้งตัวหมุนพร้อมกัน โหมดผิดไหล่หมุนแต่เท้าอยู่กับที่ เกิดแรงบิดที่เอว (วงแดง)</div>
+</div>
+<span class="kw">คีย์เวิร์ด: Pivot Turn (การก้าวเท้าหมุนตัว)</span>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>Key Takeaway:</b> ก้มบิดพร้อมกัน คือท่าที่อันตรายที่สุดต่อหลัง</span></div>
+</section>
+
+<section class="sec rv" id="sec-13" data-n="13" data-t="ภาพรวมหลักการ 11 ข้อ" data-p="3">
+<div class="s-kicker"><b>สไลด์ 13</b> ภาพรวม</div>
+<h2>หลักการเคลื่อนย้ายผู้ป่วย 11 ข้อ</h2>
+<p>แบ่งกลุ่มด้วยสีเพื่อจำง่าย — แตะที่บัตรเพื่อกระโดดไปอ่านรายละเอียดของข้อนั้น</p>
+<div class="legend"><span class="lg g">ข้อ 1–4 ก่อนย้าย (พื้นเขียว)</span><span class="lg w">ข้อ 5–10 กลศาสตร์ร่างกาย (พื้นขาว)</span><span class="lg o">ข้อ 11 อุปกรณ์ช่วย (พื้นส้ม)</span></div>
+<div class="map-grid">
+<button class="map-card g-green" data-go="sec-6"><b>1</b><span>ประเมินสภาพผู้ป่วยและความสามารถช่วยตนเอง</span></button>
+<button class="map-card g-green" data-go="sec-6"><b>2</b><span>อธิบายขั้นตอน และขอความร่วมมือ</span></button>
+<button class="map-card g-green" data-go="sec-8"><b>3</b><span>เตรียมสถานที่ อุปกรณ์ และล็อกล้อ</span></button>
+<button class="map-card g-green" data-go="sec-8"><b>4</b><span>ขอความช่วยเหลือ ทำงานเป็นทีม นับ 1-2-3</span></button>
+<button class="map-card g-white" data-go="sec-10"><b>5</b><span>ยืนแยกเท้า ฐานรองรับกว้างมั่นคง</span></button>
+<button class="map-card g-white" data-go="sec-10"><b>6</b><span>ย่อเข่าและสะโพก ลดจุดศูนย์ถ่วง</span></button>
+<button class="map-card g-white" data-go="sec-11"><b>7</b><span>รักษาแนวกระดูกสันหลังให้ตรง</span></button>
+<button class="map-card g-white" data-go="sec-11"><b>8</b><span>ใช้กล้ามเนื้อมัดใหญ่: ต้นขา สะโพก แขน</span></button>
+<button class="map-card g-white" data-go="sec-12"><b>9</b><span>ดึงผู้ป่วยเข้าชิดลำตัวผู้ยก</span></button>
+<button class="map-card g-white" data-go="sec-12"><b>10</b><span>ไม่บิดเอว ก้าวเท้าหมุนทั้งตัว</span></button>
+<button class="map-card g-orange" data-go="sec-14"><b>11</b><span>เลื่อน ดึง กลิ้ง แทนการยก ใช้อุปกรณ์ช่วยผ่อนแรง</span></button>
+</div>
+<div class="goal-card">🎯 เป้าหมาย: ปลอดภัยทั้งผู้ป่วยและผู้ปฏิบัติงาน</div>
+</section>
+
+<div class="part-head p4" id="part-4"><span class="ph-num">04</span><div class="ph-txt"><b>อุปกรณ์และเทคนิคการย้าย · หลักการข้อ 11</b><span>อุปกรณ์ผ่อนแรง · 2 เทคนิค · ความปลอดภัยหลังย้าย · สไลด์ 14–18</span></div><i class="ph-line"></i></div>
+
+<section class="sec rv" id="sec-14" data-n="14" data-t="หลักข้อ 11 · อุปกรณ์ช่วยผ่อนแรง" data-p="4">
+<div class="s-kicker"><b>สไลด์ 14</b> หลักข้อ 11</div>
+<h2>เลื่อน ดีกว่า ยก: อุปกรณ์ช่วยผ่อนแรง (Transfer Aids)</h2>
+<div class="dev-grid">
+<div class="dev-card">
+<svg viewBox="0 0 220 74" class="dev-ic" aria-hidden="true"><rect x="8" y="34" width="80" height="26" rx="6" class="tv-bed"/><rect x="132" y="38" width="80" height="22" rx="6" class="tv-bed alt"/><rect x="72" y="30" width="76" height="14" rx="7" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><path d="M96,22h30m0,0l-7,-5m7,5l-7,5" stroke="var(--amber)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+<h3>Slide board / Pat slide</h3><span class="d-th">แผ่นรองเลื่อนตัวผู้ป่วย</span>
+<ul class="list amber"><li>แผ่นพลาสติกบาง ผิวลื่น เป็น “สะพาน” ระหว่างเตียงกับเปล</li><li>ใช้ย้ายในแนวราบ เช่น เตียง → เปลนอน</li></ul>
+</div>
+<div class="dev-card">
+<svg viewBox="0 0 220 74" class="dev-ic" aria-hidden="true"><rect x="30" y="20" width="160" height="38" rx="10" class="tv-sheet"/><rect x="52" y="28" width="116" height="22" rx="11" class="tv-body"/><circle cx="66" cy="39" r="8" class="p-head"/><path d="M96,14l0,-6m28,6l0,-6" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/></svg>
+<h3>Draw sheet</h3><span class="d-th">ผ้าขวางเตียง</span>
+<ul class="list amber"><li>ผ้าฝ้ายหนาปูใต้ตัวผู้ป่วย ช่วงไหล่ถึงสะโพก</li><li>จับแบบ<strong>หงายมือ (Underhand grip)</strong> ใช้เลื่อนและพลิกตัวผู้ป่วย</li></ul>
+</div>
+<div class="dev-card">
+<svg viewBox="0 0 220 74" class="dev-ic" aria-hidden="true"><circle cx="110" cy="37" r="24" class="tv-body2"/><circle cx="110" cy="37" r="8" class="p-head"/><circle cx="110" cy="37" r="29" fill="none" stroke="#26313a" stroke-width="6"/><rect x="132" y="31" width="14" height="12" rx="4" fill="none" stroke="var(--amber)" stroke-width="3"/></svg>
+<h3>Transfer belt / Gait belt</h3><span class="d-th">เข็มขัดพยุงตัว</span>
+<ul class="list amber"><li>คาดรอบเอวผู้ป่วย ให้มีที่จับมั่นคง (แทนการดึงเสื้อผ้าหรือแขน)</li><li>ใช้พยุงลุกยืน หมุนตัว เช่น เตียง → รถเข็น</li></ul>
+</div>
+</div>
+<div class="warn"><span data-ic="alert"></span><span><b>ข้อควรรู้:</b> ผู้ป่วยลงน้ำหนักขาไม่ได้เลย ให้ใช้<strong>เครื่องยกผู้ป่วย (Mechanical lift)</strong> แทนแรงคน — การเลือกอุปกรณ์ให้ถูก เปลี่ยนจาก “การยก” เป็น “การเลื่อน” ลดความเสี่ยง MSI อย่างมีนัยสำคัญ</span></div>
+<span class="kw">คีย์เวิร์ด: Transfer Aids (อุปกรณ์ช่วยเคลื่อนย้าย)</span>
+</section>
+
+<section class="sec rv" id="sec-15" data-n="15" data-t="เทคนิค · เตียง → เปลนอน (3–4 คน)" data-p="4">
+<div class="s-kicker"><b>สไลด์ 15</b> เทคนิคการย้าย</div>
+<h2>ย้ายจากเตียงไปเปลนอน (ทีม 3–4 คน)</h2>
+<p>การย้ายแนวราบด้วย Draw sheet (ผ้าขวางเตียง) ร่วมกับ Slide board (แผ่นรองเลื่อน) — กดเดินทีละขั้นตอน หรือเล่นอัตโนมัติ</p>
+<div class="fig-card">
+<div class="fig-head"><span data-ic="right"></span><b>แบบจำลอง: เตียง → เปลนอน (มุมมองด้านบน)</b><span class="fig-tag">แบบจำลองโต้ตอบได้ · 6 ขั้นตอน</span></div>
+<div class="pills" id="tvPills"></div>
+<div class="fig-body"><div id="tvFig" class="simwrap"></div><div id="tvCount" class="count-pop" aria-live="polite"></div></div>
+<div class="step-panel"><b id="tvStepT"></b><p id="tvStepD"></p></div>
+<div class="ctl">
+<button id="tvPrev" class="btn ghost sm" data-ic="left"><span>ก่อนหน้า</span></button>
+<button id="tvNext" class="btn sm" data-ic="right"><span>ขั้นตอนถัดไป</span></button>
+<button id="tvAuto" class="btn ghost sm" data-ic="play" data-fill><span>เล่นอัตโนมัติ</span></button>
+<button id="tvReset" class="btn ghost sm" data-ic="reset"><span>รีเซ็ต</span></button>
+</div>
+<div class="role-list">
+<span><b class="lead">4</b>หัวเตียง — ประคองศีรษะ-ไหล่ และเป็นผู้นำนับสัญญาณ</span>
+<span><b>1</b>ฝั่งตรงข้ามเปล — ประคองช่วงอก-สะโพก (ช่วยส่งแรงดัน)</span>
+<span><b>2</b>ฝั่งเปล — จับผ้าขวางเตียงแบบหงายมือ ดึงเลื่อน</span>
+<span><b>3</b>ฝั่งเปล — จับผ้าขวางเตียงแบบหงายมือ ดึงเลื่อนพร้อมกัน</span>
+</div>
+<div class="fig-cap">แผนภาพมุมมองด้านบน: เตียง (สูงกว่าเล็กน้อย) ชิดเปลนอน มี Slide board พาดเชื่อม วงกลมหมายเลข 1–4 คือจุดยืนของทีมงาน — ล็อกล้อ จัดสาย สอดแผ่น นับ 1-2-3 เลื่อน แล้วเก็บอุปกรณ์ยกไม้กั้น</div>
+</div>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>ประเด็นสำคัญ:</b> เตียงสูงกว่าเปลเล็กน้อยช่วยผ่อนแรงด้วยแรงโน้มถ่วง และการยกไม้กั้นทันทีหลังย้ายช่วยป้องกันการตกเปล</span></div>
+</section>
+
+<section class="sec rv" id="sec-16" data-n="16" data-t="เทคนิค · เตียง → รถเข็น (Pivot Transfer)" data-p="4">
+<div class="s-kicker"><b>สไลด์ 16</b> เทคนิคการย้าย</div>
+<h2>ย้ายจากเตียงไปรถเข็น (Pivot Transfer)</h2>
+<div class="note"><span data-ic="alert"></span><span><b>เงื่อนไข:</b> ผู้ป่วยต้องให้ความร่วมมือได้ และ<strong>ลงน้ำหนักขาได้อย่างน้อย 1 ข้าง</strong> — ถ้าไม่ได้ ต้องใช้ผู้ช่วย 2 คน หรือเครื่องยกผู้ป่วย (Mechanical lift)</span></div>
+<div class="fig-card">
+<div class="fig-head"><span data-ic="reset"></span><b>แบบจำลอง: Pivot Transfer — ปรับมุมรถเข็นและด้านแข็งแรงได้</b><span class="fig-tag">แบบจำลองโต้ตอบได้ · 6 ขั้นตอน</span></div>
+<div class="pills" id="pvPills"></div>
+<div class="fig-body"><div id="pvFig" class="simwrap"></div><div id="pvCount" class="count-pop" aria-live="polite"></div></div>
+<div class="step-panel"><b id="pvStepT"></b><p id="pvStepD"></p></div>
+<div class="ctl" style="align-items:flex-start">
+<div style="flex:1;min-width:230px">
+<label class="slider-row"><span class="sl-lbl">มุมวางรถเข็นเทียบแนวเตียง <b id="pvAngleVal">45°</b></span><input type="range" id="pvAngle" min="15" max="90" value="45" step="1" aria-label="มุมวางรถเข็น"></label>
+<div id="pvHint" class="hint ok"></div>
+<div class="seg"><span>ด้านแข็งแรงของผู้ป่วย:</span><button id="pvSideL" class="seg-btn">ซ้าย</button><button id="pvSideR" class="seg-btn on">ขวา</button></div>
+</div>
+</div>
+<div class="ctl">
+<button id="pvPrev" class="btn ghost sm" data-ic="left"><span>ก่อนหน้า</span></button>
+<button id="pvNext" class="btn sm" data-ic="right"><span>ขั้นตอนถัดไป</span></button>
+<button id="pvAuto" class="btn ghost sm" data-ic="play" data-fill><span>เล่นอัตโนมัติ</span></button>
+<button id="pvReset" class="btn ghost sm" data-ic="reset"><span>รีเซ็ต</span></button>
+</div>
+<div class="fig-cap">มุมมองด้านบน: ผู้ป่วยนั่งขอบเตียง (จุดเขียว = ข้างแข็งแรง) รถเข็นล็อกล้อพับที่วางเท้า วางทำมุม ≈45° — เลื่อนสไลเดอร์มุมหรือสลับด้านแล้วตำแหน่งรถเข็น เส้นทางโค้ง และคำเตือนจะเปลี่ยนตามทันที</div>
+</div>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>ประเด็นสำคัญ:</b> วางรถเข็นด้านแข็งแรงทำมุม ≈45° ล็อกล้อ พับที่วางเท้า สวมรองเท้ากันลื่น และให้นั่งห้อยขาสักครู่ก่อนลุกยืนเสมอ</span></div>
+</section>
+
+<section class="sec rv" id="sec-17" data-n="17" data-t="ภาพประกอบ · สาธิต Pivot Transfer" data-p="4">
+<div class="s-kicker"><b>สไลด์ 17</b> ภาพประกอบ</div>
+<h2>สาธิตท่า Pivot Transfer จริง</h2>
+<div class="fig-card">
+<div class="fig-head"><span data-ic="heart"></span><b>การฝึกปฏิบัติ: เตียง → รถเข็น</b><span class="fig-tag">แบบจำลองเชิงแนวคิดจากภาพถ่าย</span></div>
+<div class="fig-body"><div id="figPivot"></div></div>
+<div class="fig-cap">แบบจำลองเชิงแนวคิดจากภาพการฝึกปฏิบัติ: ผู้ช่วยสวมชุดพยาบาล ย่อเข่า หลังตรง ใช้เข่าประคองขาผู้ป่วย มือจับที่ Transfer belt (เข็มขัดพยุงตัว) สีดำรอบเอวผู้ป่วย ขณะที่ผู้ป่วยใช้มือเอื้อมจับพนักวางแขนของรถเข็นที่วางเฉียงชิดเตียงเพื่อช่วยพยุงตัว</div>
+</div>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>ประเด็นสำคัญ:</b> สังเกตการใช้ Transfer belt และการย่อเข่าหลังตรงของผู้ช่วยในสถานการณ์จำลองจริง</span></div>
+</section>
+
+<section class="sec rv" id="sec-18" data-n="18" data-t="เมื่อเกิดเหตุ + เช็กลิสต์หลังย้าย" data-p="4">
+<div class="s-kicker"><b>สไลด์ 18</b> ความปลอดภัยระหว่างและหลังย้าย</div>
+<h2>เมื่อเกิดเหตุ และเมื่อย้ายเสร็จ</h2>
+<div class="danger-panel">
+<h3><span data-ic="alert"></span>ถ้าผู้ป่วยกำลังจะล้ม (Fall Prevention)</h3>
+<ul class="list red">
+<li><strong>อย่าฝืนรั้งหรือยกตัวผู้ป่วยไว้</strong> เพราะเราจะบาดเจ็บด้วย</li>
+<li>ประคองให้ค่อย ๆ ลงสู่พื้นผิวที่ใกล้ที่สุด: เตียง เก้าอี้ หรือพื้น</li>
+<li><strong>ปกป้องศีรษะผู้ป่วย</strong> แล้วเรียกขอความช่วยเหลือ</li>
+<li>ประเมินการบาดเจ็บก่อนพยุงลุก และรายงานอุบัติการณ์ทุกครั้ง</li>
+</ul>
+</div>
+<div class="ck-card">
+<div class="ck-head"><span data-ic="check"></span><h3>หลังย้ายเสร็จ: เช็กลิสต์ 5 ข้อ (ลองติ๊กให้ครบ)</h3><b id="ckCount">0 / 5</b></div>
+<label class="ck-item"><input type="checkbox" class="ck"><i class="box"></i><span>ยกไม้กั้นเตียงขึ้นทันที</span></label>
+<label class="ck-item"><input type="checkbox" class="ck"><i class="box"></i><span>ตรวจสายน้ำเกลือ ท่อระบาย สายสวน — ไม่หัก พับ งอ หรือหลุด</span></label>
+<label class="ck-item"><input type="checkbox" class="ck"><i class="box"></i><span>จัดท่าให้สุขสบาย ถูกต้องตามแนวลำตัว (Body Alignment)</span></label>
+<label class="ck-item"><input type="checkbox" class="ck"><i class="box"></i><span>ล็อกล้อ และวางกริ่งเรียกไว้ใกล้มือผู้ป่วย</span></label>
+<label class="ck-item"><input type="checkbox" class="ck"><i class="box"></i><span>ประเมินอาการ สัญญาณชีพ และบันทึกทางการพยาบาล</span></label>
+<div id="ckDone" class="ck-done" hidden>✔ ครบทุกข้อ — งานเสร็จสมบูรณ์ ปลอดภัยทั้งผู้ป่วยและผู้ย้าย<span id="ckBurst" class="burst"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="ck-foot"><button id="ckReset" class="btn ghost sm" data-ic="reset"><span>ล้างเช็กลิสต์</span></button></div>
+</div>
+<span class="kw">คีย์เวิร์ด: Fall Prevention (การป้องกันการพลัดตกหกล้ม)</span>
+<div class="take"><span data-ic="zap" data-fill></span><span><b>Key Takeaway:</b> งานยังไม่จบจนกว่าไม้กั้นเตียงจะยกขึ้น และสายทุกเส้นอยู่ครบ</span></div>
+</section>
+
+<div class="part-head p5" id="part-5"><span class="ph-num">05</span><div class="ph-txt"><b>สรุป ทบทวน งานกลุ่ม และอ้างอิง</b><span>Key Takeaways · คำถามท้ายบท · สไลด์ 19–22</span></div><i class="ph-line"></i></div>
+
+<section class="sec rv" id="sec-19" data-n="19" data-t="Key Takeaways · สรุป 5 ข้อต้องจำ" data-p="5">
+<div class="s-kicker"><b>สไลด์ 19</b> KEY TAKEAWAYS</div>
+<h2>ปลอดภัยทั้งผู้ป่วย ปลอดภัยทั้งผู้ย้าย</h2>
+<div class="take5">
+<div class="t5"><b class="n">1</b><div><h3>ประเมินก่อนย้ายทุกครั้ง</h3><p>สภาพผู้ป่วยเปลี่ยนได้ทุกวัน อธิบายและขอความร่วมมือเสมอ</p></div></div>
+<div class="t5"><b class="n">2</b><div><h3>ล็อกล้อ ปรับระดับ นับ 1-2-3</h3><p>เกินกำลังเมื่อไร ขอทีมช่วย ห้ามย้ายคนเดียว</p></div></div>
+<div class="t5"><b class="n">3</b><div><h3>ฐานกว้าง ย่อเข่า หลังตรง ใช้แรงขา</h3><p>ให้กล้ามเนื้อมัดใหญ่ทำงาน ไม่ใช่หลังส่วนล่าง</p></div></div>
+<div class="t5"><b class="n">4</b><div><h3>ชิดตัว และหมุนด้วยเท้า ไม่บิดเอว</h3><p>ไหล่ สะโพก เท้า หันไปทางเดียวกัน</p></div></div>
+<div class="t5"><b class="n">5</b><div><h3>เลื่อนดีกว่ายก ใช้อุปกรณ์ช่วย</h3><p>Slide board · Draw sheet · Transfer belt แล้วยกไม้กั้นเตียงทันที</p></div></div>
+</div>
+</section>
+
+<section class="sec rv" id="sec-20" data-n="20" data-t="ทบทวน · คำถามท้ายบท 4 ข้อ" data-p="5">
+<div class="s-kicker"><b>สไลด์ 20</b> ทบทวน</div>
+<h2>ลองตอบดู: ทำอย่างไรจึงปลอดภัย?</h2>
+<p>แตะที่คำถามเพื่อเผยแนวคำตอบ หรือทำแบบทดสอบฉบับเต็ม 10 ข้อพร้อมคะแนน</p>
+<div class="acc"><button class="acc-q" aria-expanded="false"><b>1</b>ก่อนย้ายผู้ป่วยจากเตียงไปเปลนอน ต้องทำอะไรกับล้อและความสูง?<span class="chev" data-ic="right"></span></button><div class="acc-a"><p>ล็อกล้อทั้งเตียงและเปลนอน ปรับความสูงเตียงระดับเอวของคนที่เตี้ยที่สุดในทีม และให้เตียงสูงกว่าเปลนอนเล็กน้อย</p></div></div>
+<div class="acc"><button class="acc-q" aria-expanded="false"><b>2</b>ขณะยกหรือดัน ควรใช้กล้ามเนื้อส่วนใดออกแรง?<span class="chev" data-ic="right"></span></button><div class="acc-a"><p>กล้ามเนื้อมัดใหญ่ ได้แก่ ต้นขา สะโพก และแขนท่อนบน ร่วมกับเกร็งหน้าท้อง</p></div></div>
+<div class="acc"><button class="acc-q" aria-expanded="false"><b>3</b>ต้องเปลี่ยนทิศทางขณะพยุงผู้ป่วยไปรถเข็น ควรทำอย่างไร?<span class="chev" data-ic="right"></span></button><div class="acc-a"><p>ก้าวเท้าหมุนไปพร้อมกันทั้งตัวแบบ Pivot Turn โดยไม่บิดเอว ให้ไหล่ สะโพก เท้าหันไปทางเดียวกัน</p></div></div>
+<div class="acc"><button class="acc-q" aria-expanded="false"><b>4</b>ผู้ป่วยช่วยตัวเองไม่ได้ ย้ายเตียงไปเปลนอนควรใช้กี่คนและอุปกรณ์ใด?<span class="chev" data-ic="right"></span></button><div class="acc-a"><p>ใช้ผู้ช่วย 3–4 คนขึ้นไป ร่วมกับ Draw sheet (ผ้าขวางเตียง) และ Slide board (แผ่นรองเลื่อน)</p></div></div>
+<div style="margin-top:14px"><button id="quizFull" class="btn" data-open="quiz" data-ic="quiz"><span>ทำแบบทดสอบฉบับเต็ม 10 ข้อ</span></button></div>
+</section>
+
+<section class="sec rv" id="sec-21" data-n="21" data-t="งานกลุ่ม · 8 หัวข้อรังสีวิทยา" data-p="5">
+<div class="s-kicker"><b>สไลด์ 21</b> งานกลุ่ม</div>
+<h2>การเคลื่อนย้ายผู้ป่วยในงานรังสีวิทยา</h2>
+<p>จัดกลุ่ม 8 กลุ่ม เพื่อศึกษาค้นคว้าและนำเสนอ โดยประยุกต์หลักการ 11 ข้อเข้ากับบริบทเฉพาะทาง</p>
+<div class="groups-grid">
+<div class="group-card"><b>กลุ่ม 1</b>วิธีอุ้มผู้ป่วยติดเตียงขึ้นรถ</div>
+<div class="group-card"><b>กลุ่ม 2</b>การเคลื่อนย้ายผู้ป่วยติดเตียง</div>
+<div class="group-card"><b>กลุ่ม 3</b>การเคลื่อนย้ายผู้ป่วยอาการหนัก</div>
+<div class="group-card"><b>กลุ่ม 4</b>การเคลื่อนย้ายผู้ป่วยจากรถนั่งสู่เตียงเอกซเรย์</div>
+<div class="group-card"><b>กลุ่ม 5</b>การเคลื่อนย้ายผู้ป่วยจากเปลนอนสู่เตียงเอกซเรย์</div>
+<div class="group-card"><b>กลุ่ม 6</b>การเคลื่อนย้ายผู้ป่วยหมดสติ</div>
+<div class="group-card"><b>กลุ่ม 7</b>การเคลื่อนย้ายผู้ป่วยอุบัติเหตุ</div>
+<div class="group-card"><b>กลุ่ม 8</b>การพยุงผู้ป่วยในการเอกซเรย์</div>
+</div>
+</section>
+
+<section class="sec rv" id="sec-22" data-n="22" data-t="จบบทเรียน · ขอบคุณ + เอกสารอ้างอิง" data-p="5">
+<div class="s-kicker"><b>สไลด์ 22</b> จบบทเรียน</div>
+<div class="thanks"><h2>ขอบคุณครับ 🙏</h2><p style="margin:0">ผู้สอน · <strong>นายบุญชัย นิตยสุภาภรณ์</strong><br>วิชาทักษะการดูแลผู้ป่วย (Patient Care Skills)</p></div>
+<h3>เอกสารอ้างอิง</h3>
+<ol class="refs">
+<li>Ernstmeyer K, Christman E, eds. <em>Nursing Fundamentals, Ch. 13 Mobility.</em> Open RN, Chippewa Valley Technical College; 2021.</li>
+<li><em>Clinical Procedures for Safer Patient Care, Ch. 3 Safe Patient Handling, Positioning, and Transfers.</em> BCcampus Open Textbook.</li>
+<li>Bergman R, De Jesus O. <em>Patient Care Transfer Techniques.</em> StatPearls Publishing; 2022.</li>
+<li>MedlinePlus. <em>Moving a patient from bed to a wheelchair.</em> U.S. National Library of Medicine.</li>
+</ol>
+</section>
+
+<div class="part-head p6" id="part-6"><span class="ph-num">+</span><div class="ph-txt"><b>ภาคผนวก · อ่านสอบ</b><span>สรุปภาพรวม · สรุปอ่านสอบ · อภิธานศัพท์</span></div><i class="ph-line"></i></div>
+
+<section class="sec rv" id="sec-overview" data-n="A1" data-t="สรุปภาพรวมเชื่อมโยงทั้งบท" data-p="6">
+<div class="s-kicker"><b>ภาคผนวก A1</b> Overview</div>
+<h2>สรุปภาพรวม: 3 ระยะต่อเนื่องกัน</h2>
+<p>การเคลื่อนย้ายผู้ป่วย (Safe Patient Handling) เป็นหัตถการเสี่ยงสูงต่อทั้งผู้ป่วย (พลัดตก สายสวนหลุด ผิวหนังถลอก กระดูกเคลื่อน) และบุคลากร (MSI โดยเฉพาะหลังส่วนล่าง) จึงต้องยึดหลักการ 11 ข้ออย่างเป็นระบบ</p>
+<div class="flow">
+<div class="flow-card" style="--fc:var(--brand)"><h3>① ก่อนย้าย · ข้อ 1–4</h3><p>ประเมินใหม่ทุกครั้ง (ความรู้สึกตัว สัญญาณชีพ ข้อจำกัด กำลังกล้ามเนื้อ) → สื่อสารให้คลายกังวลและร่วมมือ → เคลียร์ทาง ปรับเตียงระดับเอวคนเตี้ยสุด ล็อกล้อทุกครั้ง → ทีม 2–4 คน มีผู้นำ 1 คนนับ 1-2-3</p></div>
+<span class="flow-arrow" data-ic="right"></span>
+<div class="flow-card" style="--fc:var(--blue)"><h3>② ขณะย้าย · ข้อ 5–10</h3><p>ฐานกว้างเท่าช่วงไหล่ ย่อเข่า-สะโพก ลดจุดศูนย์ถ่วง หลังตรง เกร็งหน้าท้อง ใช้กล้ามเนื้อมัดใหญ่แทนหลัง ดึงผู้ป่วยชิดลำตัว และห้ามบิดเอว — ใช้ก้าวเท้าหมุนทั้งตัว (Pivot Turn)</p></div>
+<span class="flow-arrow" data-ic="right"></span>
+<div class="flow-card" style="--fc:var(--amber)"><h3>③ อุปกรณ์ + หลังย้าย · ข้อ 11</h3><p>“เลื่อน ดีกว่า ยก”: Slide board + Draw sheet (หงายมือ) สำหรับเตียง→เปล (3–4 คน), Transfer belt สำหรับ Pivot (≈45° ด้านแข็งแรง), ลงน้ำหนักไม่ได้ใช้ Mechanical lift · จะล้มอย่าฝืนรั้ง ประคองลงพื้นผิวใกล้สุด ปกป้องศีรษะ · จบงานด้วยเช็กลิสต์: ไม้กั้น สาย จัดท่า ล็อกล้อ กริ่ง บันทึก</p></div>
+</div>
+<div class="goal-card">เป้าหมายสูงสุด: ปลอดภัยทั้งผู้ป่วยและผู้ปฏิบัติงาน</div>
+</section>
+
+<section class="sec rv" id="sec-exam" data-n="A2" data-t="สรุปอ่านสอบ (Exam Notes)" data-p="6">
+<div class="s-kicker"><b>ภาคผนวก A2</b> Exam-Focused</div>
+<h2>สรุปอ่านสอบ</h2>
+<div class="ex-grid">
+<div class="ex-card"><h3><span data-ic="check"></span>Key Concepts</h3>
+<ul class="list">
+<li><strong>Safe Patient Handling:</strong> ป้องกันอันตราย 2 ฝ่าย — ผู้ป่วยบาดเจ็บ/ตกเตียง และบุคลากรเกิด MSI</li>
+<li><strong>หลักการ 11 ข้อ:</strong> ก่อนย้าย (1–4) · Body Mechanics ขณะย้าย (5–10) · อุปกรณ์ช่วยผ่อนแรง (11)</li>
+<li><strong>เลื่อน ดีกว่า ยก:</strong> ลดแรงเสียดทานและลดภาระกระดูกสันหลังด้วย Transfer Aids</li>
+</ul></div>
+<div class="ex-card"><h3><span data-ic="move"></span>Important Mechanisms</h3>
+<div class="chain">ขยาย <b>Base of Support</b> + ย่อเข่าลด <b>Center of Gravity</b> → เพิ่มความมั่นคง · หลังตรง + ชิดตัว → ลดแรงกดหมอนรองกระดูก · <b>Pivot Turn</b> → ป้องกันแรงบิดเฉือน (Torsional stress) ที่เอว</div>
+<div class="chain"><b>เตียง→เปล:</b> เตียงสูงกว่าเล็กน้อย → แรงโน้มถ่วงช่วย · Slide board ใต้ Draw sheet → ลด Friction กันผิวหนังถลอกและผ่อนแรงผู้ดึง</div>
+<div class="chain"><b>Pivot:</b> นั่งห้อยขาสักครู่ → กันหน้ามืด · มุม ≈45° ด้านแข็งแรง → ลดระยะหมุน ใช้ขาแข็งแรงเป็นจุดหมุน</div>
+</div>
+</div>
+<h3>ตารางเปรียบเทียบ 2 เทคนิคการย้าย</h3>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>ประเด็น</th><th>เตียง → เปลนอน (Bed to Stretcher)</th><th>เตียง → รถเข็น (Pivot Transfer)</th></tr></thead>
+<tbody>
+<tr><td>สภาพผู้ป่วย</td><td>ช่วยเหลือตัวเองไม่ได้ / ต้องนอนราบ</td><td>ให้ความร่วมมือได้ และลงน้ำหนักขาได้อย่างน้อย 1 ข้าง</td></tr>
+<tr><td>จำนวนผู้ปฏิบัติงาน</td><td>3–4 คนขึ้นไป (ผู้นำ 1 คนที่หัวเตียง)</td><td>1 คน (ถ้าลงน้ำหนักไม่ได้ ใช้ 2 คน หรือ Mechanical lift)</td></tr>
+<tr><td>อุปกรณ์หลัก</td><td>Slide board (Pat slide) + Draw sheet</td><td>Transfer belt (Gait belt) + รองเท้ากันลื่น</td></tr>
+<tr><td>การจัดตำแหน่ง</td><td>ชิดเตียง เตียงสูงกว่าเปลเล็กน้อย</td><td>ทำมุม ≈45° ด้านที่แข็งแรงของผู้ป่วย พับที่วางเท้า</td></tr>
+<tr><td>เทคนิคสำคัญ</td><td>จับ Draw sheet หงายมือ นับ 1-2-3 ดึงเลื่อนพร้อมกัน</td><td>นั่งห้อยขากันหน้ามืด ประกบเข่า นับ 1-2-3 ลุกยืนและ Pivot</td></tr>
+</tbody>
+</table></div>
+<div class="ex-grid">
+<div class="ex-card hy"><h3><span data-ic="zap" data-fill></span>High-Yield Points</h3>
+<ul class="list amber">
+<li>ความสูงเตียง: ระดับเอวของ<strong>คนที่เตี้ยที่สุดในทีม</strong></li>
+<li>ท่าอันตรายที่สุดต่อหลัง: <strong>ก้มและบิดเอวพร้อมกัน</strong></li>
+<li>วิธีจับ Draw sheet: <strong>หงายมือ</strong></li>
+<li>ลงน้ำหนักขาไม่ได้เลย: ห้ามยกเดี่ยว ใช้ <strong>Mechanical lift</strong></li>
+<li>ผู้ป่วยจะล้ม: <strong>ห้ามฝืนรั้ง</strong> ประคองลงพื้นผิวใกล้สุด ปกป้องศีรษะ</li>
+</ul></div>
+<div class="ex-card must"><h3><span data-ic="alert"></span>Must Remember</h3>
+<ul class="list red">
+<li><strong>ล็อกล้อทุกครั้ง</strong> ก่อนเริ่มย้าย ไม่ว่าเตียง เปล หรือรถเข็น</li>
+<li><strong>ย่อเข่า ไม่ใช่ก้มหลัง</strong> — ให้ขาทำงาน อย่าให้หลังทำงาน</li>
+<li>งานยังไม่จบจนกว่า <strong>ไม้กั้นยกขึ้นทันที + สายทุกเส้นอยู่ครบไม่หักพับ</strong></li>
+</ul>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="examQuiz" class="btn sm" data-open="quiz" data-ic="quiz"><span>ทดสอบตัวเอง</span></button><button id="examFlash" class="btn ghost sm" data-open="flash" data-ic="cards"><span>ทบทวนบัตรคำ</span></button></div>
+</div>
+</div>
+</section>
+
+<section class="sec rv" id="sec-glossary" data-n="A3" data-t="อภิธานศัพท์ (Glossary) 16 คำ" data-p="6">
+<div class="s-kicker"><b>ภาคผนวก A3</b> Glossary</div>
+<h2>อภิธานศัพท์ 16 คำ</h2>
+<div class="gloss-bar"><input id="glossInput" type="search" placeholder="ค้นหาคำศัพท์ ไทยหรืออังกฤษ… เช่น belt, เข็มขัด, Pivot" aria-label="ค้นหาอภิธานศัพท์"><b id="glossCount">16 คำ</b></div>
+<div id="glossGrid" class="g-grid"></div>
+</section>
+
+<footer>ตำราดิจิทัลแบบโต้ตอบ · สร้างจากสื่อประกอบการสอน “การเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย” โดย นายบุญชัย นิตยสุภาภรณ์ · วิชาทักษะการดูแลผู้ป่วย (Patient Care Skills) · แบบจำลองทั้งหมดเป็นเชิงแนวคิดเพื่อการเรียนรู้</footer>
+</div></main>
+
+<button id="toTop" class="totop" data-ic="up" aria-label="กลับขึ้นบนสุด"></button>
+
+<div id="scrim" class="scrim" hidden>
+<div id="mFlash" class="modal" hidden role="dialog" aria-label="บัตรคำทบทวน">
+<div class="m-head"><span data-ic="cards"></span><b>บัตรคำทบทวน (Flashcards)</b><button class="m-close" data-ic="x" aria-label="ปิด"></button></div>
+<div class="m-body">
+<div class="fc-wrap"><button id="fcCard" class="fc" aria-label="พลิกบัตรคำ">
+<span class="fc-face fc-front"><em>คำถาม · QUESTION</em><span id="fcFront"></span><small>แตะบัตรเพื่อพลิกดูคำตอบ</small></span>
+<span class="fc-face fc-back"><em>คำตอบ · ANSWER</em><span id="fcBack"></span></span>
+</button></div>
+<div class="fc-bar"><i id="fcBar"></i></div>
+<div class="fc-ctl">
+<button id="fcPrev" class="btn ghost sm" data-ic="left"><span>ก่อนหน้า</span></button>
+<button id="fcFlip" class="btn sm" data-ic="flip"><span>พลิกบัตร</span></button>
+<button id="fcNext" class="btn sm" data-ic="right"><span>ถัดไป</span></button>
+<button id="fcShuffle" class="btn ghost sm" data-ic="shuffle"><span>สลับลำดับ</span></button>
+<span class="fc-count" id="fcCount">1 / 15</span>
+</div>
+</div>
+</div>
+<div id="mQuiz" class="modal" hidden role="dialog" aria-label="แบบทดสอบ">
+<div class="m-head"><span data-ic="quiz"></span><b>แบบทดสอบ · 10 ข้อ พร้อมเฉลย</b><button class="m-close" data-ic="x" aria-label="ปิด"></button></div>
+<div class="m-body"><div id="quizBody"></div></div>
+</div>
+<div id="mGloss" class="modal wide" hidden role="dialog" aria-label="อภิธานศัพท์">
+<div class="m-head"><span data-ic="book"></span><b>อภิธานศัพท์ (Glossary)</b><button class="m-close" data-ic="x" aria-label="ปิด"></button></div>
+<div class="m-body">
+<div class="gloss-bar"><input id="glossMInput" type="search" placeholder="ค้นหาคำศัพท์… เช่น MSI, Draw sheet, จุดศูนย์ถ่วง" aria-label="ค้นหาอภิธานศัพท์"><b id="glossMCount">16 คำ</b></div>
+<div id="glossMGrid" class="g-grid"></div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ================= DATA & MODELS ================= */
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
+function postureGeom(st){
+  const ax=250,gy=310,s=20+st.s*0.9,k=st.k/100,b=st.b*Math.PI/180;
+  const bx=ax-s*0.45,fx=ax+s*0.55,hipH=150-78*k;
+  const hipX=ax-20*k,hipY=gy-hipH;
+  const shX=hipX+95*Math.sin(b),shY=hipY-95*Math.cos(b);
+  const hdX=hipX+117*Math.sin(b),hdY=hipY-117*Math.cos(b);
+  const loadX=shX+22+st.d,loadY=245;
+  const cogX=hipX+17.1*Math.sin(b)+8+st.d*0.12;
+  const cogY=hipY-17.1*Math.cos(b);
+  const lbX=hipX+28.5*Math.sin(b),lbY=hipY-28.5*Math.cos(b);
+  return {ax,gy,s,bx,fx,hipX,hipY,shX,shY,hdX,hdY,
+    kneeF:{x:fx+26*k+6,y:gy-hipH*0.5},kneeB:{x:bx+26*k+6,y:gy-hipH*0.5},
+    loadX,loadY,cogX,cogY,lbX,lbY};
+}
+function calcLoad(st){return clampN(Math.round(8+st.b*0.85+st.d*0.5+(st.t?28:0)-st.k*0.14),4,100);}
+function calcStab(st){
+  const g=postureGeom(st);
+  let v=100-Math.abs(g.s-70)*0.45+st.k*0.08-(st.t?25:0)-(st.b>40?10:0);
+  if(g.cogX<g.bx-6||g.cogX>g.fx+14)v-=45;
+  return clampN(Math.round(v),0,100);
+}
+function meterZone(v,inv){const x=inv?100-v:v;return x>=70?'ok':x>=40?'warn':'bad';}
+function verdictOf(load,stab){
+  if(load>65||stab<40)return['bad','ท่าอันตราย! เสี่ยงบาดเจ็บหลัง (MSI) — ปรับท่าใหม่ก่อนยก'];
+  if(load>35||stab<70)return['warn','เริ่มเสี่ยง — ดึงชิดตัว ย่อเข่า และรักษาหลังตรงกว่านี้'];
+  return['ok','ท่าดีตามหลัก Body Mechanics — ให้ขาทำงาน ไม่ใช่หลัง'];
+}
+function postureSVG(st,o){
+  o=o||{};const g=postureGeom(st),load=calcLoad(st);
+  const b=st.b*Math.PI/180,idp=o.idp||'pp';
+  const spineCls=load>65?'bad':load>35?'warn':'ok';
+  const baseOk=g.cogX>=g.bx-6&&g.cogX<=g.fx+14;
+  const hx=g.loadX-22,hy=g.loadY-6;
+  const ex=(g.shX+hx)/2+6,ey=(g.shY+hy)/2+14;
+  const cx=(g.hipX+g.shX)/2-6*Math.cos(b),cy=(g.hipY+g.shY)/2-6*Math.sin(b);
+  let out=[];
+  out.push('<svg viewBox="0 0 560 360" class="posture" role="img" aria-label="แบบจำลองท่าทางการยก">');
+  out.push('<defs><marker id="'+idp+'tw" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="p-twistfill"/></marker></defs>');
+  out.push('<line x1="24" y1="'+(g.gy+5)+'" x2="536" y2="'+(g.gy+5)+'" class="p-ground"/>');
+  out.push('<path d="M'+(g.bx-10)+','+(g.gy+16)+'H'+(g.fx+14)+'" class="p-base '+(baseOk?'ok':'bad')+'"/>');
+  out.push('<path d="M'+(g.bx-10)+','+(g.gy+10)+'v12M'+(g.fx+14)+','+(g.gy+10)+'v12" class="p-base '+(baseOk?'ok':'bad')+'"/>');
+  if(o.labels!==false)out.push('<text x="'+((g.bx+g.fx)/2)+'" y="'+(g.gy+34)+'" text-anchor="middle" class="p-basetxt">ฐานรองรับ (Base of Support)</text>');
+  out.push('<path d="M'+g.bx+','+g.gy+'L'+g.kneeB.x+','+g.kneeB.y+'L'+g.hipX+','+g.hipY+'" class="p-leg2"/>');
+  out.push('<path d="M'+(g.bx-9)+','+g.gy+'h20" class="p-shoe2"/>');
+  out.push('<path d="M'+g.fx+','+g.gy+'L'+g.kneeF.x+','+g.kneeF.y+'L'+g.hipX+','+g.hipY+'" class="p-leg"/>');
+  out.push('<path d="M'+(g.fx-9)+','+g.gy+'h22" class="p-shoe"/>');
+  out.push('<path d="M'+g.hipX+','+g.hipY+'Q'+cx+','+cy+' '+g.shX+','+g.shY+'" class="p-shirt"/>');
+  out.push('<path d="M'+g.hipX+','+g.hipY+'L'+g.lbX+','+g.lbY+'" class="p-spine '+spineCls+'"/>');
+  out.push('<circle cx="'+g.hdX+'" cy="'+g.hdY+'" r="13.5" class="p-head"/>');
+  out.push('<path d="M'+g.shX+','+(g.shY+4)+'L'+(ex+4)+','+(ey+3)+'L'+(hx+4)+','+(hy+3)+'" class="p-arm2"/>');
+  out.push('<path d="M'+g.shX+','+(g.shY+4)+'L'+ex+','+ey+'L'+hx+','+hy+'" class="p-arm"/>');
+  out.push('<rect x="'+(g.loadX-30)+'" y="'+(g.loadY-21)+'" width="60" height="42" rx="9" class="p-load"/>');
+  out.push('<text x="'+g.loadX+'" y="'+(g.loadY+4)+'" text-anchor="middle" class="p-ltxt">ผู้ป่วย</text>');
+  if(o.cog!==false){
+    out.push('<line x1="'+g.cogX+'" y1="'+g.cogY+'" x2="'+g.cogX+'" y2="'+(g.gy+5)+'" class="p-cogline"/>');
+    out.push('<circle cx="'+g.cogX+'" cy="'+g.cogY+'" r="6.5" class="p-cog"/>');
+    if(o.labels!==false)out.push('<text x="'+(g.cogX+11)+'" y="'+(g.cogY-8)+'" class="p-cogtxt">จุดศูนย์ถ่วง</text>');
+  }
+  if(st.t){
+    out.push('<path d="M'+(g.lbX-26)+','+(g.lbY+4)+'A26,11 0 1 1 '+(g.lbX+26)+','+(g.lbY+4)+'" class="p-twist" marker-end="url(#'+idp+'tw)"/>');
+    out.push('<text x="'+(g.lbX-34)+'" y="'+(g.lbY-24)+'" class="p-badtxt">บิดเอว!</text>');
+  }
+  if(load>65||st.t)out.push('<path d="M0,-13L6,-2H2L8,11L-2,0H2Z" transform="translate('+(g.lbX+18)+','+(g.lbY-4)+')" class="p-zap"/>');
+  if(o.badge){
+    const ok=o.badge==='ok';
+    out.push('<circle cx="42" cy="42" r="17" class="'+(ok?'p-badge-ok':'p-badge-bad')+'"/>');
+    out.push(ok?'<path d="M34,42l6,6l11,-12" class="p-badge-tick"/>':'<path d="M35,35l14,14M49,35l-14,14" class="p-badge-tick"/>');
+  }
+  (o.anno||[]).forEach(a=>{
+    const w=a.t.length*6.4+18;
+    out.push('<line x1="'+a.x+'" y1="'+a.y+'" x2="'+a.tx+'" y2="'+a.ty+'" class="p-anno-line"/>');
+    out.push('<circle cx="'+a.x+'" cy="'+a.y+'" r="3.4" class="p-anno-dot"/>');
+    out.push('<rect x="'+(a.tx-w/2)+'" y="'+(a.ty-13)+'" width="'+w+'" height="24" rx="12" class="p-anno-box"/>');
+    out.push('<text x="'+a.tx+'" y="'+(a.ty+3)+'" text-anchor="middle" class="p-anno-txt">'+a.t+'</text>');
+  });
+  out.push('</svg>');
+  return out.join('');
+}
+function pvCalc(angle,side){
+  const P0={x:300,y:215},R=150,th=angle*Math.PI/180;
+  const WC={x:P0.x+Math.cos(th)*R*side,y:P0.y+Math.sin(th)*R};
+  const ux=(P0.x-WC.x),uy=(P0.y-WC.y),ul=Math.hypot(ux,uy);
+  const nx=ux/ul,ny=uy/ul;
+  const rot=Math.atan2(uy,ux)*180/Math.PI-90;
+  const F={x:WC.x+nx*36,y:WC.y+ny*36};
+  const px=-ny*side,py=nx*side;
+  const C={x:P0.x-nx*54+px*26,y:P0.y-ny*54+py*26};
+  const C2={x:F.x+px*42,y:F.y+py*42};
+  const mx=(P0.x+F.x)/2+px*-26,my=(P0.y+F.y)/2+py*-26;
+  const arc='M'+P0.x+','+P0.y+'Q'+mx+','+my+' '+F.x+','+F.y;
+  return {P0,WC,rot,F,C,C2,arc,nx,ny};
+}
+const TV_STEPS=[
+ {t:'ล็อกล้อและปรับระดับ',d:'ล็อกล้อทั้งเตียงและเปลนอน ปรับเตียงให้สูงกว่าเปลเล็กน้อย แล้วลดไม้กั้นเตียงฝั่งเปลลง'},
+ {t:'จัดสายให้พ้นทาง',d:'เก็บสายน้ำเกลือ ท่อระบาย และสายสวนต่าง ๆ ให้พ้นเส้นทางเคลื่อนย้าย ป้องกันการดึงรั้งหรือหลุด'},
+ {t:'สอด Slide board',d:'พลิกตะแคงผู้ป่วยไปฝั่งตรงข้ามเปล แล้วสอด Slide board (แผ่นรองเลื่อน) ไว้ใต้ Draw sheet (ผ้าขวางเตียง)'},
+ {t:'จัดท่าผู้ป่วย',d:'ให้ผู้ป่วยก้มคางชิดอก วางมือทั้งสองข้างไว้บนหน้าอก เพื่อไม่ให้แขนเกะกะหรือศีรษะกระแทก'},
+ {t:'นับ 1-2-3 เลื่อนพร้อมกัน',d:'ผู้นำที่หัวเตียงนับสัญญาณ "1-2-3" ทุกคนดึงผ้าขวางเตียงแบบหงายมือ เลื่อนผู้ป่วยพร้อมกันจนอยู่กึ่งกลางเปลนอน'},
+ {t:'เก็บอุปกรณ์ ปิดงานปลอดภัย',d:'พลิกตะแคงเอา Slide board ออก ยกไม้กั้นขึ้นทันที ห่มผ้า และประเมินอาการผู้ป่วย'}
+];
+const PV_STEPS=[
+ {t:'วางรถเข็นและล็อกล้อ',d:'วางรถเข็นชิดเตียง ทำมุมประมาณ 45° ทางด้านที่แข็งแรงของผู้ป่วย ล็อกล้อ และพับที่วางเท้าขึ้น'},
+ {t:'ลุกนั่งห้อยขาสักครู่',d:'ช่วยผู้ป่วยลุกนั่งขอบเตียง ห้อยขาสักครู่กันหน้ามืดจากการเปลี่ยนท่า และสวมรองเท้ากันลื่น'},
+ {t:'คาด Transfer belt',d:'คาดเข็มขัดพยุงตัวรอบเอวผู้ป่วย ผู้ช่วยยืนหันหน้าเข้าหา ย่อเข่า และประกบเข่าผู้ป่วยหากขาอ่อนแรง'},
+ {t:'นับ 1-2-3 ลุกยืน',d:'นับสัญญาณให้ผู้ป่วยใช้มือดันพื้นเตียงช่วยพยุงตัวลุกขึ้นยืน ไม่ดึงคอผู้ช่วย'},
+ {t:'ก้าวเท้าหมุนตัว (Pivot)',d:'ก้าวเท้าหมุนไปพร้อมกันทั้งผู้ช่วยและผู้ป่วย ไหล่ สะโพก เท้าหันทางเดียวกัน ห้ามบิดเอว'},
+ {t:'ลงนั่งอย่างนุ่มนวล',d:'ค่อย ๆ ย่อส่งผู้ป่วยลงนั่งบนรถเข็น จัดสะโพกให้ชิดพนักพิง และวางเท้าบนที่วางเท้า'}
+];
+const FLASH=[
+ {f:'Body Mechanics (กลศาสตร์ร่างกาย) คืออะไร?',b:'การใช้กล้ามเนื้อ กระดูก และระบบประสาททำงานประสานกัน เพื่อทรงตัวและป้องกันการบาดเจ็บขณะเคลื่อนย้ายผู้ป่วย'},
+ {f:'ท่าที่อันตรายที่สุดต่อหลังส่วนล่าง?',b:'การก้มและบิดเอวพร้อมกัน — ห้ามทำขณะรับน้ำหนักผู้ป่วยเด็ดขาด'},
+ {f:'ปรับเตียงสูงระดับใดก่อนย้าย?',b:'ระดับเอวของ "คนที่เตี้ยที่สุดในทีม" เพื่อไม่ให้ใครต้องก้มหลังหรือยกแขนสูงเกินไป'},
+ {f:'ย่อเข่าหรือก้มหลัง — อะไรถูกหลัก?',b:'ย่อเข่าและสะโพก ลดจุดศูนย์ถ่วงให้ต่ำและอยู่ใกล้ระดับผู้ป่วย — "ย่อเข่า ไม่ใช่ก้มหลัง"'},
+ {f:'จับ Draw sheet (ผ้าขวางเตียง) อย่างไร?',b:'จับแบบหงายมือ (Underhand grip) ใช้เลื่อนและพลิกตัวได้กระชับ ลดการบาดเจ็บข้อมือ'},
+ {f:'ผู้ป่วยลงน้ำหนักขาไม่ได้เลย ใช้อะไรย้าย?',b:'ใช้ Mechanical lift (เครื่องยกผู้ป่วย) แทนแรงคน — ห้ามใช้แรงคนยกเดี่ยว'},
+ {f:'วางรถเข็นมุมเท่าไร ด้านไหนของผู้ป่วย?',b:'ทำมุมประมาณ 45° ทางด้านที่แข็งแรงของผู้ป่วย ล็อกล้อ และพับที่วางเท้าขึ้นก่อนย้าย'},
+ {f:'MSI ย่อมาจากอะไร และสำคัญอย่างไร?',b:'Musculoskeletal Injury — การบาดเจ็บระบบกล้ามเนื้อและกระดูก เป็นอันตรายจากการทำงานที่พบบ่อยที่สุดในบุคลากรสุขภาพ'},
+ {f:'เปลี่ยนทิศทางขณะยกผู้ป่วย ทำอย่างไร?',b:'ก้าวเท้าหมุนไปพร้อมกันทั้งตัว (Pivot Turn) ให้ไหล่ สะโพก เท้าหันทางเดียวกัน — ไม่บิดเอว'},
+ {f:'ผู้ป่วยกำลังจะล้มระหว่างย้าย ต้องทำอย่างไร?',b:'ห้ามฝืนรั้ง ประคองให้ค่อย ๆ ลงสู่พื้นผิวที่ใกล้ที่สุด ปกป้องศีรษะ เรียกความช่วยเหลือ ประเมินการบาดเจ็บและรายงานทุกครั้ง'},
+ {f:'เตียง → เปลนอน ใช้กี่คน อุปกรณ์อะไร?',b:'ทีม 3–4 คน ร่วมกับ Slide board และ Draw sheet ผู้นำอยู่หัวเตียงนับ 1-2-3 ให้ทุกคนเลื่อนพร้อมกัน'},
+ {f:'หลังย้ายเสร็จ งานจะจบเมื่อไร?',b:'เมื่อยกไม้กั้นเตียงทันที ตรวจสายทุกเส้นอยู่ครบไม่หักพับ จัดท่าตามแนวลำตัว ล็อกล้อ วางกริ่งใกล้มือ และประเมิน/บันทึกอาการ'},
+ {f:'Base of Support กับ Center of Gravity ต่างกันอย่างไร?',b:'ฐานรองรับ = พื้นที่ระหว่างเท้าทั้งสองข้าง (กว้างประมาณช่วงไหล่) ส่วนจุดศูนย์ถ่วง = จุดรวมน้ำหนักตัว ยิ่งต่ำและอยู่ในฐานรองรับ ยิ่งทรงตัวมั่นคง'},
+ {f:'ทำไมเตียงต้องสูงกว่าเปลเล็กน้อย?',b:'เพื่ออาศัยแรงโน้มถ่วงช่วยผ่อนแรง และ Slide board ช่วยลดแรงเสียดทาน ป้องกันผิวหนังผู้ป่วยถลอก'},
+ {f:'ทำไมต้องนั่งห้อยขาขอบเตียงสักครู่ก่อนลุกยืน?',b:'ป้องกันหน้ามืดจากการเปลี่ยนท่า (Orthostatic hypotension) และให้สวมรองเท้ากันลื่นก่อนลุกยืน'}
+];
+const QUIZ=[
+ {q:'ก่อนย้ายผู้ป่วยจากเตียงไปเปลนอน ต้องจัดการ "ล้อและความสูง" อย่างไร?',
+  ch:['ปลดล้อเตียงให้เลื่อนได้คล่อง แล้วปรับเตียงต่ำสุด','ล็อกล้อทั้งเตียงและเปล ปรับเตียงระดับเอวคนเตี้ยที่สุดในทีม และสูงกว่าเปลเล็กน้อย','ล็อกล้อเฉพาะเปลนอน ปรับเตียงให้สูงกว่าเปลมาก ๆ','ไม่ต้องปรับความสูง แค่ล็อกล้อเตียงก็พอ'],a:1,
+  ex:'ล็อกล้อทุกคันกันอุปกรณ์เลื่อนหนี ปรับเตียงระดับเอวของคนที่เตี้ยที่สุดในทีม และให้เตียงสูงกว่าเปลเล็กน้อยเพื่อใช้แรงโน้มถ่วงช่วยผ่อนแรง'},
+ {q:'ขณะยกหรือดันผู้ป่วย ควรใช้กล้ามเนื้อส่วนใดออกแรง?',
+  ch:['หลังส่วนล่างเป็นหลัก','ข้อมือและปลายแขน','ต้นขา สะโพก และแขนท่อนบน ร่วมกับเกร็งหน้าท้อง','คอและบ่า'],a:2,
+  ex:'ใช้กล้ามเนื้อมัดใหญ่ (ต้นขา สะโพก แขนท่อนบน) โดยเกร็งหน้าท้องพยุงกระดูกสันหลัง — ให้ขาทำงาน อย่าให้หลังทำงาน'},
+ {q:'ต้องเปลี่ยนทิศทางขณะพยุงผู้ป่วยไปรถเข็น ควรทำอย่างไร?',
+  ch:['บิดเอวเร็ว ๆ ให้พ้นทาง','ก้มหลังแล้วหมุนตัว','ก้าวเท้าหมุนไปพร้อมกันทั้งตัว (Pivot Turn) ไม่บิดเอว','ถอยหลังลากผู้ป่วย'],a:2,
+  ex:'ใช้ Pivot Turn: ก้าวเท้าหมุนทั้งตัว ให้ไหล่ สะโพก และเท้าหันไปทางเดียวกัน การก้มพร้อมบิดเอวคือท่าที่อันตรายที่สุดต่อหลัง'},
+ {q:'ผู้ป่วยช่วยตัวเองไม่ได้ จะย้ายจากเตียงไปเปลนอน ควรใช้กี่คนและอุปกรณ์ใด?',
+  ch:['1 คน กับ Transfer belt','2 คน อุ้มยกด้วยแรงคน','3–4 คน กับ Draw sheet และ Slide board','กี่คนก็ได้ ไม่ต้องใช้อุปกรณ์'],a:2,
+  ex:'ใช้ทีม 3–4 คนขึ้นไป มีผู้นำ 1 คนที่หัวเตียงนับ 1-2-3 ร่วมกับ Draw sheet (จับหงายมือ) และ Slide board เพื่อเลื่อนแทนการยก'},
+ {q:'ควรปรับความสูงเตียงให้อยู่ระดับใดก่อนเคลื่อนย้าย?',
+  ch:['ระดับเอวของคนที่เตี้ยที่สุดในทีม','ระดับเอวของคนที่สูงที่สุด','ระดับอกของผู้ยก','ต่ำติดพื้นเสมอ'],a:0,
+  ex:'ปรับระดับเอวของคนที่เตี้ยที่สุดในทีม เพื่อไม่ให้ใครในทีมต้องก้มหลังหรือยกแขนสูงเกินไป'},
+ {q:'MSI อันตรายจากการทำงานที่พบบ่อยที่สุดในบุคลากรสุขภาพ ย่อมาจากอะไร?',
+  ch:['Multiple System Illness','Musculoskeletal Injury — การบาดเจ็บระบบกล้ามเนื้อและกระดูก','Medical Safety Incident','Muscle Strain Index'],a:1,
+  ex:'MSI = Musculoskeletal Injury ครอบคลุมกล้ามเนื้อ เอ็น ข้อต่อ และเส้นประสาท โดยหลังส่วนล่างรับภาระมากที่สุดจึงบาดเจ็บง่ายที่สุด'},
+ {q:'วิธีจับ Draw sheet (ผ้าขวางเตียง) ที่ถูกต้องคือแบบใด?',
+  ch:['คว่ำมือ กำผ้าแน่น ๆ','หงายมือ (Underhand grip)','ใช้นิ้วเกี่ยวขอบผ้า','ดึงด้วยมือเดียว'],a:1,
+  ex:'จับแบบหงายมือช่วยให้ดึงเลื่อนและพลิกตัวได้กระชับ ลดการบาดเจ็บข้อมือ และกระจายแรงได้ดีกว่า'},
+ {q:'ผู้ป่วยลงน้ำหนักขาไม่ได้เลย ควรเลือกวิธีใดในการย้าย?',
+  ch:['ให้ผู้ช่วยคนเดียวอุ้มยกเร็ว ๆ','ใช้ Transfer belt แล้วดึงให้ยืน','ใช้ Mechanical lift (เครื่องยกผู้ป่วย) แทนแรงคน','ให้ผู้ป่วยกลิ้งไปเอง'],a:2,
+  ex:'ถ้าลงน้ำหนักขาไม่ได้เลย ห้ามใช้แรงคนยกเดี่ยว ให้ใช้เครื่องยกผู้ป่วย (Mechanical lift) เพื่อความปลอดภัยทั้งสองฝ่าย'},
+ {q:'ระหว่างย้าย หากผู้ป่วยกำลังจะล้ม ควรทำอย่างไร?',
+  ch:['ฝืนรั้งและยกตัวผู้ป่วยไว้ให้ได้','ประคองให้ค่อย ๆ ลงสู่พื้นผิวที่ใกล้ที่สุด พร้อมปกป้องศีรษะ แล้วขอความช่วยเหลือ','ปล่อยมือทันทีแล้วถอยห่าง','รีบดึงผู้ป่วยขึ้นเตียงให้เร็วที่สุด'],a:1,
+  ex:'อย่าฝืนรั้งเพราะผู้ย้ายจะบาดเจ็บด้วย ให้ประคองลงพื้นผิวใกล้ที่สุด (เตียง เก้าอี้ หรือพื้น) ปกป้องศีรษะ เรียกความช่วยเหลือ ประเมินการบาดเจ็บและรายงานทุกครั้ง'},
+ {q:'"งานยังไม่จบ" หลังย้ายผู้ป่วย จนกว่าจะครบสิ่งใด?',
+  ch:['ห่มผ้าให้ผู้ป่วยเรียบร้อย','ยกไม้กั้นเตียงทันที และตรวจสายน้ำเกลือ/ท่อระบายทุกเส้นอยู่ครบ ไม่หักพับ','บันทึกชื่อผู้ย้ายครบทุกคน','เข็นอุปกรณ์ออกจากห้อง'],a:1,
+  ex:'เช็กลิสต์หลังย้าย: ยกไม้กั้นทันที ตรวจสายทุกเส้น จัดท่าตามแนวลำตัว ล็อกล้อ วางกริ่งเรียกใกล้มือ ประเมินอาการและบันทึก'}
+];
+const GLOSS=[
+ {en:'Safe Patient Handling',th:'การเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย',def:'หลักการและกระบวนการย้ายผู้ป่วยเพื่อป้องกันการบาดเจ็บทั้งผู้ป่วยและบุคลากร'},
+ {en:'Body Mechanics',th:'กลศาสตร์ร่างกาย',def:'การใช้กล้ามเนื้อ กระดูก และระบบประสาทประสานกันเพื่อทรงตัวและลดการบาดเจ็บ'},
+ {en:'Base of Support',th:'ฐานรองรับน้ำหนัก',def:'พื้นที่ระหว่างเท้าทั้งสองข้าง ยิ่งกว้างพอดี (ประมาณช่วงไหล่) ยิ่งทรงตัวมั่นคง'},
+ {en:'Center of Gravity',th:'จุดศูนย์ถ่วง',def:'จุดรวมน้ำหนักของร่างกาย การย่อเข่าช่วยลดจุดนี้ให้ต่ำลงและมั่นคงขึ้น'},
+ {en:'Body Alignment',th:'แนวลำตัว',def:'การจัดศีรษะ กระดูกสันหลัง สะโพก และเท้าให้อยู่ในแนวตรงตามธรรมชาติ'},
+ {en:'MSI (Musculoskeletal Injury)',th:'การบาดเจ็บระบบกล้ามเนื้อและกระดูก',def:'อาการบาดเจ็บของกล้ามเนื้อ เอ็น ข้อต่อ และเส้นประสาทจากการทำงาน พบบ่อยที่สุดในบุคลากรสุขภาพ'},
+ {en:'Patient Assessment',th:'การประเมินผู้ป่วย',def:'ตรวจความรู้สึกตัว สัญญาณชีพ ข้อจำกัด และกำลังกล้ามเนื้อก่อนย้ายทุกครั้ง'},
+ {en:'Lock the Brakes',th:'การล็อกล้อ',def:'ล็อกห้ามล้อของเตียง เปลนอน หรือรถเข็น เพื่อป้องกันการเลื่อนไถลขณะย้าย'},
+ {en:'Pivot Turn',th:'การก้าวเท้าหมุนตัว',def:'เปลี่ยนทิศทางโดยก้าวเท้าหมุนไปทั้งตัวพร้อมกัน โดยไม่บิดเอว'},
+ {en:'Transfer Aids',th:'อุปกรณ์ช่วยเคลื่อนย้าย',def:'เครื่องมือช่วยผ่อนแรง เน้นการเลื่อนแทนการยก เช่น Slide board, Draw sheet, Transfer belt'},
+ {en:'Slide board / Pat slide',th:'แผ่นรองเลื่อนตัวผู้ป่วย',def:'แผ่นพลาสติกบางผิวลื่น ใช้เป็นสะพานเลื่อนตัวผู้ป่วยในแนวราบระหว่างเตียงกับเปล'},
+ {en:'Draw sheet',th:'ผ้าขวางเตียง',def:'ผ้าฝ้ายหนาปูใต้ตัวผู้ป่วยช่วงไหล่ถึงสะโพก ใช้จับแบบหงายมือเพื่อเลื่อนหรือพลิกตัว'},
+ {en:'Transfer belt / Gait belt',th:'เข็มขัดพยุงตัว',def:'เข็มขัดคาดรอบเอวผู้ป่วย ให้มีจุดจับที่มั่นคงขณะพยุงลุกยืนหรือหมุนตัว'},
+ {en:'Mechanical lift',th:'เครื่องยกผู้ป่วย',def:'อุปกรณ์เครื่องกลสำหรับยกผู้ป่วยที่ไม่สามารถลงน้ำหนักขาได้เลย แทนการใช้แรงคน'},
+ {en:'Pivot Transfer',th:'การย้ายตัวแบบหมุนตัว',def:'เทคนิคย้ายผู้ป่วยจากเตียงไปรถเข็น โดยให้ผู้ป่วยลุกยืนและก้าวเท้าหมุนตัวลงนั่ง'},
+ {en:'Fall Prevention',th:'การป้องกันการพลัดตกหกล้ม',def:'แนวทางป้องกันและรับมืออย่างปลอดภัยเมื่อผู้ป่วยเสียหลักหรือกำลังจะล้ม'}
+];
+/* ================= CORE ================= */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={menu:'M3 6h18M3 12h18M3 18h18',x:'M6 6l12 12M18 6L6 18',
+search:'M21 21l-4.35-4.35M17 11a6 6 0 1 1-12 0a6 6 0 0 1 12 0',
+cards:'M7 7h13v13H7zM4 17V4h13',quiz:'M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 12l2.5 2.5L16 9',
+book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
+sun:'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+up:'M12 19V5M5 12l7-7l7 7',right:'M5 12h14M12 5l7 7l-7 7',left:'M19 12H5M12 19l-7-7l7-7',
+play:'M8 5v14l11-7z',pause:'M7 5h4v14H7zM13 5h4v14h-4z',
+reset:'M2.5 4v6h6M4.6 15a8.5 8.5 0 1 0 1.9-8.9L2.5 10',
+shuffle:'M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5',
+flip:'M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',
+check:'M20 6L9 17l-5-5',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+alert:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+zap:'M13 2L3 14h9l-1 8l10-12h-9l1-8z',
+move:'M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20',
+heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6l1-1a5.5 5.5 0 0 0 0-7.8z'};
+function icon(n,fill){return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"'+(fill?' data-fill="1"':'')+'><path d="'+(IC[n]||'')+'"/></svg>';}
+const rootEl=document.documentElement;
+let theme='light';try{theme=localStorage.getItem('sph-theme')||'light';}catch(err){}
+function setTheme(t){theme=t;rootEl.setAttribute('data-theme',t);try{localStorage.setItem('sph-theme',t);}catch(err){}
+ $('#themeBtn').innerHTML=icon(t==='dark'?'sun':'moon');$('#themeBtn').setAttribute('aria-label',t==='dark'?'สลับเป็นโหมดสว่าง':'สลับเป็นโหมดมืด');}
+const SECS=$$('.sec').map(el=>({el,id:el.id,n:el.getAttribute('data-n'),t:el.getAttribute('data-t'),p:el.getAttribute('data-p')}));
+const PARTS={'1':['ส่วนที่ 1','ทำไมต้องถูกหลัก + คำศัพท์','teal'],'2':['ส่วนที่ 2','ก่อนเคลื่อนย้าย · ข้อ 1–4','green'],'3':['ส่วนที่ 3','กลศาสตร์ร่างกาย · ข้อ 5–10','blue'],'4':['ส่วนที่ 4','อุปกรณ์และเทคนิค · ข้อ 11','amber'],'5':['ส่วนที่ 5','สรุป ทบทวน งานกลุ่ม','violet'],'6':['ภาคผนวก','สรุปอ่านสอบ · อภิธานศัพท์','brand']};
+function buildSide(){
+ let h='',cur='';
+ SECS.forEach(s=>{
+  if(s.p!==cur){cur=s.p;const P=PARTS[cur];h+='<div class="sg-t"><i class="dot d-'+P[2]+'"></i><b>'+P[0]+'</b><span>'+P[1]+'</span></div>';}
+  h+='<a class="sl" href="#'+s.id+'" data-go="'+s.id+'"><b>'+s.n+'</b><span>'+s.t+'</span></a>';
+ });
+ $('#sideNav').innerHTML=h;
+}
+function drawer(open){$('#side').classList.toggle('open',open);$('#sideScrim').classList.toggle('show',open);}
+function closeSearch(){$('#searchDrop').classList.remove('open');}
+function goTo(id){const el=document.getElementById(id);if(!el)return;drawer(false);closeSearch();
+ el.scrollIntoView({behavior:'smooth',block:'start'});
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+ setTimeout(()=>el.classList.remove('flash'),1900);}
+let activeId='';
+function spy(){
+ const y=window.scrollY+120;let cur=SECS[0];
+ for(let i=0;i<SECS.length;i++){const s=SECS[i];if(s.el.getBoundingClientRect().top+window.scrollY<=y)cur=s;else break;}
+ if(cur&&cur.id!==activeId){activeId=cur.id;
+  $$('.sl').forEach(a=>a.classList.toggle('on',a.getAttribute('data-go')===cur.id));
+  const on=$('.sl.on'),nav=$('#sideNav');
+  if(on&&nav){const r=on.offsetTop;if(r<nav.scrollTop+30||r>nav.scrollTop+nav.clientHeight-70)nav.scrollTop=r-nav.clientHeight/2;}
+ }
+ const max=rootEl.scrollHeight-window.innerHeight;
+ const p=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+ $('#readProg').style.width=p+'%';$('#sideProgFill').style.width=p+'%';$('#sideProgTxt').textContent='อ่านแล้ว '+p+'%';
+ $('#toTop').classList.toggle('show',window.scrollY>600);
+}
+let spyTick=false;
+window.addEventListener('scroll',()=>{if(!spyTick){spyTick=true;requestAnimationFrame(()=>{spy();spyTick=false;});}},{passive:true});
+let IDX=[];
+function buildIdx(){IDX=SECS.map(s=>({id:s.id,n:s.n,t:s.t,txt:s.el.textContent.replace(/\s+/g,' ')}));}
+function doSearch(){
+ const q=$('#searchBox').value.trim().toLowerCase(),drop=$('#searchDrop');
+ if(q.length<2){closeSearch();return;}
+ const hits=[];
+ IDX.forEach(it=>{const ti=it.t.toLowerCase().indexOf(q),xi=it.txt.toLowerCase().indexOf(q);
+  if(ti>-1||xi>-1)hits.push({it,ti,xi,score:(ti>-1?2:0)+(xi>-1?1:0)});});
+ hits.sort((a,b)=>b.score-a.score);
+ const top=hits.slice(0,8);
+ if(!top.length){drop.innerHTML='<div class="sr-none">ไม่พบ "'+escH(q)+'" — ลองคำอื่น เช่น ล็อกล้อ, ย่อเข่า, Pivot</div>';drop.classList.add('open');return;}
+ drop.innerHTML=top.map(h=>{
+  const useTxt=h.xi>-1,src=useTxt?h.it.txt:h.it.t,i=useTxt?h.xi:h.ti;
+  const a=Math.max(0,i-30),b=Math.min(src.length,i+q.length+56);
+  return '<button class="sr" data-go="'+h.it.id+'"><b>'+h.it.n+'</b><span class="sr-t">'+escH(h.it.t)+'</span><span class="sr-s">'+(a>0?'…':'')+escH(src.slice(a,i))+'<mark>'+escH(src.slice(i,i+q.length))+'</mark>'+escH(src.slice(i+q.length,b))+(b<src.length?'…':'')+'</span></button>';
+ }).join('');
+ drop.classList.add('open');
+}
+let lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;$('#scrim').hidden=false;
+ ['mFlash','mQuiz','mGloss'].forEach(m=>{document.getElementById(m).hidden=(m!==id);});
+ document.body.classList.add('lock');const c=$('#'+id+' .m-close');if(c)c.focus();}
+function closeModal(){$('#scrim').hidden=true;document.body.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+const fc={order:FLASH.map((x,i)=>i),pos:0,flip:false};
+function fcRender(){
+ const card=FLASH[fc.order[fc.pos]];
+ $('#fcFront').textContent=card.f;$('#fcBack').textContent=card.b;
+ $('#fcCount').textContent=(fc.pos+1)+' / '+FLASH.length;
+ $('#fcBar').style.width=((fc.pos+1)/FLASH.length*100)+'%';
+ const el=$('#fcCard');el.classList.add('noT');el.classList.remove('flipped');fc.flip=false;void el.offsetWidth;el.classList.remove('noT');
+}
+function fcFlip(){fc.flip=!fc.flip;$('#fcCard').classList.toggle('flipped',fc.flip);}
+function fcMove(d){fc.pos=(fc.pos+d+FLASH.length)%FLASH.length;fcRender();}
+function fcShuffle(){for(let i=fc.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=fc.order[i];fc.order[i]=fc.order[j];fc.order[j]=t;}fc.pos=0;fcRender();}
+const qz={i:0,score:0,picked:-1,done:false};
+function qRender(){
+ const body=$('#quizBody');
+ if(qz.done){
+  const pct=Math.round(qz.score/QUIZ.length*100);
+  const msg=pct>=80?'ยอดเยี่ยม! พร้อมเคลื่อนย้ายผู้ป่วยอย่างปลอดภัย':pct>=50?'ดีแล้ว — ทบทวนข้อที่พลาดอีกนิดเดียว':'กลับไปอ่าน "สรุปอ่านสอบ" แล้วลองใหม่อีกครั้ง';
+  const zone=pct>=80?'ok':pct>=50?'warn':'bad',C=2*Math.PI*52;
+  body.innerHTML='<div class="q-result"><div class="q-ringwrap"><svg viewBox="0 0 120 120" class="q-ring"><circle cx="60" cy="60" r="52" class="qr-bg"/><circle cx="60" cy="60" r="52" class="qr-fg '+zone+'" stroke-dasharray="'+(C*pct/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="q-score"><b>'+qz.score+'/'+QUIZ.length+'</b><span>'+pct+'%</span></div></div><h3>'+msg+'</h3><div class="q-actions"><button class="btn" data-act="retry">'+icon('reset')+'ทำใหม่</button><button class="btn ghost" data-act="exam">'+icon('book')+'เปิดสรุปอ่านสอบ</button><button class="btn ghost" data-act="close">ปิด</button></div></div>';
+  return;
+ }
+ const q=QUIZ[qz.i];
+ let h='<div class="q-top"><span>ข้อ '+(qz.i+1)+' / '+QUIZ.length+'</span><span class="q-scorechip">'+icon('check')+' ถูก '+qz.score+'</span></div><div class="q-bar"><i style="width:'+(qz.i/QUIZ.length*100)+'%"></i></div><h3 class="q-q">'+escH(q.q)+'</h3><div class="q-chs">';
+ q.ch.forEach((c,k)=>{h+='<button class="q-ch" data-act="pick" data-k="'+k+'"><b>'+String.fromCharCode(65+k)+'</b><span>'+escH(c)+'</span></button>';});
+ h+='</div><div class="q-ex" hidden></div><div class="q-next" hidden><button class="btn" data-act="next">'+(qz.i<QUIZ.length-1?'ข้อถัดไป':'ดูผลคะแนน')+' '+icon('right')+'</button></div>';
+ body.innerHTML=h;
+}
+function qPick(k){
+ if(qz.picked>-1)return;qz.picked=k;const q=QUIZ[qz.i];
+ if(k===q.a)qz.score++;
+ $$('.q-ch',$('#quizBody')).forEach((b,bi)=>{b.disabled=true;if(bi===q.a)b.classList.add('ok');else if(bi===k)b.classList.add('bad');else b.classList.add('dim');});
+ const ex=$('.q-ex',$('#quizBody'));ex.hidden=false;ex.classList.add(k===q.a?'ok':'bad');
+ ex.innerHTML='<b>'+(k===q.a?'✔ ถูกต้อง!':'✘ ยังไม่ถูก — เฉลยข้อ '+String.fromCharCode(65+q.a))+'</b><p>'+escH(q.ex)+'</p>';
+ $('.q-next',$('#quizBody')).hidden=false;
+ $('.q-scorechip',$('#quizBody')).innerHTML=icon('check')+' ถูก '+qz.score;
+}
+function glossRender(q,grid,count){
+ const s=(q||'').trim().toLowerCase();
+ const list=GLOSS.filter(g=>!s||(g.en+' '+g.th+' '+g.def).toLowerCase().indexOf(s)>-1);
+ grid.innerHTML=list.length?list.map(g=>'<div class="g-card"><div class="g-en">'+escH(g.en)+'</div><div class="g-th">'+escH(g.th)+'</div><p>'+escH(g.def)+'</p></div>').join(''):'<div class="sr-none">ไม่พบคำที่ค้นหา — ลองคำไทยหรืออังกฤษ เช่น belt, เข็มขัด</div>';
+ count.textContent=list.length+' คำ';
+}
+function ckUpdate(){
+ const boxes=$$('.ck'),done=boxes.filter(b=>b.checked).length;
+ $('#ckCount').textContent=done+' / '+boxes.length;
+ $('#ckDone').hidden=done<boxes.length;
+ if(done===boxes.length){const bu=$('#ckBurst');bu.classList.remove('go');void bu.offsetWidth;bu.classList.add('go');}
+}
+/* ================= SCENE SVG ================= */
+const ASSIST_SVG=`<svg viewBox="0 0 640 340" class="scene" role="img" aria-label="การช่วยพยุงผู้ป่วยที่ขอบเตียง">
+<line x1="20" y1="274" x2="620" y2="274" class="p-ground"/>
+<rect x="352" y="196" width="248" height="24" rx="6" class="sc-bed"/><rect x="362" y="220" width="10" height="52" class="sc-bedleg"/><rect x="580" y="220" width="10" height="52" class="sc-bedleg"/><rect x="356" y="182" width="44" height="14" rx="7" class="tv-pillow"/><rect x="348" y="150" width="8" height="70" rx="4" class="sc-bedleg"/>
+<path d="M382,192L352,198" class="sc-gownleg"/><path d="M352,198L348,258" class="sc-gownleg"/><path d="M348,258h16" class="p-shoe"/>
+<path d="M382,192L386,148" class="sc-gown"/><circle cx="388" cy="130" r="14" class="p-head"/>
+<path d="M386,152L362,176L344,184" class="sc-skinarm"/>
+<path d="M218,270L232,224L258,200" class="p-leg2"/><path d="M209,270h20" class="p-shoe2"/>
+<path d="M292,270L302,224L258,200" class="p-leg"/><path d="M283,270h22" class="p-shoe"/>
+<path d="M258,200Q262,172 282,146" class="p-shirt"/><circle cx="289" cy="128" r="14" class="p-head"/>
+<path d="M282,154L316,178L350,190" class="p-arm2"/><path d="M282,150L312,168L342,182" class="p-arm"/>
+<line x1="289" y1="128" x2="250" y2="44" class="p-anno-line"/><rect x="167" y="31" width="166" height="24" rx="12" class="p-anno-box"/><text x="250" y="47" text-anchor="middle" class="p-anno-txt">หันหน้าเข้าหาผู้ป่วย</text>
+<line x1="258" y1="200" x2="120" y2="120" class="p-anno-line"/><rect x="52" y="107" width="136" height="24" rx="12" class="p-anno-box"/><text x="120" y="123" text-anchor="middle" class="p-anno-txt">ย่อเข่า หลังตรง</text>
+<line x1="346" y1="186" x2="470" y2="64" class="p-anno-line"/><rect x="380" y="51" width="180" height="24" rx="12" class="p-anno-box"/><text x="470" y="67" text-anchor="middle" class="p-anno-txt">จับประคองที่แขน ไม่ดึงมือ</text>
+<line x1="255" y1="270" x2="150" y2="306" class="p-anno-line"/><rect x="76" y="293" width="148" height="24" rx="12" class="p-anno-box"/><text x="150" y="309" text-anchor="middle" class="p-anno-txt">ยืนแยกเท้า ฐานมั่นคง</text>
+<line x1="398" y1="130" x2="545" y2="120" class="p-anno-line"/><rect x="474" y="107" width="142" height="24" rx="12" class="p-anno-box"/><text x="545" y="123" text-anchor="middle" class="p-anno-txt">ผู้ป่วยนั่งขอบเตียง</text>
+</svg>`;
+const PIVOTSCENE_SVG=`<svg viewBox="0 0 640 340" class="scene" role="img" aria-label="การย้ายเตียงไปรถเข็นด้วย Transfer belt">
+<line x1="20" y1="274" x2="620" y2="274" class="p-ground"/>
+<circle cx="508" cy="232" r="36" class="sc-wheel"/><circle cx="508" cy="232" r="5" class="sc-hub"/><circle cx="462" cy="262" r="8" class="sc-wheel"/>
+<rect x="452" y="182" width="86" height="14" rx="6" class="sc-seat"/><rect x="528" y="128" width="10" height="58" rx="5" class="sc-seat"/><rect x="462" y="168" width="56" height="8" rx="4" class="sc-seat"/><line x1="462" y1="196" x2="462" y2="258" class="sc-frame"/><rect x="452" y="258" width="22" height="6" rx="3" class="sc-seat"/>
+<path d="M398,196L416,222" class="sc-gownleg"/><path d="M416,222L410,262" class="sc-gownleg"/><path d="M410,262h14" class="p-shoe"/>
+<path d="M398,196L424,146" class="sc-gown"/><circle cx="431" cy="129" r="14" class="p-head"/>
+<path d="M424,150L452,166L470,170" class="sc-skinarm"/>
+<path d="M388,190L410,198" class="sc-belt"/><circle cx="399" cy="194" r="5" class="sc-beltloop"/>
+<path d="M300,270L314,226L336,206" class="p-leg2"/><path d="M291,270h20" class="p-shoe2"/>
+<path d="M368,270L376,226L336,206" class="p-leg"/><path d="M359,270h22" class="p-shoe"/>
+<path d="M336,206Q340,176 356,152" class="p-shirt"/><circle cx="362" cy="135" r="14" class="p-head"/>
+<path d="M356,160L382,182L402,196" class="p-arm2"/><path d="M356,156L380,176L394,190" class="p-arm"/>
+<circle cx="396" cy="224" r="11" class="sc-kneehl"/>
+<line x1="362" y1="135" x2="250" y2="40" class="p-anno-line"/><rect x="185" y="27" width="130" height="24" rx="12" class="p-anno-box"/><text x="250" y="43" text-anchor="middle" class="p-anno-txt">ย่อเข่า หลังตรง</text>
+<line x1="399" y1="194" x2="520" y2="56" class="p-anno-line"/><rect x="443" y="43" width="154" height="24" rx="12" class="p-anno-box"/><text x="520" y="59" text-anchor="middle" class="p-anno-txt">มือจับที่ Transfer belt</text>
+<line x1="396" y1="224" x2="180" y2="306" class="p-anno-line"/><rect x="86" y="293" width="188" height="24" rx="12" class="p-anno-box"/><text x="180" y="309" text-anchor="middle" class="p-anno-txt">เข่าประกบเข่า กันเข่าทรุด</text>
+<line x1="470" y1="170" x2="540" y2="118" class="p-anno-line"/><rect x="446" y="105" width="188" height="24" rx="12" class="p-anno-box"/><text x="540" y="121" text-anchor="middle" class="p-anno-txt">ผู้ป่วยจับพนักแขนช่วยพยุง</text>
+</svg>`;
+const TEAM9_SVG=`<svg viewBox="0 0 640 300" class="scene" role="img" aria-label="ทีมเคลื่อนย้ายผู้ป่วยรอบเตียง">
+<rect x="250" y="105" width="190" height="95" rx="10" class="tv-bed"/><rect x="258" y="115" width="26" height="75" rx="6" class="tv-pillow"/>
+<rect x="300" y="128" width="120" height="44" rx="20" class="tv-body"/><circle cx="312" cy="150" r="10" class="p-head"/>
+<g class="sc-iv"><line x1="470" y1="85" x2="470" y2="55"/><rect x="462" y="38" width="16" height="20" rx="4"/><line x1="470" y1="85" x2="428" y2="132" class="thin"/></g>
+<g class="ts leader" data-role="หัวเตียง · ผู้นำทีม — ประคองศีรษะ-ไหล่ และเป็นคนนับสัญญาณ" tabindex="0"><circle cx="222" cy="152" r="16"/><text x="222" y="157" text-anchor="middle">1</text></g>
+<g class="ts" data-role="ข้างเตียงซ้าย คนที่ 2 — ประคองลำตัวและสายต่าง ๆ" tabindex="0"><circle cx="300" cy="72" r="16"/><text x="300" y="77" text-anchor="middle">2</text></g>
+<g class="ts" data-role="ข้างเตียงซ้าย คนที่ 3 — ประคองสะโพกและขา" tabindex="0"><circle cx="380" cy="72" r="16"/><text x="380" y="77" text-anchor="middle">3</text></g>
+<g class="ts" data-role="ข้างเตียงขวา คนที่ 4 — รับและดึงพร้อมกันตามสัญญาณ" tabindex="0"><circle cx="300" cy="232" r="16"/><text x="300" y="237" text-anchor="middle">4</text></g>
+<g class="ts" data-role="ข้างเตียงขวา คนที่ 5 — ประคองช่วงล่างและจัดท่า" tabindex="0"><circle cx="380" cy="232" r="16"/><text x="380" y="237" text-anchor="middle">5</text></g>
+<g class="ts" data-role="ปลายเท้า · เจ้าหน้าที่ประสานงาน — ดูแลอุปกรณ์และเส้นทาง" tabindex="0"><circle cx="472" cy="152" r="16"/><text x="472" y="157" text-anchor="middle">6</text></g>
+<text x="320" y="290" text-anchor="middle" class="sim-sub">แตะที่สมาชิกทีมเพื่อดูบทบาท · ผู้นำ 1 คนให้สัญญาณ ทุกคนออกแรงพร้อมกัน</text>
+</svg>`;
+const TEAM_SVG=`<svg viewBox="0 0 640 300" class="simsvg" role="img" aria-label="การทำงานเป็นทีม นับ 1-2-3">
+<rect x="230" y="110" width="180" height="90" rx="10" class="tv-bed"/><rect x="238" y="120" width="22" height="70" rx="6" class="tv-pillow"/>
+<g id="teamPatient"><rect x="-55" y="-18" width="110" height="36" rx="18" class="tv-body"/><circle cx="-38" cy="0" r="10" class="p-head"/></g>
+<g class="staff leader" transform="translate(200,155)"><circle r="16"/><text y="5" text-anchor="middle">1</text></g>
+<g class="staff" transform="translate(320,75)"><circle r="16"/><text y="5" text-anchor="middle">2</text></g>
+<g class="staff" transform="translate(320,235)"><circle r="16"/><text y="5" text-anchor="middle">3</text></g>
+<g class="staff" transform="translate(445,155)"><circle r="16"/><text y="5" text-anchor="middle">4</text></g>
+<text x="200" y="196" text-anchor="middle" class="sim-sub">ผู้นำ · นับสัญญาณ</text>
+<text x="320" y="44" text-anchor="middle" class="sim-sub">ผู้ช่วย 2</text>
+<text x="320" y="274" text-anchor="middle" class="sim-sub">ผู้ช่วย 3</text>
+<text x="445" y="196" text-anchor="middle" class="sim-sub">ผู้ช่วย 4</text>
+</svg>`;
+const PT_SVG=`<svg viewBox="0 0 360 240" class="simsvg" role="img" aria-label="เปรียบเทียบ Pivot กับการบิดเอว">
+<circle cx="180" cy="112" r="86" class="pt-ring"/>
+<path d="M243,52 A86,86 0 0 1 264,130" class="pt-arrow"/>
+<path d="M258,124l6,8l8,-6" class="pt-arrowhead"/>
+<g transform="translate(180,112)"><g id="ptAll">
+<g id="ptFeetG"><ellipse cx="-13" cy="17" rx="7" ry="11" class="pt-foot"/><ellipse cx="13" cy="17" rx="7" ry="11" class="pt-foot"/></g>
+<g id="ptUp"><rect x="-1" y="8" width="2" height="16" fill="none" stroke="none"/><rect x="-30" y="-20" width="60" height="11" rx="5.5" class="pt-sh"/><circle cx="0" cy="-14" r="11" class="p-head"/></g>
+<circle id="ptWaist" cx="0" cy="0" r="9" class="pt-waist"/>
+</g></g>
+<text x="180" y="18" text-anchor="middle" class="sim-sub">เริ่ม: หันหน้าหาผู้ป่วย</text>
+<text x="300" y="160" text-anchor="middle" class="sim-sub">เป้าหมาย →</text>
+<text x="180" y="228" text-anchor="middle" class="sim-sub">มุมมองด้านบน · หมุนไปทางขวา ≈ 78°</text>
+</svg>`;
+const TV_SVG=`<svg viewBox="0 0 760 420" class="simsvg" role="img" aria-label="แบบจำลองย้ายเตียงไปเปลนอน">
+<rect x="60" y="120" width="280" height="190" rx="12" class="tv-bed"/><rect x="72" y="150" width="34" height="130" rx="8" class="tv-pillow"/>
+<text x="200" y="106" text-anchor="middle" class="sim-lbl">เตียง · สูงกว่าเล็กน้อย</text>
+<rect x="430" y="135" width="280" height="160" rx="12" class="tv-bed alt"/><text x="570" y="121" text-anchor="middle" class="sim-lbl">เปลนอน</text>
+<line id="tvBedRail" x1="340" y1="124" x2="340" y2="306" class="rail down"/>
+<g id="tvStRails" class="rails"><line x1="430" y1="139" x2="430" y2="291"/><line x1="710" y1="139" x2="710" y2="291"/></g>
+<rect id="tvBoard" x="310" y="165" width="170" height="100" rx="10" class="tv-board"/>
+<text x="395" y="158" text-anchor="middle" class="sim-sub boardlbl">Slide board</text>
+<g id="tvIV" class="tv-iv"><line x1="350" y1="100" x2="350" y2="66"/><rect x="342" y="46" width="16" height="22" rx="4"/><line x1="350" y1="100" x2="332" y2="142" class="thin"/></g>
+<g class="tv-lock" transform="translate(84,332)"><rect x="-8" y="-2" width="16" height="12" rx="3"/><path d="M-4,-2v-3a4,4 0 0 1 8,0v3"/></g>
+<g class="tv-lock" transform="translate(316,332)"><rect x="-8" y="-2" width="16" height="12" rx="3"/><path d="M-4,-2v-3a4,4 0 0 1 8,0v3"/></g>
+<g class="tv-lock" transform="translate(452,318)"><rect x="-8" y="-2" width="16" height="12" rx="3"/><path d="M-4,-2v-3a4,4 0 0 1 8,0v3"/></g>
+<g class="tv-lock" transform="translate(688,318)"><rect x="-8" y="-2" width="16" height="12" rx="3"/><path d="M-4,-2v-3a4,4 0 0 1 8,0v3"/></g>
+<g class="tvstaff" transform="translate(200,70)"><circle r="17"/><text y="6" text-anchor="middle">1</text></g>
+<text x="200" y="38" text-anchor="middle" class="sim-sub">คนที่ 1 · ฝั่งตรงข้ามเปล ประคองอก-สะโพก</text>
+<g class="tvstaff" transform="translate(500,352)"><circle r="17"/><text y="6" text-anchor="middle">2</text></g>
+<g class="tvstaff" transform="translate(620,352)"><circle r="17"/><text y="6" text-anchor="middle">3</text></g>
+<text x="560" y="392" text-anchor="middle" class="sim-sub">คนที่ 2–3 · ฝั่งเปล จับผ้าหงายมือ ดึงเลื่อน</text>
+<g class="tvstaff leader" transform="translate(40,215)"><circle r="17"/><text y="6" text-anchor="middle">4</text></g>
+<text x="40" y="256" text-anchor="middle" class="sim-sub">หัวเตียง</text><text x="40" y="272" text-anchor="middle" class="sim-sub">ผู้นำ · นับ</text>
+<g id="tvPatient"><rect x="-85" y="-38" width="170" height="76" rx="12" class="tv-sheet"/><rect x="-70" y="-26" width="140" height="52" rx="24" class="tv-body"/><circle cx="-52" cy="0" r="13" class="p-head"/><g id="tvHands" class="hands"><path d="M-18,-8L4,8M-18,8L4,-8"/></g><g id="tvChin" class="chin"><text x="-40" y="-46" text-anchor="middle" class="sim-sub">คางชิดอก · มือบนอก</text></g></g>
+<g id="tvDone" class="done"><circle cx="688" cy="158" r="15" class="done-c"/><path d="M681,158l5,5l9,-10" class="done-t"/></g>
+</svg>`;
+const PV_SVG=`<svg viewBox="0 0 760 420" class="simsvg" role="img" aria-label="แบบจำลองย้ายเตียงไปรถเข็น Pivot Transfer">
+<rect x="80" y="60" width="300" height="130" rx="12" class="tv-bed"/><rect x="92" y="74" width="30" height="102" rx="8" class="tv-pillow"/>
+<text x="230" y="46" text-anchor="middle" class="sim-lbl">เตียง</text>
+<line x1="82" y1="190" x2="378" y2="190" class="edge"/>
+<path id="pvArc" class="arc" d="M300,215Q340,260 380,300"/>
+<g id="pvWC"><circle cx="-31" cy="2" r="16" class="wheel"/><circle cx="31" cy="2" r="16" class="wheel"/><rect x="-22" y="-22" width="44" height="44" rx="8" class="seat"/><rect x="-26" y="-32" width="52" height="10" rx="5" class="back"/>
+<g id="pvFootF" class="foot"><rect x="-14" y="23" width="10" height="5" rx="2"/><rect x="4" y="23" width="10" height="5" rx="2"/></g>
+<g id="pvFootD" class="foot"><rect x="-14" y="26" width="10" height="14" rx="3"/><rect x="4" y="26" width="10" height="14" rx="3"/></g>
+<g class="pv-lock" transform="translate(-31,2)"><rect x="-7" y="-2" width="14" height="11" rx="3"/><path d="M-3.5,-2v-2.5a3.5,3.5 0 0 1 7,0v2.5"/></g>
+<g class="pv-lock" transform="translate(31,2)"><rect x="-7" y="-2" width="14" height="11" rx="3"/><path d="M-3.5,-2v-2.5a3.5,3.5 0 0 1 7,0v2.5"/></g></g>
+<g id="pvKnees" class="knees"><circle cx="-6" cy="0" r="4"/><circle cx="6" cy="0" r="4"/></g>
+<g id="pvCarer" class="carer"><g id="pvCarerIn"><rect x="-15" y="-4" width="30" height="9" rx="4.5" class="csh"/><circle r="8" class="p-head"/><circle cx="-8" cy="10" r="3.5" class="hand"/><circle cx="8" cy="10" r="3.5" class="hand"/></g></g>
+<g id="pvPatient"><circle id="pvStand" r="25" class="standring"/>
+<g id="pvLegs" class="legs"><rect x="-12" y="10" width="9" height="22" rx="4"/><rect x="3" y="10" width="9" height="22" rx="4"/></g>
+<g id="pvFeet" class="feet"><ellipse cx="-7" cy="8" rx="6" ry="4"/><ellipse cx="7" cy="8" rx="6" ry="4"/></g>
+<g id="pvShoes" class="shoes"><rect x="-15" y="28" width="12" height="6" rx="3"/><rect x="3" y="28" width="12" height="6" rx="3"/></g>
+<rect x="-16" y="-7" width="32" height="14" rx="7" class="tv-body2"/><circle r="8" class="p-head"/><circle id="pvBelt" r="21" class="belt"/></g>
+<circle id="pvStrong" r="4.5" class="strongdot"/><text id="pvStrongTxt" class="sim-sub" text-anchor="middle">ด้านแข็งแรง</text>
+<g id="pvDone" class="done"><circle cx="36" cy="-36" r="15" class="done-c"/><path d="M29,-36l5,5l9,-10" class="done-t"/></g>
+<text id="pvSit" x="590" y="80" text-anchor="middle" class="sim-sub sit">นั่งห้อยขาสักครู่ กันหน้ามืด</text>
+</svg>`;
+/* ================= MODEL LOGIC ================= */
+const lab={s:56,k:65,b:8,d:16,t:false};
+const LAB_DEF={s:56,k:65,b:8,d:16,t:false};
+function labRender(){
+ $('#labFig').innerHTML=postureSVG(lab,{idp:'lab',labels:true});
+ const load=calcLoad(lab),stab=calcStab(lab);
+ const lf=$('#labLoadFill');lf.style.width=load+'%';lf.className='m-fill '+meterZone(load,true);
+ const sf=$('#labStabFill');sf.style.width=stab+'%';sf.className='m-fill '+meterZone(stab,false);
+ $('#labLoadVal').textContent=load;$('#labStabVal').textContent=stab;
+ const v=verdictOf(load,stab),vd=$('#labVerdict');
+ vd.className='verdict '+v[0];vd.innerHTML=icon(v[0]==='ok'?'check':'alert')+'<span>'+v[1]+'</span>';
+ const chips=[['ข้อ 5 ฐานกว้าง',postureGeom(lab).s>=55],['ข้อ 6 ย่อเข่า',lab.k>=45],['ข้อ 7 หลังตรง',lab.b<=20],['ข้อ 9 ชิดตัว',lab.d<=35],['ข้อ 10 ไม่บิดเอว',!lab.t]];
+ $('#labChips').innerHTML=chips.map(c=>'<span class="pchip '+(c[1]?'ok':'no')+'">'+(c[1]?'✓':'✗')+' '+c[0]+'</span>').join('');
+ $('#labSv').textContent=lab.s<25?'แคบเกินไป':lab.s<45?'ค่อนข้างแคบ':lab.s<=75?'≈ ช่วงไหล่ ✔':'กว้างเกินพอดี';
+ $('#labKv').textContent=lab.k<20?'ยืนขาตรง':lab.k<45?'ย่อเล็กน้อย':'ย่อเข่า-สะโพก ✔';
+ $('#labBv').textContent=lab.b<=20?'หลังตรง ✔':lab.b<=40?'เอียงเล็กน้อย':'ก้มหลังมาก!';
+ $('#labDv').textContent=lab.d<=35?'ชิดลำตัว ✔':lab.d<=65?'ปานกลาง':'ห่างตัวเกินไป';
+}
+function labSync(){$('#labS').value=lab.s;$('#labK').value=lab.k;$('#labB').value=lab.b;$('#labD').value=lab.d;$('#labT').checked=lab.t;}
+function labSet(o){Object.assign(lab,o);labSync();labRender();}
+function ptSet(mode){
+ const all=$('#ptAll'),up=$('#ptUp'),w=$('#ptWaist'),msg=$('#ptMsg');
+ all.style.transform='rotate(0deg)';up.style.transform='rotate(0deg)';w.classList.remove('hurt');
+ void $('#ptFig').offsetWidth;
+ if(mode==='good'){all.style.transform='rotate(78deg)';msg.className='sim-msg ok';msg.innerHTML=icon('check')+'<span>Pivot Turn ถูกวิธี: ก้าวเท้าหมุนทั้งตัว — ไหล่ สะโพก เท้าหันทางเดียวกัน กระดูกสันหลังไม่รับแรงบิด</span>';}
+ else if(mode==='bad'){up.style.transform='rotate(78deg)';w.classList.add('hurt');msg.className='sim-msg bad';msg.innerHTML=icon('alert')+'<span>บิดเฉพาะเอว: เท้ายังอยู่ที่เดิมแต่ไหล่หมุน — เกิดแรงบิดเฉือนที่หลังส่วนล่าง เสี่ยง MSI!</span>';}
+ else{msg.className='sim-msg';msg.innerHTML=icon('move')+'<span>กดปุ่มเพื่อเปรียบเทียบ: หมุนทั้งตัว (ถูก) vs บิดเอว (ผิด) — มุมมองด้านบน</span>';}
+}
+const team={timers:[]};
+function teamClear(){team.timers.forEach(clearTimeout);team.timers=[];const c=$('#teamCount');c.textContent='';c.classList.remove('pop');
+ $$('#teamFig .staff').forEach(x=>x.classList.remove('pull','jerk'));
+ const p=$('#teamPatient');p.classList.remove('moved','jitter');}
+function teamMsg(cls,html){const m=$('#teamMsg');m.className='sim-msg '+cls;m.innerHTML=html;}
+function teamPop(t){const c=$('#teamCount');c.textContent=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}
+function teamRun(good){
+ teamClear();
+ if(good){
+  ['1','2','3','ยก!'].forEach((t,i)=>team.timers.push(setTimeout(()=>teamPop(t),i*650)));
+  team.timers.push(setTimeout(()=>{$$('#teamFig .staff').forEach(x=>x.classList.add('pull'));$('#teamPatient').classList.add('moved');
+   teamMsg('ok',icon('check')+'<span>ออกแรงพร้อมกันตอนนับถึง 3 — แรงกระจายสม่ำเสมอ ผู้ป่วยไม่ถูกกระชาก</span>');},1950));
+  teamMsg('',icon('play')+'<span>ผู้นำกำลังนับ… ทุกคนเตรียมออกแรงพร้อมกัน</span>');
+ }else{
+  $$('#teamFig .staff').forEach((x,i)=>team.timers.push(setTimeout(()=>{x.classList.add('jerk');teamPop(['?!','1','3','2'][i%4]);},150+i*330)));
+  $('#teamPatient').classList.add('jitter');
+  teamMsg('bad',icon('alert')+'<span>ต่างคนต่างยก แรงกระชากไม่พร้อมกัน — เสี่ยงผู้ป่วยตกและทีมบาดเจ็บ ต้องมีผู้นำ 1 คนนับ 1-2-3 เสมอ</span>');
+ }
+}
+const tv={step:0,timers:[],auto:null};
+function tvTimersClear(){tv.timers.forEach(clearTimeout);tv.timers=[];}
+function tvPop(t){const c=$('#tvCount');c.textContent=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}
+function tvCount(done){['1','2','3','เลื่อน!'].forEach((t,i)=>tv.timers.push(setTimeout(()=>{tvPop(t);if(i===3)done();},i*620)));
+ tv.timers.push(setTimeout(()=>{$('#tvCount').textContent='';},2700));}
+function tvApply(anim){
+ const s=tv.step;
+ $('#tvBoard').classList.toggle('on',s>=2&&s<=4);
+ $('#tvIV').classList.toggle('moved',s>=1);
+ $('#tvHands').classList.toggle('on',s===3);
+ $('#tvChin').classList.toggle('on',s===3);
+ $('#tvStRails').classList.toggle('up',s===5);
+ $('#tvDone').classList.toggle('on',s===5);
+ $$('#tvFig .tv-lock').forEach(l=>{l.classList.remove('ping');if(s===0){void l.offsetWidth;l.classList.add('ping');}});
+ $$('#tvFig .tvstaff').forEach(x=>x.classList.toggle('pull',s===4));
+ const P=$('#tvPatient');
+ if(s===2)P.style.transform='translate(212px,186px) rotate(-7deg)';
+ else if(s>=4){
+  if(s===4&&anim){P.style.transform='translate(200px,215px)';tvCount(()=>{P.style.transform='translate(570px,215px)';});}
+  else P.style.transform='translate(570px,215px)';
+ }else P.style.transform='translate(200px,215px)';
+ $$('#tvPills button').forEach((b,i)=>b.classList.toggle('on',i===s));
+ $('#tvStepT').textContent='ขั้นตอนที่ '+(s+1)+' · '+TV_STEPS[s].t;
+ $('#tvStepD').textContent=TV_STEPS[s].d;
+ $('#tvPrev').disabled=s===0;$('#tvNext').disabled=s===5;
+}
+function tvGo(s,anim){tvTimersClear();$('#tvCount').textContent='';tv.step=clampN(s,0,5);tvApply(anim!==false);}
+function tvAutoStop(){if(tv.auto){clearInterval(tv.auto);tv.auto=null;}$('#tvAuto').innerHTML=icon('play')+'<span>เล่นอัตโนมัติ</span>';}
+function tvAutoToggle(){
+ if(tv.auto){tvAutoStop();return;}
+ $('#tvAuto').innerHTML=icon('pause')+'<span>หยุด</span>';
+ if(tv.step>=5)tvGo(0,false);
+ tv.auto=setInterval(()=>{if(tv.step<5)tvGo(tv.step+1,true);else tvAutoStop();},3300);
+}
+const pv={step:0,angle:45,side:1,timers:[],auto:null};
+function pvTimersClear(){pv.timers.forEach(clearTimeout);pv.timers=[];}
+function pvPop(t){const c=$('#pvCount');c.textContent=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}
+function pvCount(done){['1','2','3','ลุก!'].forEach((t,i)=>pv.timers.push(setTimeout(()=>{pvPop(t);if(i===3)done();},i*620)));
+ pv.timers.push(setTimeout(()=>{$('#pvCount').textContent='';},2700));}
+function pvApply(anim){
+ const g=pvCalc(pv.angle,pv.side),s=pv.step;
+ $('#pvWC').style.transform='translate('+g.WC.x+'px,'+g.WC.y+'px) rotate('+g.rot+'deg)';
+ $('#pvArc').setAttribute('d',g.arc);
+ $('#pvStrong').setAttribute('cx',g.P0.x+pv.side*26);$('#pvStrong').setAttribute('cy',g.P0.y+18);
+ $('#pvStrongTxt').setAttribute('x',g.P0.x+pv.side*26);$('#pvStrongTxt').setAttribute('y',g.P0.y+46);
+ $('#pvDone').style.transform='translate('+g.WC.x+'px,'+g.WC.y+'px)';
+ const carPos=s===5?{x:g.C2.x+pv.side*30,y:g.C2.y+26}:(s===4?g.C2:g.C);
+ const patPos=s===5?g.WC:(s===4?g.F:g.P0);
+ const P=$('#pvPatient'),C=$('#pvCarer');
+ const pt='translate('+patPos.x+'px,'+patPos.y+'px)'+(s===4?' rotate('+(pv.side*110)+'deg)':(s===5?' rotate('+g.rot+'deg)':''));
+ const ct='translate('+carPos.x+'px,'+carPos.y+'px)';
+ if(s===3&&anim){P.style.transform='translate('+g.P0.x+'px,'+g.P0.y+'px)';pvCount(()=>{P.style.transform=pt;});}
+ else P.style.transform=pt;
+ C.style.transform=ct;
+ const fa=Math.atan2(patPos.y-carPos.y,patPos.x-carPos.x)*180/Math.PI-90;
+ $('#pvCarerIn').style.transform='rotate('+fa+'deg)';
+ $('#pvKnees').style.transform='translate('+((g.P0.x+g.C.x)/2)+'px,'+((g.P0.y+g.C.y)/2)+'px)';
+ $('#pvBelt').classList.toggle('on',s>=2&&s<=4);
+ C.classList.toggle('on',s>=2);
+ $('#pvKnees').classList.toggle('on',s===2||s===3);
+ $('#pvLegs').classList.toggle('on',s<=2||s===5);
+ $('#pvFeet').classList.toggle('on',s===3||s===4);
+ $('#pvStand').classList.toggle('on',s===3||s===4);
+ $('#pvShoes').classList.toggle('on',s>=1&&s<=2);
+ $('#pvArc').classList.toggle('on',s===4);
+ $('#pvFootF').classList.toggle('on',s<5);
+ $('#pvFootD').classList.toggle('on',s===5);
+ $('#pvDone').classList.toggle('on',s===5);
+ $('#pvSit').classList.toggle('on',s===1);
+ $$('#pvPills button').forEach((b,i)=>b.classList.toggle('on',i===s));
+ $('#pvStepT').textContent='ขั้นตอนที่ '+(s+1)+' · '+PV_STEPS[s].t;
+ $('#pvStepD').textContent=PV_STEPS[s].d;
+ $('#pvPrev').disabled=s===0;$('#pvNext').disabled=s===5;
+ $('#pvAngleVal').textContent=pv.angle+'°';
+ const near=Math.abs(pv.angle-45)<=10,hint=$('#pvHint');
+ hint.className='hint '+(near?'ok':'warn');
+ hint.textContent=near?'≈45° เหมาะสม — หมุนระยะสั้น ใช้ขาข้างแข็งแรงเป็นจุดหมุน':'มุมต่างจาก 45° มาก — ระยะหมุน/เอื้อมไกลขึ้น อาจเสียสมดุล';
+ $('#pvSideL').classList.toggle('on',pv.side===-1);
+ $('#pvSideR').classList.toggle('on',pv.side===1);
+}
+function pvGo(s,anim){pvTimersClear();$('#pvCount').textContent='';pv.step=clampN(s,0,5);pvApply(anim!==false);}
+function pvAutoStop(){if(pv.auto){clearInterval(pv.auto);pv.auto=null;}$('#pvAuto').innerHTML=icon('play')+'<span>เล่นอัตโนมัติ</span>';}
+function pvAutoToggle(){
+ if(pv.auto){pvAutoStop();return;}
+ $('#pvAuto').innerHTML=icon('pause')+'<span>หยุด</span>';
+ if(pv.step>=5)pvGo(0,false);
+ pv.auto=setInterval(()=>{if(pv.step<5)pvGo(pv.step+1,true);else pvAutoStop();},3300);
+}
+/* ================= INIT & EVENTS ================= */
+function init(){
+ buildSide();buildIdx();setTheme(theme);
+ $$('[data-ic]').forEach(el=>{el.insertAdjacentHTML('afterbegin',icon(el.getAttribute('data-ic'),el.hasAttribute('data-fill')));});
+ $('#figAssist').innerHTML=ASSIST_SVG;$('#figPivot').innerHTML=PIVOTSCENE_SVG;
+ $('#teamScene').innerHTML=TEAM9_SVG;$('#teamFig').innerHTML=TEAM_SVG;
+ $('#ptFig').innerHTML=PT_SVG;$('#tvFig').innerHTML=TV_SVG;$('#pvFig').innerHTML=PV_SVG;
+ $('#cmpBad').innerHTML=postureSVG({s:24,k:5,b:55,d:74,t:false},{idp:'cb',badge:'bad',labels:false,cog:false});
+ $('#cmpOk').innerHTML=postureSVG({s:56,k:65,b:8,d:14,t:false},{idp:'co',badge:'ok',labels:false,cog:false});
+ $('#nearFig').innerHTML=postureSVG({s:56,k:45,b:10,d:12,t:false},{idp:'nf',labels:false});
+ $('#farFig').innerHTML=postureSVG({s:56,k:12,b:30,d:86,t:false},{idp:'ff',labels:false});
+ labSync();labRender();ptSet('idle');
+ teamMsg('',icon('move')+'<span>กดปุ่มเพื่อดูผลของ "การออกแรงพร้อมกัน" เทียบกับ "ต่างคนต่างยก"</span>');
+ $('#teamRoleMsg').innerHTML=icon('heart')+'<span>แตะที่สมาชิกทีมหมายเลข 1–6 ในแผนภาพเพื่อดูบทบาทของแต่ละตำแหน่ง</span>';
+ $('#tvPills').innerHTML=TV_STEPS.map((s,i)=>'<button data-i="'+i+'" title="'+escH(s.t)+'">'+(i+1)+'</button>').join('');
+ $('#pvPills').innerHTML=PV_STEPS.map((s,i)=>'<button data-i="'+i+'" title="'+escH(s.t)+'">'+(i+1)+'</button>').join('');
+ tvGo(0,false);pvApply(false);
+ requestAnimationFrame(()=>{$('#tvFig').classList.add('ready');$('#pvFig').classList.add('ready');});
+ fcRender();qRender();
+ glossRender('',$('#glossMGrid'),$('#glossMCount'));
+ glossRender('',$('#glossGrid'),$('#glossCount'));
+ ckUpdate();spy();
+ $('#menuBtn').addEventListener('click',()=>drawer(!$('#side').classList.contains('open')));
+ $('#sideScrim').addEventListener('click',()=>drawer(false));
+ $('#themeBtn').addEventListener('click',()=>setTheme(theme==='dark'?'light':'dark'));
+ $('#toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ $('#searchBox').addEventListener('input',doSearch);
+ $('#searchBox').addEventListener('focus',()=>{if($('#searchBox').value.trim().length>1)doSearch();});
+ $('#searchBox').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const f=$('#searchDrop .sr');if(f){e.preventDefault();goTo(f.getAttribute('data-go'));$('#searchBox').blur();}}
+  if(e.key==='Escape'){closeSearch();$('#searchBox').blur();}
+ });
+ document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();goTo(g.getAttribute('data-go'));return;}
+  const t=e.target.closest('[data-term]');
+  if(t){openModal('mGloss');$('#glossMInput').value=t.getAttribute('data-term');glossRender($('#glossMInput').value,$('#glossMGrid'),$('#glossMCount'));return;}
+  const o=e.target.closest('[data-open]');
+  if(o){const m=o.getAttribute('data-open');openModal(m==='flash'?'mFlash':m==='quiz'?'mQuiz':'mGloss');if(m==='flash')fcRender();if(m==='gloss')$('#glossMInput').focus();return;}
+  const ts=e.target.closest('.ts');
+  if(ts){$$('.ts').forEach(x=>x.classList.remove('sel'));ts.classList.add('sel');
+   $('#teamRoleMsg').innerHTML=icon('heart')+'<span>'+escH(ts.getAttribute('data-role'))+'</span>';return;}
+  if(!e.target.closest('.searchwrap'))closeSearch();
+ });
+ $('#scrim').addEventListener('mousedown',e=>{if(e.target.id==='scrim')closeModal();});
+ $$('.m-close').forEach(b=>b.addEventListener('click',closeModal));
+ $('#fcCard').addEventListener('click',fcFlip);
+ $('#fcFlip').addEventListener('click',fcFlip);
+ $('#fcPrev').addEventListener('click',()=>fcMove(-1));
+ $('#fcNext').addEventListener('click',()=>fcMove(1));
+ $('#fcShuffle').addEventListener('click',fcShuffle);
+ $('#quizBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const act=b.getAttribute('data-act');
+  if(act==='pick')qPick(parseInt(b.getAttribute('data-k'),10));
+  else if(act==='next'){qz.i++;qz.picked=-1;if(qz.i>=QUIZ.length)qz.done=true;qRender();}
+  else if(act==='retry'){qz.i=0;qz.score=0;qz.picked=-1;qz.done=false;qRender();}
+  else if(act==='exam'){closeModal();goTo('sec-exam');}
+  else if(act==='close')closeModal();
+ });
+ $('#glossMInput').addEventListener('input',e=>glossRender(e.target.value,$('#glossMGrid'),$('#glossMCount')));
+ $('#glossInput').addEventListener('input',e=>glossRender(e.target.value,$('#glossGrid'),$('#glossCount')));
+ $$('.acc-q').forEach(b=>b.addEventListener('click',()=>{const a=b.parentElement;a.classList.toggle('open');b.setAttribute('aria-expanded',a.classList.contains('open')?'true':'false');}));
+ $$('.ck').forEach(b=>b.addEventListener('change',ckUpdate));
+ $('#ckReset').addEventListener('click',()=>{$$('.ck').forEach(b=>{b.checked=false;});ckUpdate();});
+ [['labS','s'],['labK','k'],['labB','b'],['labD','d']].forEach(pair=>{
+  document.getElementById(pair[0]).addEventListener('input',e=>{lab[pair[1]]=parseInt(e.target.value,10);labRender();});
+ });
+ $('#labT').addEventListener('change',e=>{lab.t=e.target.checked;labRender();});
+ $('#labGood').addEventListener('click',()=>labSet(LAB_DEF));
+ $('#labBad').addEventListener('click',()=>labSet({s:22,k:6,b:55,d:72,t:false}));
+ $('#labWorst').addEventListener('click',()=>labSet({s:6,k:4,b:58,d:80,t:true}));
+ $('#labReset').addEventListener('click',()=>labSet(LAB_DEF));
+ $('#ptGood').addEventListener('click',()=>ptSet('good'));
+ $('#ptBad').addEventListener('click',()=>ptSet('bad'));
+ $('#ptReset').addEventListener('click',()=>ptSet('idle'));
+ $('#teamGood').addEventListener('click',()=>teamRun(true));
+ $('#teamBad').addEventListener('click',()=>teamRun(false));
+ $('#teamReset').addEventListener('click',()=>{teamClear();teamMsg('',icon('move')+'<span>พร้อมแล้ว — ลองกดใหม่เพื่อเปรียบเทียบทั้งสองแบบ</span>');});
+ $('#tvPrev').addEventListener('click',()=>{tvAutoStop();tvGo(tv.step-1,true);});
+ $('#tvNext').addEventListener('click',()=>{tvAutoStop();tvGo(tv.step+1,true);});
+ $('#tvAuto').addEventListener('click',tvAutoToggle);
+ $('#tvReset').addEventListener('click',()=>{tvAutoStop();tvGo(0,false);});
+ $('#tvPills').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tvAutoStop();tvGo(parseInt(b.getAttribute('data-i'),10),true);}});
+ $('#pvPrev').addEventListener('click',()=>{pvAutoStop();pvGo(pv.step-1,true);});
+ $('#pvNext').addEventListener('click',()=>{pvAutoStop();pvGo(pv.step+1,true);});
+ $('#pvAuto').addEventListener('click',pvAutoToggle);
+ $('#pvReset').addEventListener('click',()=>{pvAutoStop();pv.angle=45;pv.side=1;$('#pvAngle').value=45;pvGo(0,false);});
+ $('#pvPills').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pvAutoStop();pvGo(parseInt(b.getAttribute('data-i'),10),true);}});
+ $('#pvAngle').addEventListener('input',e=>{pv.angle=parseInt(e.target.value,10);pvApply(false);});
+ $('#pvSideL').addEventListener('click',()=>{pv.side=-1;pvApply(false);});
+ $('#pvSideR').addEventListener('click',()=>{pv.side=1;pvApply(false);});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('#scrim').hidden)closeModal();closeSearch();drawer(false);}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchBox').focus();}
+  if(!$('#scrim').hidden&&!$('#mFlash').hidden){
+   if(e.key==='ArrowRight')fcMove(1);
+   if(e.key==='ArrowLeft')fcMove(-1);
+   if(e.key===' '&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();fcFlip();}
+  }
+ });
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.05,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv').forEach(el=>io.observe(el));
+ }else{$$('.rv').forEach(el=>el.classList.add('in'));}
+}
+init();
+})();
+</script>
+</body>
+</html>
