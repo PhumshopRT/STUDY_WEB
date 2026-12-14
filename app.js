@@ -2142,6 +2142,11 @@ document.addEventListener("DOMContentLoaded", () => {
     pdfRestoringProgress = false;
     pendingPdfResume = null;
     pendingPdfBuild = false;
+    activePdfResumeTarget = null;
+    lastKnownPdfProgress = null;
+    backgroundPdfSnapshot = null;
+    pdfResumeGuardUntil = 0;
+    clearPdfResumeVerifyTimers();
     slideSelectSeq++;
     destroyActivePdfDoc();
     activePdfSlideId = null;
@@ -4136,6 +4141,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const pdfResizeObserver = new ResizeObserver(() => {
     if (!activePdfDoc || slidePdfViewer.classList.contains("hidden") || pdfIsPinching) return;
+    if (pdfRestoringProgress && activePdfResumeTarget && !document.getElementById("pdf-zoom-stage")) return;
     const w = pdfPagesContainer.clientWidth;
     if (w > 50 && (pendingPdfBuild || !document.getElementById("pdf-zoom-stage") || Math.abs(w - lastPdfContainerW) > 16)) {
       clearTimeout(pdfResizeTimer);
@@ -4145,8 +4151,17 @@ document.addEventListener("DOMContentLoaded", () => {
             ? pendingFullscreenPdfSnapshot.snapshot
             : null;
           pendingFullscreenPdfSnapshot = null;
+          const restoreSnap = fsSnap
+            || (activePdfResumeTarget && activePdfResumeTarget.slideId === activePdfSlideId ? activePdfResumeTarget : null)
+            || captureCurrentPdfSnapshot()
+            || (lastKnownPdfProgress && lastKnownPdfProgress.slideId === activePdfSlideId ? lastKnownPdfProgress : null);
           buildPdfPageSlots(true, null, null).then(() => {
-            if (fsSnap && activePdfDoc) restorePdfScrollFromProgress(fsSnap);
+            if (restoreSnap && activePdfDoc && (restoreSnap.page > 1 || (restoreSnap.fracY || 0) > 0.03)) {
+              const curPg = computePdfPageFromScroll();
+              if (fsSnap || (curPg !== restoreSnap.page && pdfPagesContainer.scrollTop < 16)) {
+                restorePdfScrollFromProgress(restoreSnap);
+              }
+            }
           });
         }
       }, 120);
@@ -4168,10 +4183,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updatePdfPageCounterFromScroll() {
-    if (!activePdfDoc) return;
+    if (!activePdfDoc || document.visibilityState === "hidden") return;
+    if (pdfRestoringProgress || pendingPdfResume || Date.now() < pdfResumeGuardUntil) {
+      const guardTarget = (activePdfResumeTarget && activePdfResumeTarget.slideId === activePdfSlideId)
+        ? activePdfResumeTarget
+        : (backgroundPdfSnapshot && backgroundPdfSnapshot.slideId === activePdfSlideId ? backgroundPdfSnapshot : null);
+      if (guardTarget && (guardTarget.page > 1 || (guardTarget.fracY || 0) > 0.04) && pdfPagesContainer.scrollTop < 16) {
+        restorePdfScrollFromProgress(guardTarget);
+      }
+      return;
+    }
     const current = computePdfPageFromScroll();
     pdfCurrPage = current;
     pdfCurrPageEl.textContent = String(current).padStart(2, "0");
+    lastKnownPdfProgress = captureCurrentPdfSnapshot() || lastKnownPdfProgress;
     if (isAudioRecording && activeRecordingDraft) {
       recordAudioPageEvent(current);
     }
@@ -4183,6 +4208,112 @@ document.addEventListener("DOMContentLoaded", () => {
   let pdfRestoringProgress = false;
   let pendingPdfResume = null;
   let pdfRenderSeq = 0;
+  let activePdfResumeTarget = null;
+  let lastKnownPdfProgress = null;
+  let backgroundPdfSnapshot = null;
+  let pdfResumeGuardUntil = 0;
+  let pdfResumeVerifyTimers = [];
+
+  function clearPdfResumeVerifyTimers() {
+    while (pdfResumeVerifyTimers.length) {
+      clearTimeout(pdfResumeVerifyTimers.pop());
+    }
+  }
+
+  function cancelPdfResumeGuardsByUser() {
+    clearPdfResumeVerifyTimers();
+    pdfResumeGuardUntil = 0;
+    activePdfResumeTarget = null;
+    backgroundPdfSnapshot = null;
+    pdfRestoringProgress = false;
+  }
+
+  function captureCurrentPdfSnapshot() {
+    if (!activePdfDoc || !activePdfSlideId || !pdfPagesContainer || pdfPagesContainer.clientHeight < 40) return null;
+    const slots = pdfPagesContainer.querySelectorAll(".pdf-page-slot");
+    if (slots.length === 0 || slots[0].offsetHeight < 10) return null;
+    const livePage = computePdfPageFromScroll();
+    const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${livePage}"]`);
+    let fracY = 0;
+    if (slot) {
+      fracY = Math.max(0, Math.min(1, (pdfPagesContainer.scrollTop - slot.offsetTop + 12) / Math.max(1, slot.offsetHeight)));
+    }
+    const maxX = pdfPagesContainer.scrollWidth - pdfPagesContainer.clientWidth;
+    const fracX = maxX > 4 ? Math.max(0, Math.min(1, pdfPagesContainer.scrollLeft / maxX)) : 0;
+    return {
+      slideId: activePdfSlideId,
+      page: livePage,
+      fracY: Math.round(fracY * 1000) / 1000,
+      fracX: Math.round(fracX * 1000) / 1000,
+      zoom: Math.round(pdfZoom * 100) / 100,
+      scrollTop: pdfPagesContainer.scrollTop,
+      total: activePdfDoc.numPages,
+      ts: Date.now()
+    };
+  }
+
+  function writePdfProgressSnapshot(snap) {
+    if (!snap || !snap.slideId) return;
+    const map = loadReadingProgressMap();
+    map[snap.slideId] = {
+      page: snap.page,
+      fracY: snap.fracY || 0,
+      fracX: snap.fracX || 0,
+      zoom: snap.zoom || 1,
+      total: snap.total || (activePdfDoc ? activePdfDoc.numPages : 1),
+      ts: snap.ts || Date.now()
+    };
+    // Keep storage small: only the 60 most recent slides
+    const keys = Object.keys(map);
+    if (keys.length > 60) {
+      keys.sort((a, b) => (map[a].ts || 0) - (map[b].ts || 0)).slice(0, keys.length - 60).forEach(k => delete map[k]);
+    }
+    try { localStorage.setItem(LS_READ_PROGRESS, JSON.stringify(map)); } catch {}
+    if (activeSubjectId) {
+      try {
+        localStorage.setItem(LS_LAST_READ, JSON.stringify({
+          subId: activeSubjectId,
+          topicId: activeTopicId,
+          slideId: snap.slideId,
+          ts: Date.now()
+        }));
+      } catch {}
+    }
+  }
+
+  function armPdfResumeVerify(snapshot, durationMs = 1100, releaseRestoringFlag = false) {
+    if (!snapshot || !activePdfDoc || activePdfSlideId !== snapshot.slideId) return;
+    clearPdfResumeVerifyTimers();
+    pdfResumeGuardUntil = Date.now() + durationMs;
+
+    const ensureAtTarget = () => {
+      if (!activePdfDoc || activePdfSlideId !== snapshot.slideId || !pdfPagesContainer || pdfPagesContainer.clientHeight < 40) return;
+      if (pdfPagesContainer.querySelectorAll(".pdf-page-slot").length === 0) return;
+      const curPage = computePdfPageFromScroll();
+      const needsRecovery = (snapshot.page > 1 && curPage !== snapshot.page)
+        || (snapshot.page === 1 && (snapshot.fracY || 0) > 0.04 && pdfPagesContainer.scrollTop < 12);
+      if (needsRecovery) {
+        restorePdfScrollFromProgress(snapshot);
+        refreshVisiblePdfCanvases(Math.max(260, pdfPagesContainer.clientWidth - 32), pdfBuildToken);
+      }
+    };
+
+    ensureAtTarget();
+    requestAnimationFrame(ensureAtTarget);
+    [140, 380, 750].forEach(delay => {
+      if (delay <= durationMs) {
+        pdfResumeVerifyTimers.push(setTimeout(ensureAtTarget, delay));
+      }
+    });
+    pdfResumeVerifyTimers.push(setTimeout(() => {
+      if (releaseRestoringFlag) pdfRestoringProgress = false;
+      if (activePdfResumeTarget && activePdfResumeTarget.slideId === snapshot.slideId) {
+        activePdfResumeTarget = null;
+      }
+      pdfResumeGuardUntil = 0;
+      lastKnownPdfProgress = captureCurrentPdfSnapshot() || lastKnownPdfProgress;
+    }, durationMs + 20));
+  }
 
   function loadReadingProgressMap() {
     const map = loadJSON(LS_READ_PROGRESS, {});
@@ -4207,53 +4338,74 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function saveReadingProgressNow() {
-    if (!activePdfDoc || !activePdfSlideId || pdfRestoringProgress || pendingPdfResume) return;
-    const livePage = computePdfPageFromScroll();
-    pdfCurrPage = livePage;
-    const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${livePage}"]`);
-    let fracY = 0;
-    if (slot) {
-      fracY = Math.max(0, Math.min(1, (pdfPagesContainer.scrollTop - slot.offsetTop + 12) / Math.max(1, slot.offsetHeight)));
-    }
-    const maxX = pdfPagesContainer.scrollWidth - pdfPagesContainer.clientWidth;
-    const fracX = maxX > 4 ? Math.max(0, Math.min(1, pdfPagesContainer.scrollLeft / maxX)) : 0;
-    const map = loadReadingProgressMap();
-    map[activePdfSlideId] = {
-      page: livePage,
-      fracY: Math.round(fracY * 1000) / 1000,
-      fracX: Math.round(fracX * 1000) / 1000,
-      zoom: Math.round(pdfZoom * 100) / 100,
-      total: activePdfDoc.numPages,
-      ts: Date.now()
-    };
-    // Keep storage small: only the 60 most recent slides
-    const keys = Object.keys(map);
-    if (keys.length > 60) {
-      keys.sort((a, b) => (map[a].ts || 0) - (map[b].ts || 0)).slice(0, keys.length - 60).forEach(k => delete map[k]);
-    }
-    try { localStorage.setItem(LS_READ_PROGRESS, JSON.stringify(map)); } catch {}
-    if (activeSubjectId) {
-      try {
-        localStorage.setItem(LS_LAST_READ, JSON.stringify({
-          subId: activeSubjectId,
-          topicId: activeTopicId,
-          slideId: activePdfSlideId,
-          ts: Date.now()
-        }));
-      } catch {}
-    }
+    if (!activePdfDoc || !activePdfSlideId || pdfRestoringProgress || pendingPdfResume || activePdfResumeTarget || Date.now() < pdfResumeGuardUntil) return;
+    const liveSnap = captureCurrentPdfSnapshot();
+    if (!liveSnap) return;
+    const useKnownFallback = document.visibilityState === "hidden"
+      && liveSnap.scrollTop < 4
+      && lastKnownPdfProgress
+      && lastKnownPdfProgress.slideId === activePdfSlideId
+      && (lastKnownPdfProgress.page > 1 || (lastKnownPdfProgress.scrollTop || 0) > 40);
+    const chosen = useKnownFallback ? { ...lastKnownPdfProgress, ts: Date.now() } : liveSnap;
+    pdfCurrPage = chosen.page;
+    lastKnownPdfProgress = chosen;
+    writePdfProgressSnapshot(chosen);
   }
 
   function scheduleSaveReadingProgress() {
     if (pdfRestoringProgress) return;
     clearTimeout(readProgressTimer);
-    readProgressTimer = setTimeout(saveReadingProgressNow, 350);
+    readProgressTimer = setTimeout(saveReadingProgressNow, 120);
   }
 
-  window.addEventListener("pagehide", () => {
-    saveReadingProgressNow();
+  function persistPdfSnapshotForBackground() {
+    if (activePdfDoc && activePdfSlideId && !viewSubject.classList.contains("hidden") && !slidePdfViewer.classList.contains("hidden")) {
+      const live = captureCurrentPdfSnapshot();
+      const useFallback = !live || (
+        live.scrollTop < 4
+        && lastKnownPdfProgress
+        && lastKnownPdfProgress.slideId === activePdfSlideId
+        && (lastKnownPdfProgress.page > 1 || (lastKnownPdfProgress.scrollTop || 0) > 40)
+      );
+      const snap = !useFallback
+        ? live
+        : (lastKnownPdfProgress && lastKnownPdfProgress.slideId === activePdfSlideId
+          ? { ...lastKnownPdfProgress, ts: Date.now() }
+          : (activePdfResumeTarget && activePdfResumeTarget.slideId === activePdfSlideId
+            ? { ...activePdfResumeTarget, ts: Date.now() }
+            : null));
+      if (snap) {
+        backgroundPdfSnapshot = snap;
+        lastKnownPdfProgress = snap;
+        writePdfProgressSnapshot(snap);
+      }
+    }
     saveActiveWorkspaceState();
-  });
+  }
+
+  function restorePdfSnapshotOnForeground() {
+    if (!activePdfDoc || !activePdfSlideId || viewSubject.classList.contains("hidden") || slidePdfViewer.classList.contains("hidden")) return;
+    let target = (backgroundPdfSnapshot && backgroundPdfSnapshot.slideId === activePdfSlideId)
+      ? backgroundPdfSnapshot
+      : (activePdfResumeTarget && activePdfResumeTarget.slideId === activePdfSlideId
+        ? activePdfResumeTarget
+        : (lastKnownPdfProgress && lastKnownPdfProgress.slideId === activePdfSlideId ? lastKnownPdfProgress : null));
+    if (!target) {
+      const saved = loadReadingProgressMap()[activePdfSlideId];
+      if (saved) target = { slideId: activePdfSlideId, ...saved };
+    }
+    if (target && (Number(target.page) > 1 || (target.fracY || 0) > 0.03)) {
+      armPdfResumeVerify(target, 1000, false);
+      requestAnimationFrame(() => {
+        if (activePdfDoc && activePdfSlideId === target.slideId) {
+          refreshVisiblePdfCanvases(Math.max(260, pdfPagesContainer.clientWidth - 32), pdfBuildToken);
+        }
+      });
+    }
+  }
+
+  window.addEventListener("pagehide", () => persistPdfSnapshotForBackground());
+  document.addEventListener("freeze", () => persistPdfSnapshotForBackground());
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
       if (activeResetPointerFn) {
@@ -4261,27 +4413,34 @@ document.addEventListener("DOMContentLoaded", () => {
         activeResetPointerFn = null;
         fn();
       }
-      saveReadingProgressNow();
-      saveActiveWorkspaceState();
+      persistPdfSnapshotForBackground();
+    } else if (document.visibilityState === "visible") {
+      restorePdfSnapshotOnForeground();
     }
   });
+  window.addEventListener("pageshow", () => restorePdfSnapshotOnForeground());
+  window.addEventListener("focus", () => {
+    if (document.visibilityState === "visible") restorePdfSnapshotOnForeground();
+  });
+  document.addEventListener("resume", () => restorePdfSnapshotOnForeground());
 
   function restorePdfScrollFromProgress(saved) {
     const slot = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${saved.page}"]`);
-    if (!slot) return;
+    if (!slot || slot.offsetHeight < 10) return;
     pdfPagesContainer.scrollTop = Math.max(0, slot.offsetTop - 12 + slot.offsetHeight * (saved.fracY || 0));
     const maxX = pdfPagesContainer.scrollWidth - pdfPagesContainer.clientWidth;
     pdfPagesContainer.scrollLeft = maxX > 4 ? maxX * (saved.fracX || 0) : 0;
-    pdfCurrPage = saved.page;
-    pdfCurrPageEl.textContent = String(saved.page).padStart(2, "0");
+    pdfCurrPage = Number(saved.page) || 1;
+    pdfCurrPageEl.textContent = String(pdfCurrPage).padStart(2, "0");
   }
 
   window.restartPdfFromFirstPage = function() {
     if (!activePdfDoc) return;
+    cancelPdfResumeGuardsByUser();
     pdfPagesContainer.scrollTo({ top: 0, left: 0 });
     pdfCurrPage = 1;
     pdfCurrPageEl.textContent = "01";
-    scheduleSaveReadingProgress();
+    saveReadingProgressNow();
   };
 
   window.resumeLastRead = function() {
@@ -4973,6 +5132,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   pdfPagesContainer.addEventListener("touchstart", e => {
     if (!activePdfDoc || slidePdfViewer.classList.contains("hidden")) return;
+    if (pdfResumeGuardUntil > 0 || backgroundPdfSnapshot !== null) {
+      cancelPdfResumeGuardsByUser();
+    }
     if (e.touches.length === 2) {
       e.preventDefault();
       cancelActiveTouchStroke();
@@ -5048,13 +5210,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   pdfPagesContainer.addEventListener("touchend", e => {
     if (pdfIsPinching && e.touches.length < 2) commitPinchGesture();
+    else if (!pdfIsPinching && activePdfDoc && !slidePdfViewer.classList.contains("hidden")) {
+      scheduleSaveReadingProgress();
+    }
   }, { passive: true });
   pdfPagesContainer.addEventListener("touchcancel", e => {
     if (pdfIsPinching && e.touches.length < 2) commitPinchGesture();
   }, { passive: true });
+  pdfPagesContainer.addEventListener("mousedown", () => {
+    if (!activePdfDoc || slidePdfViewer.classList.contains("hidden")) return;
+    if (pdfResumeGuardUntil > 0 || backgroundPdfSnapshot !== null) {
+      cancelPdfResumeGuardsByUser();
+    }
+  }, { passive: true });
 
   pdfPagesContainer.addEventListener("wheel", e => {
-    if (!e.ctrlKey || !activePdfDoc || slidePdfViewer.classList.contains("hidden")) return;
+    if (!activePdfDoc || slidePdfViewer.classList.contains("hidden")) return;
+    if (pdfResumeGuardUntil > 0 || backgroundPdfSnapshot !== null) {
+      cancelPdfResumeGuardsByUser();
+    }
+    if (!e.ctrlKey) return;
     e.preventDefault();
     const anchor = capturePdfScrollAnchor(e.clientX, e.clientY);
     const delta = e.deltaY > 0 ? -0.1 : 0.1;
@@ -5071,6 +5246,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Save any open PDF slide before loading a new slide
     clearTimeout(readProgressTimer);
     saveReadingProgressNow();
+    clearPdfResumeVerifyTimers();
+    backgroundPdfSnapshot = null;
+    activePdfResumeTarget = null;
+    pdfResumeGuardUntil = 0;
     const reqSeq = ++pdfRenderSeq;
     pdfRestoringProgress = true;
     pendingPdfResume = null;
@@ -5170,39 +5349,46 @@ document.addEventListener("DOMContentLoaded", () => {
       const loadedDoc = await pdfjsLib.getDocument({ data: buf }).promise;
       if (reqSeq !== pdfRenderSeq) return;
       activePdfDoc = loadedDoc;
-      pdfCurrPage = 1;
-      pdfZoom = 1;
-      lastPdfContainerW = 0;
-
       const saved = slideId ? loadReadingProgressMap()[slideId] : null;
       const canResume = saved && Number(saved.page) >= 1 && Number(saved.page) <= loadedDoc.numPages &&
         (Number(saved.page) > 1 || (saved.fracY || 0) > 0.02 || Math.abs((saved.zoom || 1) - 1) > 0.01);
+      pdfCurrPage = canResume ? Math.max(1, Math.min(loadedDoc.numPages, Number(saved.page) || 1)) : 1;
+      pdfZoom = 1;
+      lastPdfContainerW = 0;
+
       if (canResume) {
         pdfRestoringProgress = true;
         pdfZoom = Math.max(0.6, Math.min(3.0, Number(saved.zoom) || 1));
+        activePdfResumeTarget = {
+          slideId,
+          page: pdfCurrPage,
+          fracY: saved.fracY || 0,
+          fracX: saved.fracX || 0,
+          zoom: pdfZoom,
+          total: loadedDoc.numPages,
+          ts: Date.now()
+        };
+        lastKnownPdfProgress = { ...activePdfResumeTarget, scrollTop: 0 };
+        pdfResumeGuardUntil = Date.now() + 1400;
       }
-      await buildPdfPageSlots(false, null, canResume ? saved : null);
+      await buildPdfPageSlots(false, null, canResume ? activePdfResumeTarget : null);
       if (reqSeq !== pdfRenderSeq || activePdfDoc !== loadedDoc) return;
       if (canResume) {
         if (!pendingPdfResume) {
-          restorePdfScrollFromProgress(saved);
-          requestAnimationFrame(() => {
-            if (reqSeq !== pdfRenderSeq) return;
-            restorePdfScrollFromProgress(saved);
-            requestAnimationFrame(() => {
-              if (reqSeq !== pdfRenderSeq) return;
-              pdfRestoringProgress = false;
-              if (Number(saved.page) > 1) {
-                showToast(`📖 อ่านต่อจากหน้า ${saved.page}/${loadedDoc.numPages} (กด "เลิกทำ" เพื่อเริ่มหน้า 1)`, () => restartPdfFromFirstPage());
-              }
-            });
-          });
+          armPdfResumeVerify(activePdfResumeTarget, 1000, true);
+          if (Number(saved.page) > 1) {
+            showToast(`📖 อ่านต่อจากหน้า ${saved.page}/${loadedDoc.numPages} (กด "เลิกทำ" เพื่อเริ่มหน้า 1)`, () => restartPdfFromFirstPage());
+          }
         } else {
           // Container was hidden while loading; keep pendingPdfResume locked so it jumps to saved.page on open
           pdfRestoringProgress = false;
+          activePdfResumeTarget = null;
+          pdfResumeGuardUntil = 0;
         }
       } else {
         pdfRestoringProgress = false;
+        activePdfResumeTarget = null;
+        pdfResumeGuardUntil = 0;
         saveReadingProgressNow();
       }
     } catch (err) {
@@ -5254,6 +5440,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function buildPdfPageSlots(preservePage = false, customAnchor = null, resumeTarget = null) {
     if (!activePdfDoc) return;
+    if (!resumeTarget && activePdfResumeTarget && activePdfResumeTarget.slideId === activePdfSlideId) {
+      resumeTarget = activePdfResumeTarget;
+    }
     const rawW = pdfPagesContainer.clientWidth;
     if (rawW < 50) {
       pendingPdfBuild = true;
@@ -5525,6 +5714,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.stepPdfPage = delta => {
     if (!activePdfDoc) return;
+    cancelPdfResumeGuardsByUser();
     const next = Math.max(1, Math.min(activePdfDoc.numPages, pdfCurrPage + delta));
     const target = pdfPagesContainer.querySelector(`.pdf-page-slot[data-page-num="${next}"]`);
     if (target) {

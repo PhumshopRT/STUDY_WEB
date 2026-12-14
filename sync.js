@@ -125,17 +125,32 @@ const StudyVaultSync = (() => {
     return repoInfo;
   }
 
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+    if (typeof AbortController === "undefined") {
+      return fetch(url, options);
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function loadSharedSubjects() {
     const cfg = getConfig();
+    const cached = loadSharedCache();
+    const timeoutMs = cached ? 4500 : 12000;
     const recentlySynced = cfg.lastSyncAt && (Date.now() - Date.parse(cfg.lastSyncAt) < 600000);
     // Only query GitHub API when user verified a real token (either synced recently or unlocked via verifyRepoAccess)
     if (cfg.token && (recentlySynced || cfg.verifiedAt) && typeof fetch === "function") {
       try {
         const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/shared-library.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
-        const res = await fetch(apiUrl, {
+        const res = await fetchWithTimeout(apiUrl, {
           headers: ghHeaders(cfg.token, { Accept: "application/vnd.github.raw" }),
           cache: "no-store"
-        });
+        }, timeoutMs);
         if (res.ok) {
           const json = await res.json();
           if (Array.isArray(json?.subjects)) {
@@ -149,7 +164,7 @@ const StudyVaultSync = (() => {
     }
 
     try {
-      const res = await fetch(`shared-library.json?t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetchWithTimeout(`shared-library.json?t=${Date.now()}`, { cache: "no-store" }, timeoutMs);
       if (res.ok) {
         const json = await res.json();
         if (Array.isArray(json?.subjects)) {
@@ -161,7 +176,6 @@ const StudyVaultSync = (() => {
       // Offline or file:// origin fallback
     }
 
-    const cached = loadSharedCache();
     if (cached) return cached;
     return typeof SUBJECTS_DATA !== "undefined" ? SUBJECTS_DATA : [];
   }
