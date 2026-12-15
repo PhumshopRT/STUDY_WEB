@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T01:41:33.171Z",
+  "updatedAt": "2026-12-15T02:37:00.252Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -565,8 +565,19 @@
           "title": "Radiopathology  Brain &  Central Nervous 15-12-26",
           "subtitle": "",
           "updatedAt": "2026-12-15",
-          "createdAt": 1797298886715,
-          "link": null,
+          "createdAt": 1797302212438,
+          "link": {
+            "id": "lnk-1797302212438",
+            "title": "Radiopathology  Brain &  Central Nervous 15-12-26",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1797302212438.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-12-15",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_085e2c23-ce57-4179-895c-5018eb9a539a",
+            "repoPath": "shared-assets/links/lnk-1797302212438.html"
+          },
           "slides": [
             {
               "id": "sl-1797298886700",
