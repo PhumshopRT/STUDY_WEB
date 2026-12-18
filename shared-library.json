@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T01:51:23.849Z",
+  "updatedAt": "2026-12-18T02:45:10.471Z",
   "subjects": [
     {
       "id": "sub-1795656848257",
@@ -58,16 +58,27 @@
           "title": "Lower Extremity Radiographic Positioning.2026",
           "subtitle": "",
           "updatedAt": "2026-12-18",
-          "createdAt": 1797558678015,
-          "link": null,
+          "createdAt": 1797561905794,
+          "link": {
+            "id": "lnk-1797561905794",
+            "title": "Lower Extremity Radiographic Positioning.2026",
+            "subtitle": "",
+            "type": "Embedded HTML",
+            "url": "shared-assets/links/lnk-1797561905794.html",
+            "badge": "HTML ในตัว",
+            "frameRestricted": false,
+            "updatedAt": "2026-12-18",
+            "externalUrl": "https://chat.qwen.ai/s/deploy/t_4645c6c2-e1ca-4c64-97d2-7da45285fdd8",
+            "repoPath": "shared-assets/links/lnk-1797561905794.html"
+          },
           "slides": [
             {
               "id": "sl-1797558678005",
               "title": "Lower Extremity Radiographic Positioning.2026",
               "type": "pdf",
               "updatedAt": "2026-12-18",
-              "repoPath": "shared-assets/slides/sl-1797558678005.pdf",
-              "url": "shared-assets/slides/sl-1797558678005.pdf"
+              "url": "shared-assets/slides/sl-1797558678005.pdf",
+              "repoPath": "shared-assets/slides/sl-1797558678005.pdf"
             }
           ]
         },
